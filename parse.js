@@ -442,6 +442,6 @@ function buildHistoryFromAnnouncements(anns, excludeIndex) {
 
   return {
     DEMO_MESSAGE, CATEGORIES, standardizeItemName, normKey, orderStep,
-    splitWhatsAppMessages, extractMarketHeader, parseAnnouncement, buildHistoryFromAnnouncements
+    splitWhatsAppMessages, extractMarketHeader, parseAnnouncement, buildHistoryFromAnnouncements, classifyCategory
   };
 });

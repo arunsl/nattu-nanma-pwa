@@ -1,6 +1,7 @@
 /* Offline-first: the whole app is a handful of files, so cache them and serve from the cache. */
-const CACHE = 'naattunanma-v3-1';
+const CACHE = 'naattunanma-v3-2';
 const FILES = ['./', './index.html', './styles.css', './app.js', './parse.js', './phone.js', './db.js',
+  './people.json', './farmers.json', './market-data.json',
   './vendor/sql-wasm.js', './vendor/sql-wasm.wasm', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {

@@ -141,6 +141,72 @@ function seedFromMessage(text) {
   return res;
 }
 
+/* Roles are decided by the number. people.json ships the organizer so the app is usable on
+   the first device without any setup; farmers are added in People & roles and learn their
+   role from the link the organizer sends. */
+async function loadPeople() {
+  try {
+    const r = await fetch('./people.json', { cache: 'no-store' });
+    if (!r.ok) return 0;
+    const list = await r.json();
+    if (!Array.isArray(list)) return 0;
+    let added = 0;
+    list.forEach(p => {
+      const phone = NNPhone.norm(p.phone);
+      if (!phone || !p.role) return;
+      const known = DB.one('SELECT role FROM people WHERE phone=?', [phone]);
+      if (!known) added++;
+      // never downgrade someone the organizer promoted on this phone
+      if (known && known.role === 'organizer') return;
+      DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)',
+        [phone, p.name || '', p.role, p.code || null, Date.now()]);
+    });
+    S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
+    return added;
+  } catch { return 0; }
+}
+
+/* The market's own farmer list: names, WhatsApp numbers and who takes pre-orders.
+   Loading it means the organizer never types 29 numbers by hand, and a pasted list gets
+   its phone numbers filled in from here. */
+async function loadFarmerList(force) {
+  try {
+    const r = await fetch('./farmers.json', { cache: 'no-store' });
+    if (!r.ok) return 0;
+    const list = await r.json();
+    if (!Array.isArray(list) || !list.length) return 0;
+    let added = 0;
+    DB.tx(() => {
+      list.forEach(f => {
+        if (!f.name) return;
+        const phone = NNPhone.norm(f.phone) || '';
+        const known = DB.one('SELECT phone FROM farmers WHERE name=?', [f.name]);
+        if (!known) added++;
+        DB.run('INSERT OR REPLACE INTO farmers(name,phone,status,updated_at) VALUES(?,?,?,?)',
+          [f.name, phone, f.status || 'Open', Date.now()]);
+        if (phone && !DB.one('SELECT phone FROM people WHERE phone=?', [phone])) {
+          DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)',
+            [phone, f.name, 'farmer', null, Date.now()]);
+        }
+      });
+    });
+    S.farmers = DB.all('SELECT * FROM farmers ORDER BY name');
+    S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
+    return added;
+  } catch { return 0; }
+}
+
+/** After reading a pasted list, give every farmer the number we already know. */
+function fillPhonesFromList() {
+  const byName = new Map(S.farmers.filter(f => f.phone).map(f => [f.name.trim().toLowerCase(), f.phone]));
+  S.farmers.forEach(f => {
+    if (!f.phone) {
+      const known = byName.get(f.name.trim().toLowerCase());
+      if (known) { f.phone = known; DB.run('UPDATE farmers SET phone=? WHERE name=?', [known, f.name]); }
+    }
+  });
+}
+
 async function seedIfEmpty() {
   if (S.items.length) return;
   try {
@@ -182,9 +248,11 @@ function signOut() {
   render();
 }
 
-function setRole(phone, role, name, code) {
+function setRole(phone, role, name, code, { system = false } = {}) {
   const p = NNPhone.norm(phone);
   if (!p) { toast('Enter a number.', 'warn'); return; }
+  // nobody promotes themselves: a role comes from the shipped people.json (system) or an organizer
+  if (!system && !can('organizer')) { toast('Only an organizer can add people or change roles.', 'warn'); return; }
   DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)', [p, name || '', role, code || null, Date.now()]);
   S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
   if (S.me && S.me.phone === p) { S.me.role = role; DB.set('session', S.me); }
@@ -274,7 +342,7 @@ async function applyHash() {
       const farmers = (d.farmers || []).map(f => Array.isArray(f) ? { name: f[0], phone: f[1], status: f[2] || 'Open' } : f);
       const items = (d.items || []).map(i => Array.isArray(i) ? plumpItems([i])[0] : i);
       replaceCatalogue(farmers, items);
-      if (d.people) d.people.forEach(p => setRole(p.phone, p.role, p.name, p.code));
+      if (d.people) d.people.forEach(p => setRole(p.phone, p.role, p.name, p.code, { system: true }));
       toast('Market list updated from the link.');
       return true;
     } catch { toast('That link could not be read.', 'warn'); }
@@ -282,7 +350,7 @@ async function applyHash() {
   if (h.startsWith('#p=')) {
     try {
       const d = unpack(h.slice(3));
-      setRole(d.phone, d.role || 'farmer', d.name || '', d.code || '');
+      setRole(d.phone, d.role || 'farmer', d.name || '', d.code || '', { system: true });
       toast(`This phone is set up as ${d.role}${d.name ? ' for ' + d.name : ''}. Sign in with ${NNPhone.display(d.phone)}.`);
       return true;
     } catch { toast('That access link could not be read.', 'warn'); }
@@ -428,6 +496,7 @@ function statusLinkMessage(o) {
 }
 
 function renderStudio() {
+  if (!can('organizer')) return; // the tab is hidden for everyone else, so there is nothing to draw
   $('studioStats').innerHTML = `<b>${S.farmers.length}</b> ${esc(t('farmers'))} · <b>${S.items.length}</b> ${esc(t('items'))} · <b>${S.orders.length}</b> orders`;
   $('peopleList').innerHTML = S.people.length ? S.people.map(p => `<div class="row">
       <div class="grow"><div class="nm">${esc(p.name || NNPhone.display(p.phone))}</div>
@@ -486,9 +555,10 @@ document.addEventListener('click', async e => {
   if (!el) {
     if (e.target.id === 'btnSignIn') return openSignIn();
     if (e.target.id === 'btnClaimOrg') {
+      if (hasOrganizer()) { toast('This market already has an organizer.', 'warn'); return; }
       const phone = $('claimPhone').value, name = $('claimName').value;
       if (!NNPhone.norm(phone)) { toast('Enter your WhatsApp number.', 'warn'); return; }
-      setRole(phone, 'organizer', name, '');
+      setRole(phone, 'organizer', name, '', { system: true });
       signIn(phone, '');
       return;
     }
@@ -542,8 +612,10 @@ function doExtract() {
   const text = $('pasteBox').value.trim();
   if (!text) { toast('Paste the WhatsApp list first.', 'warn'); return; }
   const res = seedFromMessage(text);
+  fillPhonesFromList();
   render();
-  toast(`Read ${res.items.length} items from ${res.farmers.length} farmers.`);
+  const missing = S.farmers.filter(f => !f.phone).length;
+  toast(`Read ${res.items.length} items from ${res.farmers.length} farmers${missing ? `, ${missing} without a number` : ''}.`);
 }
 
 async function publishLink() {
@@ -563,6 +635,7 @@ function exportJson() {
 }
 
 function addPerson() {
+  if (!can('organizer')) { toast('Only an organizer can add people.', 'warn'); return; }
   const phone = $('pPhone').value, name = $('pName').value, role = $('pRole').value, code = $('pCode').value;
   if (!phone) { toast('Enter a number.', 'warn'); return; }
   setRole(phone, role, name, code);
@@ -575,7 +648,10 @@ function addPerson() {
   try { await openDB(); } catch (e) { console.error(e); }
   if (!DB) { $('boot').textContent = 'This browser could not start the local database. Try a private window, or another browser.'; return; }
   loadAll();
+  await loadPeople();
+  await loadFarmerList(false);
   await seedIfEmpty();
+  fillPhonesFromList();
   S.ready = true;
   $('boot').hidden = true;
   $('app').hidden = false;
