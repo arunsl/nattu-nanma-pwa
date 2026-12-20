@@ -14,6 +14,7 @@ parse.js          turns the WhatsApp list into a catalogue
 db.js             local SQLite (sql.js) saved in the browser
 phone.js          phone number normalisation
 styles.css        Kerala theme (deep green, kasavu gold, cream)
+assets/           the farm photograph (hero) and the leaf texture, compressed for phones
 sw.js             offline cache — bump CACHE on every release
 vendor/           sql.js engine (WebAssembly)
 tests/            parser tests (npm test)
@@ -37,14 +38,22 @@ Reject or Collected.
 
 The WhatsApp number decides it:
 
-- **Organizer** — every screen. **Hariram +91 99614 40644** and **Arun SL +91 93923 53676**, both in `people.json`.
-- **Farmer** — the market, their own orders, and their desk (their items, their pre-orders).
+- **Organizer** — every screen, and every account with a role selector.
+  **Hariram +91 99614 40644** and **Arun SL +91 93923 53676**, both in `people.json`.
+- **Farmer** — the market, their own orders, and their desk: their items with price and quantity, editable,
+  with *Send my list to the organizer* for corrections.
 - **Customer** — the market and their own pre-orders. An unknown number becomes a customer.
 
 Only an organizer can add people or change roles, and nobody can promote themselves: the role comes from
 `people.json` or from an organizer in the app. A farmer or organizer number can also carry an **access code**,
 asked for at sign-in — without a server the number cannot be *proven*, only claimed, so the code is what stops
 a casual impersonation.
+
+## Stock
+
+The basket is limited to what the farmer listed: the row shows what is left and the `+` stops there.
+That limit lives on the customer's phone, so two customers can still each claim the last item — which is why
+every basket and order carries the note that **a booking is not a reservation until the farmer confirms**.
 
 ## Publishing
 
@@ -63,17 +72,18 @@ Sign in with either organizer number — there is nothing to set up. Then, in **
 
 - Organizer: paste the new list, copy the link, post it.
 - Customer: tap the link, add what they want, **Confirm pre-order**, send the prepared WhatsApp message.
-- Farmer: tap the link in that message, then Accept / Reject / Collected — the app writes the reply.
+- Farmer: tap the link in that message, then Accept / Reject / Collected — the app writes the reply. Changes to
+  their own items go back to the organizer as a corrections link.
 
 ## Updating the app later
 
-Replace the files, and **change `CACHE` in `sw.js`** (for example `naattunanma-v3-1` → `naattunanma-v3-2`).
+Replace the files, and **change `CACHE` in `sw.js`** (for example `naattunanma-v3-3` → `naattunanma-v3-4`).
 Phones only fetch a new version when that name changes. The build stamp is in `index.html` (`#buildStamp`).
 
 ## What this first version does not do
 
 - It cannot prove a number is yours. The access code is a deterrent, not security.
-- There is no shared stock: two customers can pre-order the same last item. The farmer sees both and decides.
+- There is no shared stock across phones; the farmer's confirmation is the real reservation.
 - Order status travels only when someone sends the WhatsApp message.
 - Prices come from the source list; where the weekly message gives no price the app says *Price at stall*.
 

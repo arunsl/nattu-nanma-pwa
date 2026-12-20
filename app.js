@@ -54,6 +54,9 @@ const can = r => S.me && ROLE_RANK[S.me.role] >= ROLE_RANK[r];
 const myPhone = () => (S.me ? S.me.phone : '');
 const itemStep = it => /^(g|gm|gms|gram|grams|ml)$/i.test(String(it.unit || '').trim()) ? 50 : 1;
 const findItem = id => S.items.find(x => String(x.id) === String(id));
+/* What the farmer listed, and how much of it is still free to add to the basket. */
+const qtyOf = it => { const n = parseFloat(String(it.qty ?? '').replace(/[^\d.]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+const leftOf = it => { const q = qtyOf(it); return q === null ? null : Math.max(0, r2(q - (S.cart[String(it.id)] || 0))); };
 
 /* ---------------------------------------------------------------- helpers */
 function toast(msg, kind) {
@@ -355,6 +358,20 @@ async function applyHash() {
       return true;
     } catch { toast('That access link could not be read.', 'warn'); }
   }
+  if (h.startsWith('#e=')) {
+    try {
+      const d = unpack(h.slice(3));
+      let n = 0;
+      DB.tx(() => (d.items || []).forEach(([id, name, qty, unit, price]) => {
+        if (!DB.one('SELECT id FROM items WHERE id=?', [id])) return;
+        DB.run('UPDATE items SET name=?, qty=?, unit=?, price=? WHERE id=?', [name, qty, unit, price, id]);
+        n++;
+      }));
+      S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: [] }));
+      toast(`${d.f || 'A farmer'} sent ${n} corrections. Check and publish.`);
+      return true;
+    } catch { toast('That corrections link could not be read.', 'warn'); }
+  }
   if (h.startsWith('#o=')) {
     try {
       if (importOrder(unpack(h.slice(3)))) {
@@ -425,14 +442,18 @@ function renderMarket() {
       <h3>${esc(n)}${f.phone ? ` <span class="muted">· ${esc(NNPhone.display(f.phone))}</span>` : ''}</h3>
       ${byFarmer[n].map(it => {
         const qty = S.cart[String(it.id)] || 0;
-        const out = it.stock === 'Out of Stock';
-        return `<div class="row ${out ? 'out' : ''}" data-item="${esc(it.id)}">
+        const left = leftOf(it);
+        const out = it.stock === 'Out of Stock' || (left !== null && left <= 0);
+        const unit = esc(it.unit || '');
+        const stockLine = left === null ? '' : ` · <b>${left}</b> ${unit} ${esc(t('available'))}`;
+        return `<div class="row ${out && !qty ? 'out' : ''}" data-item="${esc(it.id)}">
           <div class="grow">
             <div class="nm">${esc(it.name)}</div>
-            <div class="sub">${it.price ? rupees(it.price) + ' / ' + esc(it.unit || 'unit') : 'Price at stall'}${it.qty ? ` · ${esc(it.qty)} ${esc(it.unit || '')} ${esc(t('available'))}` : ''}</div>
+            <div class="sub">${it.price ? rupees(it.price) + ' / ' + (unit || 'unit') : 'Price at stall'}${stockLine}</div>
           </div>
-          ${out ? '<span class="badge">Out</span>' : qty
-            ? `<div class="stepper"><button data-dec="${esc(it.id)}" aria-label="less">−</button><b>${qty}</b><button data-inc="${esc(it.id)}" aria-label="more">+</button></div>`
+          ${qty
+            ? `<div class="stepper"><button data-dec="${esc(it.id)}" aria-label="less">−</button><b>${qty}</b><button data-inc="${esc(it.id)}" aria-label="more" ${left !== null && left <= 0 ? 'disabled' : ''}>+</button></div>`
+            : out ? `<span class="badge">${left === 0 ? 'All taken' : 'Out'}</span>`
             : `<button class="add" data-inc="${esc(it.id)}">${esc(t('add'))}</button>`}
         </div>`;
       }).join('')}
@@ -481,12 +502,18 @@ function renderDesk() {
   const myNames = new Set(S.farmers.filter(f => NNPhone.norm(f.phone) === phone).map(f => f.name));
   if (S.me && S.me.name) myNames.add(S.me.name);
   const items = S.items.filter(i => myNames.has(i.farmer));
-  $('deskItems').innerHTML = items.length ? items.map(it => `<div class="row" data-item="${esc(it.id)}">
-      <div class="grow"><div class="nm">${esc(it.name)}</div>
-      <div class="sub">${it.price ? rupees(it.price) + ' / ' + esc(it.unit || '') : 'No price'} · ${esc(it.qty || '')} ${esc(it.unit || '')}</div></div>
-      <button class="ghost sm" data-oos="${esc(it.id)}" data-val="${it.stock === 'Out of Stock' ? 'In Stock' : 'Out of Stock'}">
-        ${it.stock === 'Out of Stock' ? 'Out of stock' : 'In stock'}</button>
-    </div>`).join('') : `<p class="muted pad">No items are listed under your number.</p>`;
+  $('deskItems').innerHTML = items.length ? items.map(it => `<div class="editrow" data-item="${esc(it.id)}">
+      <div class="nm">${esc(it.name)}</div>
+      <div class="editfields">
+        <label>Price ₹<input data-price="${esc(it.id)}" inputmode="decimal" value="${esc(it.price || '')}" placeholder="—"></label>
+        <label>Qty<input data-qty="${esc(it.id)}" inputmode="decimal" value="${esc(it.qty || '')}" placeholder="—"></label>
+        <label>Unit<input data-unit="${esc(it.id)}" value="${esc(it.unit || '')}" placeholder="kg"></label>
+        <button class="ghost sm" data-saveitem="${esc(it.id)}">Save</button>
+        <button class="ghost sm" data-oos="${esc(it.id)}" data-val="${it.stock === 'Out of Stock' ? 'In Stock' : 'Out of Stock'}">
+          ${it.stock === 'Out of Stock' ? 'Out of stock' : 'In stock'}</button>
+      </div>
+    </div>`).join('') + `<button class="primary block" id="btnSendCorrections" style="margin-top:10px">Send my list to the organizer</button>`
+    : `<p class="muted pad">No items are listed under your number.</p>`;
 }
 
 function statusLinkMessage(o) {
@@ -498,11 +525,21 @@ function statusLinkMessage(o) {
 function renderStudio() {
   if (!can('organizer')) return; // the tab is hidden for everyone else, so there is nothing to draw
   $('studioStats').innerHTML = `<b>${S.farmers.length}</b> ${esc(t('farmers'))} · <b>${S.items.length}</b> ${esc(t('items'))} · <b>${S.orders.length}</b> orders`;
-  $('peopleList').innerHTML = S.people.length ? S.people.map(p => `<div class="row">
+  const counts = S.people.reduce((a, p) => (a[p.role] = (a[p.role] || 0) + 1, a), {});
+  $('userCounts').innerHTML = ['organizer', 'farmer', 'customer']
+    .map(r => `<span class="pill">${esc(t(r))} ${counts[r] || 0}</span>`).join('');
+  $('peopleList').innerHTML = S.people.length ? S.people.map(p => {
+    const link = waLink(p.phone, `Namaskaram ${p.name || ''}, this is your NaattuNanma access link. Tap it once, then sign in with this number${p.code ? ' and code ' + p.code : ''}:\n`
+      + linkFor('#p=' + pack({ t: 'p', phone: p.phone, name: p.name, role: p.role, code: p.code })));
+    return `<div class="row">
       <div class="grow"><div class="nm">${esc(p.name || NNPhone.display(p.phone))}</div>
-      <div class="sub">${esc(NNPhone.display(p.phone))} · ${esc(t(p.role))}${p.code ? ' · code set' : ''}</div></div>
-      <a class="ghost sm" target="_blank" rel="noopener" href="${esc(waLink(p.phone, `Namaskaram ${p.name || ''}, this is your NaattuNanma access link. Tap it once, then sign in with this number${p.code ? ' and code ' + p.code : ''}:\n` + linkFor('#p=' + pack({ t: 'p', phone: p.phone, name: p.name, role: p.role, code: p.code }))))}">Send link</a>
-    </div>`).join('') : `<p class="muted">No people yet. Add farmers and organizers below.</p>`;
+      <div class="sub">${esc(NNPhone.display(p.phone))}${p.code ? ' · code set' : ''}</div></div>
+      <select class="rolesel" data-userrole="${esc(p.phone)}" aria-label="Role for ${esc(p.name || p.phone)}">
+        ${['organizer', 'farmer', 'customer'].map(r => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${esc(t(r))}</option>`).join('')}
+      </select>
+      ${p.role === 'farmer' ? `<a class="ghost sm" target="_blank" rel="noopener" href="${esc(link)}">Send link</a>` : ''}
+    </div>`;
+  }).join('') : `<p class="muted">No accounts yet.</p>`;
 }
 
 const hasOrganizer = () => S.people.some(p => p.role === 'organizer');
@@ -571,6 +608,7 @@ document.addEventListener('click', async e => {
     if (e.target.id === 'btnExport') return exportJson();
     if (e.target.id === 'btnAddPerson') return addPerson();
     if (e.target.id === 'roleChip') return S.me ? (S.tab = 'account', render()) : openSignIn();
+    if (e.target.id === 'btnSendCorrections') return sendCorrections();
     return;
   }
   if (el.dataset.tab) { S.tab = el.dataset.tab; render(); }
@@ -582,6 +620,15 @@ document.addEventListener('click', async e => {
   else if (el.dataset.accept) deskAction(el.dataset.accept, 'Accepted');
   else if (el.dataset.reject) deskAction(el.dataset.reject, 'Rejected');
   else if (el.dataset.collect) deskAction(el.dataset.collect, 'Collected');
+  else if (el.dataset.saveitem) {
+    const id = el.dataset.saveitem;
+    const price = document.querySelector(`[data-price="${id}"]`);
+    const qty = document.querySelector(`[data-qty="${id}"]`);
+    const unit = document.querySelector(`[data-unit="${id}"]`);
+    DB.run('UPDATE items SET price=?, qty=?, unit=? WHERE id=?', [price.value.trim(), qty.value.trim(), unit.value.trim(), id]);
+    S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: [] }));
+    renderDesk(); toast('Saved on this phone. Send it to the organizer so the market list matches.');
+  }
   else if (el.dataset.oos) {
     const id = el.dataset.oos, val = el.dataset.val;
     DB.run('UPDATE items SET stock=? WHERE id=?', [val, id]);
@@ -590,9 +637,42 @@ document.addEventListener('click', async e => {
   }
 });
 
+document.addEventListener('change', e => {
+  const sel = e.target.closest('[data-userrole]');
+  if (!sel) return;
+  if (!can('organizer')) { toast('Only an organizer can change roles.', 'warn'); render(); return; }
+  const phone = sel.dataset.userrole, role = sel.value;
+  const person = DB.one('SELECT * FROM people WHERE phone=?', [phone]);
+  setRole(phone, role, person && person.name, person && person.code);
+  toast(`${(person && person.name) || NNPhone.display(phone)} is now ${role}.`);
+});
+
+/** A farmer sends the organizer whatever they changed, with a link the organizer can tap. */
+function sendCorrections() {
+  const phone = myPhone();
+  const names = new Set(S.farmers.filter(f => NNPhone.norm(f.phone) === phone).map(f => f.name));
+  if (S.me && S.me.name) names.add(S.me.name);
+  const mine = S.items.filter(i => names.has(i.farmer));
+  const org = S.people.find(p => p.role === 'organizer' && p.phone) || {};
+  const payload = { t: 'e', f: S.me && S.me.name, items: mine.map(i => [String(i.id), i.name, String(i.qty ?? ''), i.unit || '', String(i.price ?? '')]) };
+  const text = `Corrections to my list (${[...names].join(', ')}):\n`
+    + mine.map(i => `• ${i.name} — ${i.price ? '₹' + i.price : 'no price'}, ${i.qty || '?'} ${i.unit || ''}`).join('\n')
+    + `\n\nOpen this on the organizer's phone to apply them:\n` + linkFor('#e=' + pack(payload));
+  const link = waLink(org.phone, text);
+  if (!link) { toast('No organizer number is set.', 'warn'); return; }
+  window.open(link, '_blank');
+}
+
 function bump(id, dir) {
   const it = findItem(id); if (!it) return;
   const step = itemStep(it);
+  if (dir > 0) {
+    const left = leftOf(it);
+    if (left !== null && left - step < -1e-9) {
+      toast(left > 0 ? `Only ${left} ${it.unit || ''} left with ${it.farmer}.` : `${it.farmer} has no more of this listed.`, 'warn');
+      return;
+    }
+  }
   const next = r2(Math.max(0, (S.cart[id] || 0) + dir * step));
   if (next > 0) S.cart[id] = next; else delete S.cart[id];
   renderMarket(); renderBasketBar();

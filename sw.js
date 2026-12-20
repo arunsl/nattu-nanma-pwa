@@ -1,8 +1,9 @@
 /* Offline-first: the whole app is a handful of files, so cache them and serve from the cache. */
-const CACHE = 'naattunanma-v3-2';
+const CACHE = 'naattunanma-v3-3';
 const FILES = ['./', './index.html', './styles.css', './app.js', './parse.js', './phone.js', './db.js',
   './people.json', './farmers.json', './market-data.json',
-  './vendor/sql-wasm.js', './vendor/sql-wasm.wasm', './manifest.webmanifest', './icon.svg'];
+  './vendor/sql-wasm.js', './vendor/sql-wasm.wasm', './manifest.webmanifest', './icon.svg',
+  './assets/kerala-farm-hero.jpg', './assets/kerala-farm-wide.jpg', './assets/kerala-leaf-bg.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
