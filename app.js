@@ -3,36 +3,60 @@
    Data lives in a local SQLite file (sql.js) inside the browser. */
 
 /* ---------------------------------------------------------------- i18n */
-const I18N = {
-  en: {
-    market: 'Market', orders: 'My orders', desk: 'Farmer desk', studio: 'Organizer', account: 'Account',
-    search: 'Search vegetables, greens, banana…', all: 'All', available: 'left', add: 'Add', inbasket: 'In basket',
-    basket: 'Basket', empty_basket: 'Your basket is empty. Tap + on anything you want.',
-    confirm: 'Confirm pre-order', clear: 'Clear', your_name: 'Your name', send_farmer: 'Send to farmer',
-    no_orders: 'No pre-orders yet.', signin: 'Sign in', signout: 'Sign out', phone: 'WhatsApp number',
-    code: 'Access code', who: 'Who are you?', customer: 'Customer', farmer: 'Farmer', organizer: 'Organizer',
-    save: 'Save', cancel: 'Cancel', close: 'Close', done: 'Done', pending: 'Pending', accepted: 'Accepted',
-    rejected: 'Rejected', collected: 'Collected', changes: 'Changes', accept: 'Accept', reject: 'Reject',
-    reduce: 'Change quantity', collect: 'Mark collected', msg_customer: 'Message customer',
-    publish: 'Publish list', paste: 'Paste the WhatsApp list', extract: 'Read the list',
-    people: 'People & roles', export: 'Download market-data.json', copy_link: 'Copy customer link',
-    items: 'items', farmers: 'farmers', signin_needed: 'Sign in to pre-order', offline: 'Offline — saved on this phone',
-  },
-  ml: {
-    market: 'ചന്ത', orders: 'എന്റെ ഓർഡറുകൾ', desk: 'കർഷകൻ', studio: 'സംഘാടകൻ', account: 'അക്കൗണ്ട്',
-    search: 'പച്ചക്കറി, ഇലക്കറി, പഴം തിരയുക…', all: 'എല്ലാം', available: 'ബാക്കി', add: 'ചേർക്കുക', inbasket: 'കൂടയിൽ',
-    basket: 'കൂട', empty_basket: 'കൂടയിൽ ഒന്നുമില്ല. വേണ്ടതിന്റെ + അമർത്തുക.',
-    confirm: 'ഓർഡർ ഉറപ്പാക്കുക', clear: 'ഒഴിവാക്കുക', your_name: 'നിങ്ങളുടെ പേര്', send_farmer: 'കർഷകന് അയക്കുക',
-    no_orders: 'ഇതുവരെ ഓർഡറുകളില്ല.', signin: 'പ്രവേശിക്കുക', signout: 'പുറത്തുകടക്കുക', phone: 'വാട്സാപ്പ് നമ്പർ',
-    code: 'രഹസ്യ കോഡ്', who: 'നിങ്ങൾ ആരാണ്?', customer: 'ഉപഭോക്താവ്', farmer: 'കർഷകൻ', organizer: 'സംഘാടകൻ',
-    save: 'സൂക്ഷിക്കുക', cancel: 'റദ്ദാക്കുക', close: 'അടയ്ക്കുക', done: 'കഴിഞ്ഞു', pending: 'കാത്തിരിക്കുന്നു', accepted: 'സ്വീകരിച്ചു',
-    rejected: 'നിരസിച്ചു', collected: 'എടുത്തു', changes: 'മാറ്റം', accept: 'സ്വീകരിക്കുക', reject: 'നിരസിക്കുക',
-    reduce: 'അളവ് മാറ്റുക', collect: 'എടുത്തതായി അടയാളപ്പെടുത്തുക', msg_customer: 'ഉപഭോക്താവിന് അയക്കുക',
-    publish: 'പട്ടിക പ്രസിദ്ധീകരിക്കുക', paste: 'വാട്സാപ്പ് പട്ടിക ഒട്ടിക്കുക', extract: 'പട്ടിക വായിക്കുക',
-    people: 'ആളുകളും റോളുകളും', export: 'market-data.json ഡൗൺലോഡ്', copy_link: 'ലിങ്ക് പകർത്തുക',
-    items: 'ഇനങ്ങൾ', farmers: 'കർഷകർ', signin_needed: 'ഓർഡർ ചെയ്യാൻ പ്രവേശിക്കുക', offline: 'ഓഫ്‌ലൈൻ — ഈ ഫോണിൽ സൂക്ഷിച്ചു',
-  }
+/* Language packs live in lang/<code>.json — one file per language, fetched once and cached by the
+   service worker. Nothing is translated at run time: the words are shipped with the app. */
+const LANGS = [['en', 'English'], ['ml', 'മലയാളം'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['kn', 'ಕನ್ನಡ'], ['hi', 'हिन्दी']];
+let PACK = {};
+const FALLBACK = {
+  market: 'Market', orders: 'My orders', desk: 'Farmer desk', studio: 'Organizer', account: 'Account',
+  organizer: 'Organizer', farmer: 'Farmer', customer: 'Customer', add: 'Add', save: 'Save', signin: 'Sign in',
+  search: 'Search…', all: 'All', basket: 'Basket', items: 'items', confirm: 'Confirm pre-order'
 };
+const t = (k, vars) => {
+  let s = (PACK && PACK[k]) || FALLBACK[k] || k;
+  if (vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); });
+  return s;
+};
+const tc = cat => (PACK && PACK.cats && PACK.cats[cat]) || cat;
+/** The item's name in the reader's language, falling back to its standardised English name. */
+const itemName = it => (PACK && PACK.names && PACK.names[it.name]) || it.name;
+
+/** One product must have one name: standardise on the way in, and merge rows that collapse together. */
+function normaliseItems(list) {
+  const out = new Map();
+  list.forEach(it => {
+    const name = NNParse.standardizeItemName(it.name || '');
+    const key = (it.farmer || '') + '|' + name.toLowerCase();
+    const seen = out.get(key);
+    if (!seen) { out.set(key, { ...it, name }); return; }
+    const q1 = parseFloat(String(seen.qty).replace(/[^\d.]/g, '')) || 0;
+    const q2 = parseFloat(String(it.qty).replace(/[^\d.]/g, '')) || 0;
+    if (q2 > q1) seen.qty = it.qty;                       // the bigger figure is the better one
+    if (!seen.price && it.price) seen.price = it.price;
+  });
+  return [...out.values()];
+}
+
+async function loadLang(code) {
+  const want = LANGS.some(l => l[0] === code) ? code : 'en';
+  try {
+    const r = await fetch('./lang/' + want + '.json', { cache: 'no-store' });
+    if (r.ok) { PACK = await r.json(); return want; }
+  } catch {}
+  try { const r = await fetch('./lang/en.json', { cache: 'no-store' }); if (r.ok) PACK = await r.json(); } catch {}
+  return 'en';
+}
+
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k) el.textContent = t(k);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.getAttribute('data-i18n-ph');
+    if (k) el.placeholder = t(k);
+  });
+}
 
 /* ---------------------------------------------------------------- state */
 const $ = id => document.getElementById(id);
@@ -48,7 +72,6 @@ const S = {
 };
 let DB = null;
 
-const t = k => (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
 const ROLE_RANK = { customer: 1, farmer: 2, organizer: 3 };
 const can = r => S.me && ROLE_RANK[S.me.role] >= ROLE_RANK[r];
 const myPhone = () => (S.me ? S.me.phone : '');
@@ -114,7 +137,8 @@ function saveMarket() {
     [S.market.date, S.market.name, S.market.time, S.market.place, 1, new Date().toISOString()]);
 }
 
-function replaceCatalogue(farmers, items) {
+function replaceCatalogue(farmers, rawItems) {
+  const items = normaliseItems(rawItems);
   DB.tx(() => {
     DB.run('DELETE FROM farmers');
     DB.run('DELETE FROM items');
@@ -226,10 +250,10 @@ async function seedIfEmpty() {
 /* ---------------------------------------------------------------- session */
 function signIn(phone, code) {
   const p = NNPhone.norm(phone);
-  if (!p || p.length < 10) { toast('Enter a 10-digit WhatsApp number.', 'warn'); return false; }
+  if (!p || p.length < 10) { toast(t('enter_number'), 'warn'); return false; }
   const person = DB.one('SELECT * FROM people WHERE phone=?', [p]);
   if (person && person.code && String(person.code).toLowerCase() !== String(code || '').toLowerCase()) {
-    toast('That access code does not match this number.', 'warn'); return false;
+    toast(t('code_mismatch'), 'warn'); return false;
   }
   if (!person) {
     DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)', [p, '', 'customer', null, Date.now()]);
@@ -242,7 +266,7 @@ function signIn(phone, code) {
   else S.tab = 'studio';
   closeSheet();
   render();
-  toast(`Signed in as ${S.me.role}${S.me.name ? ' · ' + S.me.name : ''}`);
+  toast(`${t('signed_in_as')} ${t(S.me.role)}${S.me.name ? ' · ' + S.me.name : ''}`);
   return true;
 }
 
@@ -253,9 +277,9 @@ function signOut() {
 
 function setRole(phone, role, name, code, { system = false } = {}) {
   const p = NNPhone.norm(phone);
-  if (!p) { toast('Enter a number.', 'warn'); return; }
+  if (!p) { toast(t('enter_number_short'), 'warn'); return; }
   // nobody promotes themselves: a role comes from the shipped people.json (system) or an organizer
-  if (!system && !can('organizer')) { toast('Only an organizer can add people or change roles.', 'warn'); return; }
+  if (!system && !can('organizer')) { toast(t('only_organizer_both'), 'warn'); return; }
   DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)', [p, name || '', role, code || null, Date.now()]);
   S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
   if (S.me && S.me.phone === p) { S.me.role = role; DB.set('session', S.me); }
@@ -346,9 +370,9 @@ async function applyHash() {
       const items = (d.items || []).map(i => Array.isArray(i) ? plumpItems([i])[0] : i);
       replaceCatalogue(farmers, items);
       if (d.people) d.people.forEach(p => setRole(p.phone, p.role, p.name, p.code, { system: true }));
-      toast('Market list updated from the link.');
+      toast(t('link_updated'));
       return true;
-    } catch { toast('That link could not be read.', 'warn'); }
+    } catch { toast(t('link_bad'), 'warn'); }
   }
   if (h.startsWith('#p=')) {
     try {
@@ -356,7 +380,7 @@ async function applyHash() {
       setRole(d.phone, d.role || 'farmer', d.name || '', d.code || '', { system: true });
       toast(`This phone is set up as ${d.role}${d.name ? ' for ' + d.name : ''}. Sign in with ${NNPhone.display(d.phone)}.`);
       return true;
-    } catch { toast('That access link could not be read.', 'warn'); }
+    } catch { toast(t('link_bad'), 'warn'); }
   }
   if (h.startsWith('#e=')) {
     try {
@@ -368,15 +392,15 @@ async function applyHash() {
         n++;
       }));
       S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: [] }));
-      toast(`${d.f || 'A farmer'} sent ${n} corrections. Check and publish.`);
+      toast(`${d.f || t('farmer')} · ${n}`);
       return true;
-    } catch { toast('That corrections link could not be read.', 'warn'); }
+    } catch { toast(t('link_bad'), 'warn'); }
   }
   if (h.startsWith('#o=')) {
     try {
       if (importOrder(unpack(h.slice(3)))) {
         S.tab = can('farmer') ? 'desk' : 'orders';
-        toast('Order received and saved on this phone.');
+        toast(t('order_received'));
         return true;
       }
     } catch { toast('That order link could not be read.', 'warn'); }
@@ -395,7 +419,8 @@ async function applyHash() {
 /* ---------------------------------------------------------------- render */
 function render() {
   if (!S.ready) return;
-  document.documentElement.lang = S.lang === 'ml' ? 'ml' : 'en';
+  document.documentElement.lang = S.lang;
+  applyI18n();
   $('mktDate').textContent = S.market.date || '—';
   $('mktTime').textContent = S.market.time || '';
   $('mktPlace').textContent = S.market.place || '';
@@ -426,11 +451,11 @@ function render() {
 
 function renderMarket() {
   const cats = ['All', ...new Set(S.items.map(i => i.category).filter(Boolean))];
-  $('cats').innerHTML = cats.map(c => `<button class="pill ${S.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c === 'All' ? t('all') : c)}</button>`).join('');
+  $('cats').innerHTML = cats.map(c => `<button class="pill ${S.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c === 'All' ? t('all') : tc(c))}</button>`).join('');
   const q = S.q.toLowerCase();
   const list = S.items.filter(it => {
     if (S.cat !== 'All' && it.category !== S.cat) return false;
-    if (q && !`${it.name} ${it.farmer} ${it.raw_name}`.toLowerCase().includes(q)) return false;
+    if (q && !`${it.name} ${itemName(it)} ${it.farmer} ${it.raw_name || ''}`.toLowerCase().includes(q)) return false;
     return true;
   });
   const byFarmer = {};
@@ -445,20 +470,20 @@ function renderMarket() {
         const left = leftOf(it);
         const out = it.stock === 'Out of Stock' || (left !== null && left <= 0);
         const unit = esc(it.unit || '');
-        const stockLine = left === null ? '' : ` · <b>${left}</b> ${unit} ${esc(t('available'))}`;
+        const stockLine = left === null ? '' : ` · <b>${left}</b> ${unit} ${esc(t('left'))}`;
         return `<div class="row ${out && !qty ? 'out' : ''}" data-item="${esc(it.id)}">
           <div class="grow">
-            <div class="nm">${esc(it.name)}</div>
-            <div class="sub">${it.price ? rupees(it.price) + ' / ' + (unit || 'unit') : 'Price at stall'}${stockLine}</div>
+            <div class="nm">${esc(itemName(it))}</div>
+            <div class="sub">${it.price ? rupees(it.price) + ' / ' + (unit || t('unit')) : t('price_at_stall')}${stockLine}</div>
           </div>
           ${qty
             ? `<div class="stepper"><button data-dec="${esc(it.id)}" aria-label="less">−</button><b>${qty}</b><button data-inc="${esc(it.id)}" aria-label="more" ${left !== null && left <= 0 ? 'disabled' : ''}>+</button></div>`
-            : out ? `<span class="badge">${left === 0 ? 'All taken' : 'Out'}</span>`
+            : out ? `<span class="badge">${left === 0 ? esc(t('all_taken')) : esc(t('out'))}</span>`
             : `<button class="add" data-inc="${esc(it.id)}">${esc(t('add'))}</button>`}
         </div>`;
       }).join('')}
     </section>`;
-  }).join('') : `<p class="muted pad">Nothing matches.</p>`;
+  }).join('') : `<p class="muted pad">${esc(t('nothing_matches'))}</p>`;
 }
 
 function renderBasketBar() {
@@ -503,17 +528,17 @@ function renderDesk() {
   if (S.me && S.me.name) myNames.add(S.me.name);
   const items = S.items.filter(i => myNames.has(i.farmer));
   $('deskItems').innerHTML = items.length ? items.map(it => `<div class="editrow" data-item="${esc(it.id)}">
-      <div class="nm">${esc(it.name)}</div>
+      <div class="nm">${esc(itemName(it))}</div>
       <div class="editfields">
-        <label>Price ₹<input data-price="${esc(it.id)}" inputmode="decimal" value="${esc(it.price || '')}" placeholder="—"></label>
-        <label>Qty<input data-qty="${esc(it.id)}" inputmode="decimal" value="${esc(it.qty || '')}" placeholder="—"></label>
-        <label>Unit<input data-unit="${esc(it.id)}" value="${esc(it.unit || '')}" placeholder="kg"></label>
-        <button class="ghost sm" data-saveitem="${esc(it.id)}">Save</button>
+        <label>${esc(t('price'))}<input data-price="${esc(it.id)}" inputmode="decimal" value="${esc(it.price || '')}" placeholder="—"></label>
+        <label>${esc(t('qty'))}<input data-qty="${esc(it.id)}" inputmode="decimal" value="${esc(it.qty || '')}" placeholder="—"></label>
+        <label>${esc(t('unit'))}<input data-unit="${esc(it.id)}" value="${esc(it.unit || '')}" placeholder="kg"></label>
+        <button class="ghost sm" data-saveitem="${esc(it.id)}">${esc(t('save'))}</button>
         <button class="ghost sm" data-oos="${esc(it.id)}" data-val="${it.stock === 'Out of Stock' ? 'In Stock' : 'Out of Stock'}">
-          ${it.stock === 'Out of Stock' ? 'Out of stock' : 'In stock'}</button>
+          ${it.stock === 'Out of Stock' ? esc(t('out_of_stock')) : esc(t('in_stock'))}</button>
       </div>
-    </div>`).join('') + `<button class="primary block" id="btnSendCorrections" style="margin-top:10px">Send my list to the organizer</button>`
-    : `<p class="muted pad">No items are listed under your number.</p>`;
+    </div>`).join('') + `<button class="primary block" id="btnSendCorrections" style="margin-top:10px">${esc(t('send_corrections'))}</button>`
+    : `<p class="muted pad">${esc(t('no_items'))}</p>`;
 }
 
 function statusLinkMessage(o) {
@@ -524,7 +549,7 @@ function statusLinkMessage(o) {
 
 function renderStudio() {
   if (!can('organizer')) return; // the tab is hidden for everyone else, so there is nothing to draw
-  $('studioStats').innerHTML = `<b>${S.farmers.length}</b> ${esc(t('farmers'))} · <b>${S.items.length}</b> ${esc(t('items'))} · <b>${S.orders.length}</b> orders`;
+  $('studioStats').innerHTML = `<b>${S.farmers.length}</b> ${esc(t('farmer'))} · <b>${S.items.length}</b> ${esc(t('items'))} · <b>${S.orders.length}</b>`;
   const counts = S.people.reduce((a, p) => (a[p.role] = (a[p.role] || 0) + 1, a), {});
   $('userCounts').innerHTML = ['organizer', 'farmer', 'customer']
     .map(r => `<span class="pill">${esc(t(r))} ${counts[r] || 0}</span>`).join('');
@@ -539,7 +564,7 @@ function renderStudio() {
       </select>
       ${p.role === 'farmer' ? `<a class="ghost sm" target="_blank" rel="noopener" href="${esc(link)}">Send link</a>` : ''}
     </div>`;
-  }).join('') : `<p class="muted">No accounts yet.</p>`;
+  }).join('') : `<p class="muted">${esc(t('no_orders'))}</p>`;
 }
 
 const hasOrganizer = () => S.people.some(p => p.role === 'organizer');
@@ -558,7 +583,8 @@ function renderAccount() {
     <button class="ghost sm" id="btnSignOut">${esc(t('signout'))}</button></div>` : `
     <p class="muted">Sign in with your WhatsApp number. The number decides what you see: organizer sees everything, a farmer sees the market, their desk and orders, a customer sees the market and their own orders.</p>
     <button class="primary" id="btnSignIn">${esc(t('signin'))}</button>`);
-  $('langRow').innerHTML = ['en', 'ml'].map(l => `<button class="pill ${S.lang === l ? 'on' : ''}" data-lang="${l}">${l === 'en' ? 'English' : 'മലയാളം'}</button>`).join('');
+  $('langRow').innerHTML = LANGS.map(([code, name]) =>
+    `<button class="pill ${S.lang === code ? 'on' : ''}" data-lang="${code}" lang="${code}">${name}</button>`).join('');
 }
 
 /* ---------------------------------------------------------------- sheets */
@@ -592,7 +618,7 @@ document.addEventListener('click', async e => {
   if (!el) {
     if (e.target.id === 'btnSignIn') return openSignIn();
     if (e.target.id === 'btnClaimOrg') {
-      if (hasOrganizer()) { toast('This market already has an organizer.', 'warn'); return; }
+      if (hasOrganizer()) { toast(t('already_has_organizer'), 'warn'); return; }
       const phone = $('claimPhone').value, name = $('claimName').value;
       if (!NNPhone.norm(phone)) { toast('Enter your WhatsApp number.', 'warn'); return; }
       setRole(phone, 'organizer', name, '', { system: true });
@@ -613,7 +639,7 @@ document.addEventListener('click', async e => {
   }
   if (el.dataset.tab) { S.tab = el.dataset.tab; render(); }
   else if (el.dataset.cat) { S.cat = el.dataset.cat; renderMarket(); }
-  else if (el.dataset.lang) { S.lang = el.dataset.lang; DB.set('lang', S.lang); render(); }
+  else if (el.dataset.lang) { S.lang = await loadLang(el.dataset.lang); DB.set('lang', S.lang); applyI18n(); render(); }
   else if (el.dataset.close !== undefined) closeSheet();
   else if (el.dataset.inc) bump(el.dataset.inc, 1);
   else if (el.dataset.dec) bump(el.dataset.dec, -1);
@@ -627,7 +653,7 @@ document.addEventListener('click', async e => {
     const unit = document.querySelector(`[data-unit="${id}"]`);
     DB.run('UPDATE items SET price=?, qty=?, unit=? WHERE id=?', [price.value.trim(), qty.value.trim(), unit.value.trim(), id]);
     S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: [] }));
-    renderDesk(); toast('Saved on this phone. Send it to the organizer so the market list matches.');
+    renderDesk(); toast(t('saved_local'));
   }
   else if (el.dataset.oos) {
     const id = el.dataset.oos, val = el.dataset.val;
@@ -640,7 +666,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('change', e => {
   const sel = e.target.closest('[data-userrole]');
   if (!sel) return;
-  if (!can('organizer')) { toast('Only an organizer can change roles.', 'warn'); render(); return; }
+  if (!can('organizer')) { toast(t('only_organizer_roles'), 'warn'); render(); return; }
   const phone = sel.dataset.userrole, role = sel.value;
   const person = DB.one('SELECT * FROM people WHERE phone=?', [phone]);
   setRole(phone, role, person && person.name, person && person.code);
@@ -659,7 +685,7 @@ function sendCorrections() {
     + mine.map(i => `• ${i.name} — ${i.price ? '₹' + i.price : 'no price'}, ${i.qty || '?'} ${i.unit || ''}`).join('\n')
     + `\n\nOpen this on the organizer's phone to apply them:\n` + linkFor('#e=' + pack(payload));
   const link = waLink(org.phone, text);
-  if (!link) { toast('No organizer number is set.', 'warn'); return; }
+  if (!link) { toast(t('no_organizer_number'), 'warn'); return; }
   window.open(link, '_blank');
 }
 
@@ -669,7 +695,7 @@ function bump(id, dir) {
   if (dir > 0) {
     const left = leftOf(it);
     if (left !== null && left - step < -1e-9) {
-      toast(left > 0 ? `Only ${left} ${it.unit || ''} left with ${it.farmer}.` : `${it.farmer} has no more of this listed.`, 'warn');
+      toast(left > 0 ? t('only_left', { n: left, unit: it.unit || '', farmer: it.farmer }) : t('no_more', { farmer: it.farmer }), 'warn');
       return;
     }
   }
@@ -690,7 +716,7 @@ function deskAction(id, status) {
 
 function doExtract() {
   const text = $('pasteBox').value.trim();
-  if (!text) { toast('Paste the WhatsApp list first.', 'warn'); return; }
+  if (!text) { toast(t('paste_first'), 'warn'); return; }
   const res = seedFromMessage(text);
   fillPhonesFromList();
   render();
@@ -702,8 +728,8 @@ async function publishLink() {
   const payload = { market: S.market, farmers: S.farmers.map(f => [f.name, f.phone, f.status]), items: slimItems(S.items) };
   const url = linkFor('#c=' + await packGz(payload));
   $('shareOut').value = url;
-  try { await navigator.clipboard.writeText(url); toast('Customer link copied — paste it in the WhatsApp group.'); }
-  catch { $('shareOut').select?.(); toast('Copy the link from the box below.'); }
+  try { await navigator.clipboard.writeText(url); toast(t('link_copied')); }
+  catch { $('shareOut').select?.(); toast(t('copy_manually')); }
 }
 
 function exportJson() {
@@ -715,9 +741,9 @@ function exportJson() {
 }
 
 function addPerson() {
-  if (!can('organizer')) { toast('Only an organizer can add people.', 'warn'); return; }
+  if (!can('organizer')) { toast(t('only_organizer_people'), 'warn'); return; }
   const phone = $('pPhone').value, name = $('pName').value, role = $('pRole').value, code = $('pCode').value;
-  if (!phone) { toast('Enter a number.', 'warn'); return; }
+  if (!phone) { toast(t('enter_number_short'), 'warn'); return; }
   setRole(phone, role, name, code);
   $('pPhone').value = ''; $('pName').value = ''; $('pCode').value = '';
   toast('Saved.');
@@ -728,6 +754,7 @@ function addPerson() {
   try { await openDB(); } catch (e) { console.error(e); }
   if (!DB) { $('boot').textContent = 'This browser could not start the local database. Try a private window, or another browser.'; return; }
   loadAll();
+  S.lang = await loadLang(S.lang);
   await loadPeople();
   await loadFarmerList(false);
   await seedIfEmpty();

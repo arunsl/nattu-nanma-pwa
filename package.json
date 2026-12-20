@@ -1,6 +1,6 @@
 {
   "name": "naattunanma-pwa",
-  "version": "3.3.0",
+  "version": "3.5.0",
   "private": true,
   "description": "NaattuNanma Kakkanad Sunday market — a static PWA with no server.",
   "scripts": {

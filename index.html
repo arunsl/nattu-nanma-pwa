@@ -43,80 +43,78 @@
     <!-- Market -->
     <section id="view-market">
       <div class="searchwrap">
-        <input id="search" type="search" placeholder="Search vegetables, greens, banana…" autocomplete="off" aria-label="Search the market">
+        <input id="search" type="search" data-i18n-ph="search" placeholder="Search vegetables, greens, banana…" autocomplete="off" aria-label="Search the market">
       </div>
       <div id="cats" class="pills"></div>
       <div id="marketList"></div>
-      <p class="disclaimer">Adding to the basket does not reserve anything. The farmer confirms each order
-      separately on WhatsApp — until they do, the quantity is only a request.</p>
+      <p class="disclaimer" data-i18n="note_basket">Adding to the basket does not reserve anything. The farmer confirms each order separately on WhatsApp — until they do, the quantity is only a request.</p>
     </section>
 
     <!-- My orders -->
     <section id="view-orders" hidden>
       <h2 class="sr">My orders</h2>
-      <p class="disclaimer">Orders are confirmed by the farmer separately. A booking does not guarantee
-      the quantity until the farmer accepts it.</p>
+      <p class="disclaimer" data-i18n="note_orders">Orders are confirmed by the farmer separately. A booking does not guarantee the quantity until the farmer accepts it.</p>
       <div id="ordersList"></div>
     </section>
 
     <!-- Farmer desk -->
     <section id="view-desk" hidden>
-      <h2>Pre-orders for you</h2>
+      <h2 data-i18n="preorders_for_you">Pre-orders for you</h2>
       <div id="deskOrders"></div>
-      <h2>Your items</h2>
+      <h2 data-i18n="your_items">Your items</h2>
       <div id="deskItems"></div>
     </section>
 
     <!-- Organizer -->
     <section id="view-studio" hidden>
-      <h2>The market</h2>
+      <h2 data-i18n="the_market">The market</h2>
       <p id="studioStats" class="muted small"></p>
 
       <div class="card">
-        <h3>1 · Paste the weekly list</h3>
+        <h3>1 · <span data-i18n="paste_list">Paste the weekly list</span></h3>
         <textarea id="pasteBox" rows="6" placeholder="Paste the WhatsApp message with 'Farmer wise list of items'…"></textarea>
-        <button class="primary" id="btnExtract">Read the list</button>
+        <button class="primary" id="btnExtract" data-i18n="read_list">Read the list</button>
       </div>
 
       <div class="card">
-        <h3>2 · Share it</h3>
+        <h3>2 · <span data-i18n="share_it">Share it</span></h3>
         <p class="muted small">The customer link carries the whole list. Paste it in the WhatsApp group; anyone who taps it sees this market, with nothing to install.</p>
-        <button class="primary" id="btnPublish">Copy customer link</button>
-        <button class="ghost" id="btnExport">Download market-data.json</button>
+        <button class="primary" id="btnPublish" data-i18n="copy_link">Copy customer link</button>
+        <button class="ghost" id="btnExport" data-i18n="download_json">Download market-data.json</button>
         <input id="shareOut" readonly placeholder="The link appears here">
       </div>
 
       <div class="card">
-        <h3>3 · People &amp; roles</h3>
+        <h3>3 · <span data-i18n="people">People &amp; roles</span></h3>
         <p class="muted small">The number decides what someone sees. Add farmers here, then send each one their access link on WhatsApp — one tap and their phone knows who they are.</p>
         <div class="pills" id="userCounts"></div>
         <div id="peopleList"></div>
         <div class="addperson">
-          <input id="pName" placeholder="Name">
-          <input id="pPhone" inputmode="tel" placeholder="WhatsApp number">
+          <input id="pName" data-i18n-ph="name" placeholder="Name">
+          <input id="pPhone" inputmode="tel" data-i18n-ph="phone" placeholder="WhatsApp number">
           <select id="pRole">
             <option value="farmer">Farmer</option>
             <option value="organizer">Organizer</option>
             <option value="customer">Customer</option>
           </select>
-          <input id="pCode" placeholder="Access code (optional)">
-          <button class="primary" id="btnAddPerson">Add</button>
+          <input id="pCode" data-i18n-ph="code" placeholder="Access code (optional)">
+          <button class="primary" id="btnAddPerson" data-i18n="add_person">Add</button>
         </div>
       </div>
     </section>
 
     <!-- Account -->
     <section id="view-account" hidden>
-      <h2>Account</h2>
+      <h2 data-i18n="account">Account</h2>
       <div class="card" id="acctBody"></div>
       <div class="card">
-        <h3>Language</h3>
+        <h3 data-i18n="language">Language</h3>
         <div class="pills" id="langRow"></div>
       </div>
       <div class="card">
-        <h3>About</h3>
-        <p class="muted small">Runs entirely on this phone. No account, no server, no data leaves the device. Built for the Kakkanad Sunday organic farmers' market.</p>
-        <p class="muted small" id="buildStamp">v3.3 · 20 Dec 2026</p>
+        <h3 data-i18n="about">About</h3>
+        <p class="muted small" data-i18n="about_text">Runs entirely on this phone. No account, no server, no data leaves the device. Built for the Kakkanad Sunday organic farmers' market.</p>
+        <p class="muted small" id="buildStamp">v3.5 · 20 Dec 2026</p>
       </div>
     </section>
   </main>
@@ -124,8 +122,8 @@
   <div id="basketBar" class="basketbar" hidden>
     <div><b id="basketCount"></b> <span id="basketTotal"></span></div>
     <div class="rowbtns">
-      <button class="ghost sm" id="btnClear">Clear</button>
-      <button class="primary" id="btnConfirm">Confirm pre-order</button>
+      <button class="ghost sm" id="btnClear" data-i18n="clear">Clear</button>
+      <button class="primary" id="btnConfirm" data-i18n="confirm">Confirm pre-order</button>
     </div>
   </div>
 

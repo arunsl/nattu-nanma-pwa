@@ -155,7 +155,7 @@
  "items": [
   {
    "id": 1,
-   "name": "മുരിങ്ങ ഇല",
+   "name": "Drumstick Leaves (Muringa Ila)",
    "farmer": "Hariram",
    "qty": "1",
    "unit": "bunch",
@@ -166,7 +166,7 @@
   },
   {
    "id": 2,
-   "name": "പൊന്നങ്കണ്ണി ചീര",
+   "name": "Ponnanganni Spinach (Cheera)",
    "farmer": "Hariram",
    "qty": "1",
    "unit": "bunch",
@@ -177,7 +177,7 @@
   },
   {
    "id": 3,
-   "name": "കോവയ്ക്ക",
+   "name": "Ivy Gourd (Kovakka)",
    "farmer": "Hariram",
    "qty": "250",
    "unit": "g",
@@ -188,7 +188,7 @@
   },
   {
    "id": 4,
-   "name": "കറിവേപ്പില",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Hariram",
    "qty": "1",
    "unit": "bunch",
@@ -210,7 +210,7 @@
   },
   {
    "id": 6,
-   "name": "ചക്കിൽ ആട്ടിയ വെളിച്ചെണ്ണ - Rotory Cold Pressed Coconut oil",
+   "name": "Cold-Pressed Coconut Oil",
    "farmer": "Hariram",
    "qty": "25",
    "unit": "l",
@@ -221,7 +221,7 @@
   },
   {
    "id": 7,
-   "name": "തലയിൽ തേക്കാൻ കാച്ചിയ വെളിച്ചെണ്ണ - Hair oil",
+   "name": "Herbal Hair Oil",
    "farmer": "Hariram",
    "qty": "4",
    "unit": "bottle",
@@ -232,7 +232,7 @@
   },
   {
    "id": 8,
-   "name": "Ponnagani cheera",
+   "name": "Ponnanganni Spinach (Cheera)",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -243,7 +243,7 @@
   },
   {
    "id": 9,
-   "name": "Sarvasuganthi",
+   "name": "Allspice Leaves (Sarvasuganthi)",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -254,7 +254,7 @@
   },
   {
    "id": 10,
-   "name": "Pindi",
+   "name": "Banana Stem (Pindi)",
    "farmer": "Libin Jose",
    "qty": "4",
    "unit": "nos",
@@ -265,7 +265,7 @@
   },
   {
    "id": 11,
-   "name": "Cheera chembe",
+   "name": "Colocasia / Spinach Yam (Cheera Chembu)",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -276,7 +276,7 @@
   },
   {
    "id": 12,
-   "name": "Erumpan puli",
+   "name": "Bilimbi (Irumban Puli)",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -287,7 +287,7 @@
   },
   {
    "id": 13,
-   "name": "Kanthari mulak",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -298,7 +298,7 @@
   },
   {
    "id": 14,
-   "name": "Robusta",
+   "name": "Robusta Banana",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -309,7 +309,7 @@
   },
   {
    "id": 15,
-   "name": "Palenkodan",
+   "name": "Palayankodan Banana",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -320,7 +320,7 @@
   },
   {
    "id": 16,
-   "name": "Pappaya",
+   "name": "Papaya",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -331,7 +331,7 @@
   },
   {
    "id": 17,
-   "name": "Vechur cow curd",
+   "name": "Vechur Cow Curd",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -342,7 +342,7 @@
   },
   {
    "id": 18,
-   "name": "Free range chicken eggs -10.",
+   "name": "Free-Range Chicken Eggs",
    "farmer": "Libin Jose",
    "qty": "",
    "unit": "",
@@ -353,7 +353,7 @@
   },
   {
    "id": 19,
-   "name": "Mushroom",
+   "name": "Fresh Mushroom",
    "farmer": "Sainty Antony",
    "qty": "30",
    "unit": "pkt",
@@ -364,7 +364,7 @@
   },
   {
    "id": 20,
-   "name": "Milk",
+   "name": "Fresh Farm Milk",
    "farmer": "Sainty Antony",
    "qty": "",
    "unit": "",
@@ -375,7 +375,7 @@
   },
   {
    "id": 21,
-   "name": "Curd",
+   "name": "Farm Curd",
    "farmer": "Sainty Antony",
    "qty": "25",
    "unit": "nos",
@@ -386,7 +386,7 @@
   },
   {
    "id": 22,
-   "name": "Turmeric powder",
+   "name": "Turmeric Powder",
    "farmer": "Sainty Antony",
    "qty": "10",
    "unit": "pkt",
@@ -397,7 +397,7 @@
   },
   {
    "id": 23,
-   "name": "Mushroom curry",
+   "name": "Mushroom Curry",
    "farmer": "Sainty Antony",
    "qty": "10",
    "unit": "pkt",
@@ -408,7 +408,7 @@
   },
   {
    "id": 24,
-   "name": "Raw papaya",
+   "name": "Raw Papaya",
    "farmer": "Sainty Antony",
    "qty": "3",
    "unit": "nos",
@@ -419,7 +419,7 @@
   },
   {
    "id": 25,
-   "name": "Curry leaves",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Sainty Antony",
    "qty": "2",
    "unit": "nos",
@@ -430,7 +430,7 @@
   },
   {
    "id": 26,
-   "name": "Kaadamutta",
+   "name": "Quail Eggs (Kaadamutta)",
    "farmer": "Sainty Antony",
    "qty": "30",
    "unit": "pkt",
@@ -441,7 +441,7 @@
   },
   {
    "id": 27,
-   "name": "ഞാലിപ്പൂവൻ പഴം",
+   "name": "Njalipoovan Banana",
    "farmer": "Joji Xavier",
    "qty": "3",
    "unit": "kg",
@@ -452,7 +452,7 @@
   },
   {
    "id": 28,
-   "name": "കുമ്പളങ്ങ",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "Joji Xavier",
    "qty": "2",
    "unit": "nos",
@@ -463,7 +463,7 @@
   },
   {
    "id": 29,
-   "name": "വേപ്പില",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Joji Xavier",
    "qty": "5",
    "unit": "bunch",
@@ -474,7 +474,7 @@
   },
   {
    "id": 30,
-   "name": "മുരിങ്ങയില",
+   "name": "Drumstick Leaves (Muringa Ila)",
    "farmer": "Joji Xavier",
    "qty": "5",
    "unit": "bunch",
@@ -485,7 +485,7 @@
   },
   {
    "id": 31,
-   "name": "ചേന",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "Joji Xavier",
    "qty": "1",
    "unit": "nos",
@@ -496,7 +496,7 @@
   },
   {
    "id": 32,
-   "name": "കുരുമുളക്",
+   "name": "Black Pepper (Kurumulaku)",
    "farmer": "Joji Xavier",
    "qty": "250",
    "unit": "g",
@@ -507,7 +507,7 @@
   },
   {
    "id": 33,
-   "name": "not taking any orders for tmrow 6/12/26",
+   "name": "Not Taking Any Orders For Tmrow 6/12/26",
    "farmer": "Sanjeev",
    "qty": "",
    "unit": "",
@@ -518,7 +518,7 @@
   },
   {
    "id": 34,
-   "name": "Green papaya",
+   "name": "Raw Papaya",
    "farmer": "Sanjeev",
    "qty": "4",
    "unit": "nos",
@@ -529,7 +529,7 @@
   },
   {
    "id": 35,
-   "name": "Mathan leaves",
+   "name": "Pumpkin Leaves (Mathan Ila)",
    "farmer": "Sanjeev",
    "qty": "4",
    "unit": "nos",
@@ -540,7 +540,7 @@
   },
   {
    "id": 36,
-   "name": "Venda",
+   "name": "Lady's Finger / Okra (Venda)",
    "farmer": "Sanjeev",
    "qty": "4",
    "unit": "kg",
@@ -551,7 +551,7 @@
   },
   {
    "id": 37,
-   "name": "Kappa",
+   "name": "Tapioca (Kappa)",
    "farmer": "Sanjeev",
    "qty": "10",
    "unit": "kg",
@@ -562,7 +562,7 @@
   },
   {
    "id": 38,
-   "name": "Chena",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "Sanjeev",
    "qty": "4",
    "unit": "nos",
@@ -573,7 +573,7 @@
   },
   {
    "id": 39,
-   "name": "Kanthari",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Sanjeev",
    "qty": "300",
    "unit": "g",
@@ -584,7 +584,7 @@
   },
   {
    "id": 40,
-   "name": "Curd",
+   "name": "Farm Curd",
    "farmer": "Anoop",
    "qty": "",
    "unit": "",
@@ -595,7 +595,7 @@
   },
   {
    "id": 41,
-   "name": "Venda",
+   "name": "Lady's Finger / Okra (Venda)",
    "farmer": "Anoop",
    "qty": "3",
    "unit": "kg",
@@ -606,7 +606,7 @@
   },
   {
    "id": 42,
-   "name": "Brinjal",
+   "name": "Brinjal (Vazhuthana)",
    "farmer": "Anoop",
    "qty": "2",
    "unit": "kg",
@@ -617,7 +617,7 @@
   },
   {
    "id": 43,
-   "name": "Mathan",
+   "name": "Pumpkin (Mathan)",
    "farmer": "Anoop",
    "qty": "10",
    "unit": "kg",
@@ -628,7 +628,7 @@
   },
   {
    "id": 44,
-   "name": "Kumbalam",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "Anoop",
    "qty": "3",
    "unit": "kg",
@@ -639,7 +639,7 @@
   },
   {
    "id": 45,
-   "name": "Churakka",
+   "name": "Bottle Gourd (Churakka)",
    "farmer": "Anoop",
    "qty": "8",
    "unit": "kg",
@@ -672,7 +672,7 @@
   },
   {
    "id": 48,
-   "name": "Pappaya raw",
+   "name": "Raw Papaya",
    "farmer": "Anoop",
    "qty": "",
    "unit": "",
@@ -683,7 +683,7 @@
   },
   {
    "id": 49,
-   "name": "Cheera chembu",
+   "name": "Colocasia / Spinach Yam (Cheera Chembu)",
    "farmer": "Anoop",
    "qty": "",
    "unit": "",
@@ -694,7 +694,7 @@
   },
   {
    "id": 50,
-   "name": "Sambar cheera",
+   "name": "Sambar Spinach (Sambar Cheera)",
    "farmer": "Anoop",
    "qty": "",
    "unit": "",
@@ -705,7 +705,7 @@
   },
   {
    "id": 51,
-   "name": "Ghee",
+   "name": "Pure Desi Ghee",
    "farmer": "Kishor",
    "qty": "4",
    "unit": "bottle",
@@ -716,7 +716,7 @@
   },
   {
    "id": 52,
-   "name": "Paneer",
+   "name": "Fresh Paneer",
    "farmer": "Kishor",
    "qty": "25",
    "unit": "pkt",
@@ -727,7 +727,7 @@
   },
   {
    "id": 53,
-   "name": "Butter",
+   "name": "Farm Butter",
    "farmer": "Kishor",
    "qty": "4",
    "unit": "pkt",
@@ -738,7 +738,7 @@
   },
   {
    "id": 54,
-   "name": "Butter milk",
+   "name": "Buttermilk (Sambharam)",
    "farmer": "Kishor",
    "qty": "8",
    "unit": "l",
@@ -749,7 +749,7 @@
   },
   {
    "id": 55,
-   "name": "കാന്താരി",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Thankam sreedharan",
    "qty": "300",
    "unit": "g",
@@ -760,7 +760,7 @@
   },
   {
    "id": 56,
-   "name": "കുമ്പളം",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "Thankam sreedharan",
    "qty": "3",
    "unit": "kg",
@@ -771,7 +771,7 @@
   },
   {
    "id": 57,
-   "name": "വേപ്പില",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Thankam sreedharan",
    "qty": "",
    "unit": "",
@@ -782,7 +782,7 @@
   },
   {
    "id": 58,
-   "name": "പിണ്ടി",
+   "name": "Banana Stem (Pindi)",
    "farmer": "Thankam sreedharan",
    "qty": "",
    "unit": "",
@@ -793,9 +793,9 @@
   },
   {
    "id": 59,
-   "name": "കുടം പുളി",
+   "name": "Malabar Tamarind (Kudampuli)",
    "farmer": "Thankam sreedharan",
-   "qty": "0.5",
+   "qty": "500",
    "unit": "kg",
    "price": "",
    "category": "Vegetables & others",
@@ -804,7 +804,7 @@
   },
   {
    "id": 60,
-   "name": "പപ്പായ പച്ച",
+   "name": "Raw Papaya",
    "farmer": "Thankam sreedharan",
    "qty": "4",
    "unit": "kg",
@@ -815,7 +815,7 @@
   },
   {
    "id": 61,
-   "name": "ചേന",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "Thankam sreedharan",
    "qty": "3",
    "unit": "kg",
@@ -826,7 +826,7 @@
   },
   {
    "id": 62,
-   "name": "പാളയൻ പഴം",
+   "name": "Palayankodan Banana",
    "farmer": "Thankam sreedharan",
    "qty": "6",
    "unit": "kg",
@@ -837,7 +837,7 @@
   },
   {
    "id": 63,
-   "name": "ഇടിയൻ ചക്ക",
+   "name": "Tender Jackfruit (Idichakka)",
    "farmer": "Thankam sreedharan",
    "qty": "7",
    "unit": "nos",
@@ -848,7 +848,7 @@
   },
   {
    "id": 64,
-   "name": "കപ്പ പുഴുങ്ങിഴത്",
+   "name": "Tapioca (Kappa)",
    "farmer": "Thankam sreedharan",
    "qty": "",
    "unit": "",
@@ -859,7 +859,7 @@
   },
   {
    "id": 65,
-   "name": "പാളയൻ പച്ച",
+   "name": "Raw Palayankodan Banana",
    "farmer": "Thankam sreedharan",
    "qty": "3",
    "unit": "kg",
@@ -870,7 +870,7 @@
   },
   {
    "id": 66,
-   "name": "കുടപ്പൻ",
+   "name": "Banana Flower (Kudappan)",
    "farmer": "Thankam sreedharan",
    "qty": "3",
    "unit": "nos",
@@ -881,7 +881,7 @@
   },
   {
    "id": 67,
-   "name": "ഇഞ്ചി",
+   "name": "Ginger",
    "farmer": "Thankam sreedharan",
    "qty": "1",
    "unit": "kg",
@@ -892,7 +892,7 @@
   },
   {
    "id": 68,
-   "name": "ചേമ്പ്",
+   "name": "Colocasia (Chembu)",
    "farmer": "Thankam sreedharan",
    "qty": "2",
    "unit": "kg",
@@ -903,7 +903,7 @@
   },
   {
    "id": 69,
-   "name": "ഈർക്കിളി ചൂൽ",
+   "name": "Coconut Leaf Broom (Eerkkil)",
    "farmer": "Thankam sreedharan",
    "qty": "1",
    "unit": "nos",
@@ -936,7 +936,7 @@
   },
   {
    "id": 72,
-   "name": "ചാമ്പക്ക",
+   "name": "Rose Apple (Chambakka)",
    "farmer": "Thankam sreedharan",
    "qty": "",
    "unit": "",
@@ -946,19 +946,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 73,
-   "name": "കുടംപുളി",
-   "farmer": "Thankam sreedharan",
-   "qty": "500",
-   "unit": "g",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 74,
-   "name": "ചക്ക പച്ച",
+   "name": "Jackfruit (Chakka)",
    "farmer": "Thankam sreedharan",
    "qty": "2",
    "unit": "kg",
@@ -969,7 +958,7 @@
   },
   {
    "id": 75,
-   "name": "ഞാലി പഴം",
+   "name": "Njalipoovan Banana",
    "farmer": "Thankam sreedharan",
    "qty": "3",
    "unit": "kg",
@@ -980,7 +969,7 @@
   },
   {
    "id": 76,
-   "name": "ഏത്ത പച്ച",
+   "name": "Raw Nendran Banana",
    "farmer": "Thankam sreedharan",
    "qty": "2",
    "unit": "kg",
@@ -1024,7 +1013,7 @@
   },
   {
    "id": 80,
-   "name": "Muringa leaves",
+   "name": "Muringa Leaves",
    "farmer": "Koikkara Agro",
    "qty": "2",
    "unit": "nos",
@@ -1035,7 +1024,7 @@
   },
   {
    "id": 81,
-   "name": "Saambaar cheera",
+   "name": "Saambaar Cheera",
    "farmer": "Koikkara Agro",
    "qty": "2",
    "unit": "nos",
@@ -1046,7 +1035,7 @@
   },
   {
    "id": 82,
-   "name": "Chilli bajji",
+   "name": "Chilli Bajji",
    "farmer": "Koikkara Agro",
    "qty": "400",
    "unit": "g",
@@ -1057,7 +1046,7 @@
   },
   {
    "id": 83,
-   "name": "Banana stem",
+   "name": "Banana Stem",
    "farmer": "Koikkara Agro",
    "qty": "4",
    "unit": "nos",
@@ -1079,7 +1068,7 @@
   },
   {
    "id": 85,
-   "name": "പച്ച മുളക് (സിറ, ബുള്ളറ്റ്)",
+   "name": "Green Chilli",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1090,7 +1079,7 @@
   },
   {
    "id": 86,
-   "name": "പച്ച കാന്താരി",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1101,7 +1090,7 @@
   },
   {
    "id": 87,
-   "name": "വഴുതന (വയലറ്റ് ഉണ്ട, പച്ച നീളൻ, വയലറ്റ് നീളൻ)",
+   "name": "Brinjal (Vazhuthana)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1112,7 +1101,7 @@
   },
   {
    "id": 88,
-   "name": "തണ്ണിമത്തൻ",
+   "name": "Pumpkin (Mathan)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1134,7 +1123,7 @@
   },
   {
    "id": 90,
-   "name": "പാവൽ മായ",
+   "name": "Pointed Gourd (Paval)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1145,7 +1134,7 @@
   },
   {
    "id": 91,
-   "name": "ചുരയ്ക്ക",
+   "name": "Bottle Gourd (Churakka)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1156,18 +1145,7 @@
   },
   {
    "id": 92,
-   "name": "കുമ്പളം",
-   "farmer": "Koikkara Agro",
-   "qty": "",
-   "unit": "",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
-   "id": 93,
-   "name": "മത്തൻ",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1178,7 +1156,7 @@
   },
   {
    "id": 94,
-   "name": "കുറ്റി പയർ",
+   "name": "Cowpea (Kuttipayar)",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1189,7 +1167,7 @@
   },
   {
    "id": 95,
-   "name": "പുതിന",
+   "name": "Mint",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1211,7 +1189,7 @@
   },
   {
    "id": 97,
-   "name": "ഞാലിപ്പൂവൻ",
+   "name": "Njalipoovan Banana",
    "farmer": "Koikkara Agro",
    "qty": "",
    "unit": "",
@@ -1244,18 +1222,7 @@
   },
   {
    "id": 100,
-   "name": "പയറു മുളപ്പിച്ചത്",
-   "farmer": "Natural Ayurvedic Herbal      Products",
-   "qty": "",
-   "unit": "",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
-   "id": 101,
-   "name": "മുതിര മുളപ്പിച്ചത്",
+   "name": "Sprouted Green Gram",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1266,7 +1233,7 @@
   },
   {
    "id": 102,
-   "name": "കാന്താരി",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1277,7 +1244,7 @@
   },
   {
    "id": 103,
-   "name": "ABC Lehyam half kg",
+   "name": "ABC Lehyam",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1288,7 +1255,7 @@
   },
   {
    "id": 104,
-   "name": "Hair Oil",
+   "name": "Herbal Hair Oil",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "100",
    "unit": "ml",
@@ -1299,7 +1266,7 @@
   },
   {
    "id": 105,
-   "name": "Black Oil",
+   "name": "Black Herbal Oil",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1321,7 +1288,7 @@
   },
   {
    "id": 107,
-   "name": "Black henna",
+   "name": "Black Henna",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1343,7 +1310,7 @@
   },
   {
    "id": 109,
-   "name": "Faice pack.",
+   "name": "Faice Pack.",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1354,7 +1321,7 @@
   },
   {
    "id": 110,
-   "name": "brown Henna",
+   "name": "Brown Henna",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1387,7 +1354,7 @@
   },
   {
    "id": 113,
-   "name": "shanghupudhpam)",
+   "name": "Shanghupudhpam)",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1431,7 +1398,7 @@
   },
   {
    "id": 117,
-   "name": "squash",
+   "name": "Squash",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1442,7 +1409,7 @@
   },
   {
    "id": 118,
-   "name": "Nannari Surbat .1 ltrl 400 rs",
+   "name": "Nannari Sarbath",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1475,7 +1442,7 @@
   },
   {
    "id": 121,
-   "name": "കുരുമുളക്",
+   "name": "Black Pepper (Kurumulaku)",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1552,7 +1519,7 @@
   },
   {
    "id": 128,
-   "name": "Mouth fall smells",
+   "name": "Mouth Fall Smells",
    "farmer": "Natural Ayurvedic Herbal      Products",
    "qty": "",
    "unit": "",
@@ -1662,7 +1629,7 @@
   },
   {
    "id": 138,
-   "name": "ആത്തചക്ക",
+   "name": "Jackfruit (Chakka)",
    "farmer": "kureekal Brothers",
    "qty": "500",
    "unit": "g",
@@ -1717,7 +1684,7 @@
   },
   {
    "id": 143,
-   "name": "പിണ്ടി",
+   "name": "Banana Stem (Pindi)",
    "farmer": "kureekal Brothers",
    "qty": "12",
    "unit": "nos",
@@ -1728,7 +1695,7 @@
   },
   {
    "id": 144,
-   "name": "കുടപ്പൻ",
+   "name": "Banana Flower (Kudappan)",
    "farmer": "kureekal Brothers",
    "qty": "5",
    "unit": "nos",
@@ -1794,21 +1761,10 @@
   },
   {
    "id": 150,
-   "name": "പച്ചമുളക് -1oog",
+   "name": "Green Chilli",
    "farmer": "kureekal Brothers",
    "qty": "",
    "unit": "",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
-   "id": 151,
-   "name": "ചക്കവരട്ടിയത്",
-   "farmer": "kureekal Brothers",
-   "qty": "250",
-   "unit": "g",
    "price": "",
    "category": "Vegetables & others",
    "status": "Open",
@@ -1827,7 +1783,7 @@
   },
   {
    "id": 153,
-   "name": "വേപ്പില",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "kureekal Brothers",
    "qty": "5",
    "unit": "nos",
@@ -1837,19 +1793,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 154,
-   "name": "വേപ്പില ചീര",
-   "farmer": "kureekal Brothers",
-   "qty": "2",
-   "unit": "nos",
-   "price": "",
-   "category": "Leafy greens",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 155,
-   "name": "സാമ്പാർ ചീര",
+   "name": "Sambar Spinach (Sambar Cheera)",
    "farmer": "kureekal Brothers",
    "qty": "2",
    "unit": "nos",
@@ -1860,7 +1805,7 @@
   },
   {
    "id": 156,
-   "name": "കുരുമുളക് -1oog",
+   "name": "Black Pepper (Kurumulaku)",
    "farmer": "kureekal Brothers",
    "qty": "",
    "unit": "",
@@ -1904,7 +1849,7 @@
   },
   {
    "id": 160,
-   "name": "കുമ്പളങ്ങ",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "kureekal Brothers",
    "qty": "8",
    "unit": "nos",
@@ -1948,7 +1893,7 @@
   },
   {
    "id": 164,
-   "name": "കപ്പ",
+   "name": "Tapioca (Kappa)",
    "farmer": "kureekal Brothers",
    "qty": "2",
    "unit": "kg",
@@ -1959,7 +1904,7 @@
   },
   {
    "id": 165,
-   "name": "ചേമ്പ്",
+   "name": "Colocasia (Chembu)",
    "farmer": "kureekal Brothers",
    "qty": "2",
    "unit": "kg",
@@ -1970,7 +1915,7 @@
   },
   {
    "id": 166,
-   "name": "മുരിങ്ങയില",
+   "name": "Drumstick Leaves (Muringa Ila)",
    "farmer": "kureekal Brothers",
    "qty": "2",
    "unit": "nos",
@@ -1992,7 +1937,7 @@
   },
   {
    "id": 168,
-   "name": "Passion fruit",
+   "name": "Passion Fruit",
    "farmer": "Babu Sebastian",
    "qty": "10",
    "unit": "kg",
@@ -2003,7 +1948,7 @@
   },
   {
    "id": 169,
-   "name": "Passion fruit squash",
+   "name": "Passion Fruit Squash",
    "farmer": "Babu Sebastian",
    "qty": "5",
    "unit": "nos",
@@ -2014,7 +1959,7 @@
   },
   {
    "id": 170,
-   "name": "Red lady pappaya",
+   "name": "Papaya",
    "farmer": "Babu Sebastian",
    "qty": "15",
    "unit": "nos",
@@ -2091,7 +2036,7 @@
   },
   {
    "id": 177,
-   "name": "Kuttipayar",
+   "name": "Cowpea (Kuttipayar)",
    "farmer": "Babu Sebastian",
    "qty": "5",
    "unit": "kg",
@@ -2102,7 +2047,7 @@
   },
   {
    "id": 178,
-   "name": "Cleaned koorkka",
+   "name": "Cleaned Koorkka",
    "farmer": "Babu Sebastian",
    "qty": "10",
    "unit": "kg",
@@ -2113,7 +2058,7 @@
   },
   {
    "id": 179,
-   "name": "Kanthari",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Babu Sebastian",
    "qty": "300",
    "unit": "g",
@@ -2123,19 +2068,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 180,
-   "name": "Vellakanthari",
-   "farmer": "Babu Sebastian",
-   "qty": "200",
-   "unit": "g",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 181,
-   "name": "Curry chilli",
+   "name": "Curry Chilli",
    "farmer": "Babu Sebastian",
    "qty": "1",
    "unit": "kg",
@@ -2146,7 +2080,7 @@
   },
   {
    "id": 182,
-   "name": "green cheera",
+   "name": "Green Cheera",
    "farmer": "Babu Sebastian",
    "qty": "10",
    "unit": "kg",
@@ -2156,19 +2090,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 183,
-   "name": "Green pappaya",
-   "farmer": "Babu Sebastian",
-   "qty": "2",
-   "unit": "nos",
-   "price": "",
-   "category": "Fruits",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 184,
-   "name": "Unda mulak(erumulak)",
+   "name": "Unda Mulak(Erumulak)",
    "farmer": "Babu Sebastian",
    "qty": "200",
    "unit": "g",
@@ -2190,7 +2113,7 @@
   },
   {
    "id": 186,
-   "name": "ഞാലിപ്പൂവൻ",
+   "name": "Njalipoovan Banana",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "5",
    "unit": "kg",
@@ -2212,7 +2135,7 @@
   },
   {
    "id": 188,
-   "name": "ചേന",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "5",
    "unit": "kg",
@@ -2223,7 +2146,7 @@
   },
   {
    "id": 189,
-   "name": "ഇടിച്ചക്ക",
+   "name": "Tender Jackfruit (Idichakka)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "",
    "unit": "",
@@ -2245,7 +2168,7 @@
   },
   {
    "id": 191,
-   "name": "പിണ്ടി",
+   "name": "Banana Stem (Pindi)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "6",
    "unit": "nos",
@@ -2256,7 +2179,7 @@
   },
   {
    "id": 192,
-   "name": "മുരിങ്ങയില",
+   "name": "Drumstick Leaves (Muringa Ila)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "4",
    "unit": "nos",
@@ -2267,7 +2190,7 @@
   },
   {
    "id": 193,
-   "name": "കറിവേപ്പില",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "",
    "unit": "",
@@ -2289,7 +2212,7 @@
   },
   {
    "id": 195,
-   "name": "ചീര ചേമ്പ്",
+   "name": "Colocasia / Spinach Yam (Cheera Chembu)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "",
    "unit": "",
@@ -2333,9 +2256,9 @@
   },
   {
    "id": 199,
-   "name": "കപ്പങ്",
+   "name": "Tapioca (Kappa)",
    "farmer": "VENUGOPALAN NAIR",
-   "qty": "3",
+   "qty": "5",
    "unit": "nos",
    "price": "",
    "category": "Vegetables & others",
@@ -2354,19 +2277,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 201,
-   "name": "കപ്പ",
-   "farmer": "VENUGOPALAN NAIR",
-   "qty": "5",
-   "unit": "kg",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 202,
-   "name": "കാച്ചിൽ",
+   "name": "Lesser Yam (Kaachil)",
    "farmer": "VENUGOPALAN NAIR",
    "qty": "3",
    "unit": "kg",
@@ -2388,7 +2300,7 @@
   },
   {
    "id": 204,
-   "name": "No pre-booking",
+   "name": "No Pre-Booking",
    "farmer": "Arunima N Sankar",
    "qty": "",
    "unit": "",
@@ -2399,7 +2311,7 @@
   },
   {
    "id": 205,
-   "name": "Palayam kodan",
+   "name": "Palayankodan Banana",
    "farmer": "Arunima N Sankar",
    "qty": "5",
    "unit": "kg",
@@ -2410,7 +2322,7 @@
   },
   {
    "id": 206,
-   "name": "Redlady papaya - 8N",
+   "name": "Red Lady Papaya",
    "farmer": "Arunima N Sankar",
    "qty": "",
    "unit": "",
@@ -2421,7 +2333,7 @@
   },
   {
    "id": 207,
-   "name": "Salad cucumber",
+   "name": "Salad Cucumber",
    "farmer": "Arunima N Sankar",
    "qty": "10",
    "unit": "kg",
@@ -2432,7 +2344,7 @@
   },
   {
    "id": 208,
-   "name": "കുറ്റിപയർ",
+   "name": "Cowpea (Kuttipayar)",
    "farmer": "Arunima N Sankar",
    "qty": "2",
    "unit": "kg",
@@ -2454,7 +2366,7 @@
   },
   {
    "id": 210,
-   "name": "Red cheera and green cheera - 15 b",
+   "name": "Green Cheera",
    "farmer": "Arunima N Sankar",
    "qty": "",
    "unit": "",
@@ -2476,7 +2388,7 @@
   },
   {
    "id": 212,
-   "name": "Kasthuri Manjal podi",
+   "name": "Kasthuri Manjal Podi",
    "farmer": "Arunima N Sankar",
    "qty": "",
    "unit": "",
@@ -2487,7 +2399,7 @@
   },
   {
    "id": 213,
-   "name": "Kappa",
+   "name": "Tapioca (Kappa)",
    "farmer": "Arunima N Sankar",
    "qty": "15",
    "unit": "kg",
@@ -2498,7 +2410,7 @@
   },
   {
    "id": 214,
-   "name": "Kuttipayar leaf",
+   "name": "Cowpea (Kuttipayar)",
    "farmer": "K v s mani",
    "qty": "6",
    "unit": "nos",
@@ -2509,7 +2421,7 @@
   },
   {
    "id": 215,
-   "name": "Mathen leaf",
+   "name": "Mathen Leaf",
    "farmer": "K v s mani",
    "qty": "2",
    "unit": "nos",
@@ -2519,19 +2431,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 216,
-   "name": "Kuttipayar",
-   "farmer": "K v s mani",
-   "qty": "1",
-   "unit": "kg",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 217,
-   "name": "Vendaka",
+   "name": "Lady's Finger / Okra (Venda)",
    "farmer": "K v s mani",
    "qty": "1",
    "unit": "kg",
@@ -2553,7 +2454,7 @@
   },
   {
    "id": 219,
-   "name": "Raw papaya",
+   "name": "Raw Papaya",
    "farmer": "കല",
    "qty": "",
    "unit": "",
@@ -2564,7 +2465,7 @@
   },
   {
    "id": 220,
-   "name": "Sambaar cheera 2 bunches",
+   "name": "Sambaar Cheera 2 Bunches",
    "farmer": "കല",
    "qty": "",
    "unit": "",
@@ -2575,7 +2476,7 @@
   },
   {
    "id": 221,
-   "name": "Velicheera",
+   "name": "Veli Spinach (Veli Cheera)",
    "farmer": "കല",
    "qty": "",
    "unit": "",
@@ -2597,7 +2498,7 @@
   },
   {
    "id": 223,
-   "name": "Coconut chutney powder",
+   "name": "Coconut Chutney Powder",
    "farmer": "കല",
    "qty": "",
    "unit": "",
@@ -2619,7 +2520,7 @@
   },
   {
    "id": 225,
-   "name": "Sambar powder.",
+   "name": "Sambar Powder.",
    "farmer": "കല",
    "qty": "4",
    "unit": "bottle",
@@ -2630,7 +2531,7 @@
   },
   {
    "id": 226,
-   "name": "Garam masala.",
+   "name": "Garam Masala.",
    "farmer": "കല",
    "qty": "1",
    "unit": "box",
@@ -2652,7 +2553,7 @@
   },
   {
    "id": 228,
-   "name": "Veg cutlet.",
+   "name": "Veg Cutlet.",
    "farmer": "കല",
    "qty": "7",
    "unit": "pkt",
@@ -2685,7 +2586,7 @@
   },
   {
    "id": 231,
-   "name": "Whole wheat masala biscuits.",
+   "name": "Whole Wheat Masala Biscuits.",
    "farmer": "കല",
    "qty": "5",
    "unit": "pkt",
@@ -2707,7 +2608,7 @@
   },
   {
    "id": 233,
-   "name": "White lemon pickle.",
+   "name": "White Lemon Pickle.",
    "farmer": "കല",
    "qty": "4",
    "unit": "bottle",
@@ -2718,7 +2619,7 @@
   },
   {
    "id": 234,
-   "name": "Salted gooseberry",
+   "name": "Salted Gooseberry",
    "farmer": "കല",
    "qty": "",
    "unit": "",
@@ -2729,7 +2630,7 @@
   },
   {
    "id": 235,
-   "name": "No advance bookings.",
+   "name": "No Advance Bookings.",
    "farmer": "Harikrishnan",
    "qty": "",
    "unit": "",
@@ -2751,7 +2652,7 @@
   },
   {
    "id": 237,
-   "name": "Curry leaves",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Harikrishnan",
    "qty": "10",
    "unit": "nos",
@@ -2762,7 +2663,7 @@
   },
   {
    "id": 238,
-   "name": "Nithyavazhuthana",
+   "name": "Brinjal (Vazhuthana)",
    "farmer": "Harikrishnan",
    "qty": "2",
    "unit": "kg",
@@ -2784,7 +2685,7 @@
   },
   {
    "id": 240,
-   "name": "Pappaya",
+   "name": "Papaya",
    "farmer": "Harikrishnan",
    "qty": "3",
    "unit": "kg",
@@ -2795,7 +2696,7 @@
   },
   {
    "id": 241,
-   "name": "Kanthari",
+   "name": "Bird's Eye Chilli (Kanthari)",
    "farmer": "Harikrishnan",
    "qty": "100",
    "unit": "g",
@@ -2806,7 +2707,7 @@
   },
   {
    "id": 242,
-   "name": "Black pepper",
+   "name": "Black Pepper (Kurumulaku)",
    "farmer": "Harikrishnan",
    "qty": "500",
    "unit": "g",
@@ -2817,7 +2718,7 @@
   },
   {
    "id": 243,
-   "name": "Dried mahkota Dewa",
+   "name": "Dried Mahkota Dewa",
    "farmer": "Harikrishnan",
    "qty": "250",
    "unit": "g",
@@ -2828,7 +2729,7 @@
   },
   {
    "id": 244,
-   "name": "Dried puli pickle",
+   "name": "Dried Puli Pickle",
    "farmer": "Harikrishnan",
    "qty": "2",
    "unit": "nos",
@@ -2839,7 +2740,7 @@
   },
   {
    "id": 245,
-   "name": "Chinese orange pickle",
+   "name": "Chinese Orange Pickle",
    "farmer": "Harikrishnan",
    "qty": "2",
    "unit": "nos",
@@ -2861,7 +2762,7 @@
   },
   {
    "id": 247,
-   "name": "kallapam with chuntney-6 box",
+   "name": "Kallapam With Chuntney-6 Box",
    "farmer": "Harikrishnan",
    "qty": "",
    "unit": "",
@@ -2872,7 +2773,7 @@
   },
   {
    "id": 248,
-   "name": "chakka ada",
+   "name": "Chakka Ada",
    "farmer": "Harikrishnan",
    "qty": "20",
    "unit": "nos",
@@ -2883,7 +2784,7 @@
   },
   {
    "id": 249,
-   "name": "Neyypayasam 4 box",
+   "name": "Neyypayasam 4 Box",
    "farmer": "Harikrishnan",
    "qty": "",
    "unit": "",
@@ -2894,7 +2795,7 @@
   },
   {
    "id": 250,
-   "name": "Aval vilayichathu",
+   "name": "Aval Vilayichathu",
    "farmer": "Harikrishnan",
    "qty": "4",
    "unit": "nos",
@@ -2916,7 +2817,7 @@
   },
   {
    "id": 252,
-   "name": "Tender coconut Pudding",
+   "name": "Tender Coconut Pudding",
    "farmer": "Harikrishnan",
    "qty": "10",
    "unit": "nos",
@@ -2927,7 +2828,7 @@
   },
   {
    "id": 253,
-   "name": "Peanut laddu 4 box",
+   "name": "Peanut Laddu 4 Box",
    "farmer": "Harikrishnan",
    "qty": "",
    "unit": "",
@@ -2938,7 +2839,7 @@
   },
   {
    "id": 254,
-   "name": "Pazham Nuruk 4 box",
+   "name": "Pazham Nuruk 4 Box",
    "farmer": "Harikrishnan",
    "qty": "",
    "unit": "",
@@ -2949,7 +2850,7 @@
   },
   {
    "id": 255,
-   "name": "Pigmentation removal oil",
+   "name": "Pigmentation Removal Oil",
    "farmer": "Harikrishnan",
    "qty": "2",
    "unit": "nos",
@@ -2960,7 +2861,7 @@
   },
   {
    "id": 256,
-   "name": "Face pack - 2box",
+   "name": "Face Pack - 2box",
    "farmer": "Harikrishnan",
    "qty": "",
    "unit": "",
@@ -2971,7 +2872,7 @@
   },
   {
    "id": 257,
-   "name": "Kovakya",
+   "name": "Ivy Gourd (Kovakka)",
    "farmer": "Leena Antony",
    "qty": "4.5",
    "unit": "kg",
@@ -2993,7 +2894,7 @@
   },
   {
    "id": 259,
-   "name": "Vendakya",
+   "name": "Lady's Finger / Okra (Venda)",
    "farmer": "Leena Antony",
    "qty": "600",
    "unit": "g",
@@ -3004,7 +2905,7 @@
   },
   {
    "id": 260,
-   "name": "Vazhuthana",
+   "name": "Brinjal (Vazhuthana)",
    "farmer": "Leena Antony",
    "qty": "400",
    "unit": "g",
@@ -3026,7 +2927,7 @@
   },
   {
    "id": 262,
-   "name": "Kale leaves 2bunches",
+   "name": "Kale Leaves 2bunches",
    "farmer": "Leena Antony",
    "qty": "",
    "unit": "",
@@ -3037,7 +2938,7 @@
   },
   {
    "id": 263,
-   "name": "Puthina leaves 2bunches",
+   "name": "Puthina Leaves 2bunches",
    "farmer": "Leena Antony",
    "qty": "",
    "unit": "",
@@ -3048,7 +2949,7 @@
   },
   {
    "id": 264,
-   "name": "Sambar cheera 2bunches",
+   "name": "Sambar Spinach (Sambar Cheera)",
    "farmer": "Leena Antony",
    "qty": "",
    "unit": "",
@@ -3059,7 +2960,7 @@
   },
   {
    "id": 265,
-   "name": "Green cheera",
+   "name": "Green Cheera",
    "farmer": "Leena Antony",
    "qty": "1",
    "unit": "bunch",
@@ -3070,7 +2971,7 @@
   },
   {
    "id": 266,
-   "name": "Chocolate fudgy brownie",
+   "name": "Chocolate Fudgy Brownie",
    "farmer": "Leena Antony",
    "qty": "2",
    "unit": "nos",
@@ -3081,7 +2982,7 @@
   },
   {
    "id": 267,
-   "name": "Wheat ghee cake",
+   "name": "Wheat Ghee Cake",
    "farmer": "Leena Antony",
    "qty": "1",
    "unit": "nos",
@@ -3092,7 +2993,7 @@
   },
   {
    "id": 268,
-   "name": "Idili chutney powder",
+   "name": "Idili Chutney Powder",
    "farmer": "Leena Antony",
    "qty": "5",
    "unit": "pkt",
@@ -3103,7 +3004,7 @@
   },
   {
    "id": 269,
-   "name": "Avil mixture",
+   "name": "Avil Mixture",
    "farmer": "Leena Antony",
    "qty": "7",
    "unit": "pkt",
@@ -3125,7 +3026,7 @@
   },
   {
    "id": 271,
-   "name": "Sambar powder",
+   "name": "Sambar Powder",
    "farmer": "Leena Antony",
    "qty": "7",
    "unit": "pkt",
@@ -3136,7 +3037,7 @@
   },
   {
    "id": 272,
-   "name": "Energy balls",
+   "name": "Energy Balls",
    "farmer": "Leena Antony",
    "qty": "2",
    "unit": "pkt",
@@ -3147,7 +3048,7 @@
   },
   {
    "id": 273,
-   "name": "Ginger veppila chutney powder",
+   "name": "Ginger",
    "farmer": "Leena Antony",
    "qty": "8",
    "unit": "pkt",
@@ -3169,7 +3070,7 @@
   },
   {
    "id": 275,
-   "name": "Banana kaalan",
+   "name": "Banana Kaalan",
    "farmer": "Leena Antony",
    "qty": "9",
    "unit": "nos",
@@ -3201,19 +3102,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 278,
-   "name": "Squash: Lemon ginger",
-   "farmer": "Leena Antony",
-   "qty": "7",
-   "unit": "nos",
-   "price": "",
-   "category": "Prepared foods",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 279,
-   "name": "Carrot -lemon",
+   "name": "Carrot -Lemon",
    "farmer": "Leena Antony",
    "qty": "3",
    "unit": "nos",
@@ -3257,7 +3147,7 @@
   },
   {
    "id": 283,
-   "name": "Curry naranga",
+   "name": "Curry Naranga",
    "farmer": "Leena Antony",
    "qty": "3",
    "unit": "nos",
@@ -3279,7 +3169,7 @@
   },
   {
    "id": 285,
-   "name": "Millet Payasam (Little Millet) 6 box",
+   "name": "Millet Payasam (Little Millet) 6 Box",
    "farmer": "Leena Antony",
    "qty": "",
    "unit": "",
@@ -3290,7 +3180,7 @@
   },
   {
    "id": 286,
-   "name": "Tharav mutta",
+   "name": "Tharav Mutta",
    "farmer": "Baby Valamboor",
    "qty": "40",
    "unit": "nos",
@@ -3301,7 +3191,7 @@
   },
   {
    "id": 287,
-   "name": "Kozhi mutta",
+   "name": "Kozhi Mutta",
    "farmer": "Baby Valamboor",
    "qty": "50",
    "unit": "nos",
@@ -3312,7 +3202,7 @@
   },
   {
    "id": 288,
-   "name": "Eatha pazham 2 kula",
+   "name": "Eatha Pazham 2 Kula",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3334,7 +3224,7 @@
   },
   {
    "id": 290,
-   "name": "Paalen pazham",
+   "name": "Paalen Pazham",
    "farmer": "Baby Valamboor",
    "qty": "2",
    "unit": "kg",
@@ -3345,7 +3235,7 @@
   },
   {
    "id": 291,
-   "name": "Poovan pazham",
+   "name": "Poovan Pazham",
    "farmer": "Baby Valamboor",
    "qty": "5",
    "unit": "kg",
@@ -3356,7 +3246,7 @@
   },
   {
    "id": 292,
-   "name": "Eatha pacha 1 kula",
+   "name": "Eatha Pacha 1 Kula",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3367,7 +3257,7 @@
   },
   {
    "id": 293,
-   "name": "Mathanga",
+   "name": "Pumpkin (Mathan)",
    "farmer": "Baby Valamboor",
    "qty": "1",
    "unit": "nos",
@@ -3378,7 +3268,7 @@
   },
   {
    "id": 294,
-   "name": "Kumbalanga",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "Baby Valamboor",
    "qty": "1",
    "unit": "nos",
@@ -3389,7 +3279,7 @@
   },
   {
    "id": 295,
-   "name": "Chena",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "Baby Valamboor",
    "qty": "2",
    "unit": "nos",
@@ -3411,7 +3301,7 @@
   },
   {
    "id": 297,
-   "name": "Kovakka",
+   "name": "Ivy Gourd (Kovakka)",
    "farmer": "Baby Valamboor",
    "qty": "1",
    "unit": "kg",
@@ -3444,7 +3334,7 @@
   },
   {
    "id": 300,
-   "name": "Vazhuthana",
+   "name": "Brinjal (Vazhuthana)",
    "farmer": "Baby Valamboor",
    "qty": "0.5",
    "unit": "kg",
@@ -3455,7 +3345,7 @@
   },
   {
    "id": 301,
-   "name": "Pindi",
+   "name": "Banana Stem (Pindi)",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3466,7 +3356,7 @@
   },
   {
    "id": 302,
-   "name": "Kudappan",
+   "name": "Banana Flower (Kudappan)",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3488,7 +3378,7 @@
   },
   {
    "id": 304,
-   "name": "Kappa",
+   "name": "Tapioca (Kappa)",
    "farmer": "Baby Valamboor",
    "qty": "10",
    "unit": "kg",
@@ -3510,7 +3400,7 @@
   },
   {
    "id": 306,
-   "name": "Agathi cheera",
+   "name": "Agathi Cheera",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3521,7 +3411,7 @@
   },
   {
    "id": 307,
-   "name": "Kariveppila",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3532,7 +3422,7 @@
   },
   {
    "id": 308,
-   "name": "Matha ila",
+   "name": "Matha Ila",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3543,7 +3433,7 @@
   },
   {
    "id": 309,
-   "name": "Muringa ila",
+   "name": "Drumstick Leaves (Muringa Ila)",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3554,7 +3444,7 @@
   },
   {
    "id": 310,
-   "name": "Idim chakka",
+   "name": "Idim Chakka",
    "farmer": "Baby Valamboor",
    "qty": "",
    "unit": "",
@@ -3565,7 +3455,7 @@
   },
   {
    "id": 311,
-   "name": "Vanpayar cheera",
+   "name": "Vanpayar Cheera",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3576,7 +3466,7 @@
   },
   {
    "id": 312,
-   "name": "Pappaya",
+   "name": "Papaya",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3587,7 +3477,7 @@
   },
   {
    "id": 313,
-   "name": "Green gram",
+   "name": "Green Gram",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3598,7 +3488,7 @@
   },
   {
    "id": 314,
-   "name": "Kariveppila",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3609,7 +3499,7 @@
   },
   {
    "id": 315,
-   "name": "Chips -10 p",
+   "name": "Chips -10 P",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3620,7 +3510,7 @@
   },
   {
    "id": 316,
-   "name": "Kappa chips -10p",
+   "name": "Tapioca (Kappa)",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3642,7 +3532,7 @@
   },
   {
    "id": 318,
-   "name": "Parippuvada-7 p",
+   "name": "Parippuvada-7 P",
    "farmer": "Shyla Sasi",
    "qty": "",
    "unit": "",
@@ -3686,7 +3576,7 @@
   },
   {
    "id": 322,
-   "name": "കാച്ചിൽ",
+   "name": "Lesser Yam (Kaachil)",
    "farmer": "Shyam ck",
    "qty": "10",
    "unit": "kg",
@@ -3697,7 +3587,7 @@
   },
   {
    "id": 323,
-   "name": "ചേന",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "Shyam ck",
    "qty": "10",
    "unit": "kg",
@@ -3730,7 +3620,7 @@
   },
   {
    "id": 326,
-   "name": "ഇടിച്ചക്ക",
+   "name": "Tender Jackfruit (Idichakka)",
    "farmer": "Shyam ck",
    "qty": "5",
    "unit": "kg",
@@ -3741,7 +3631,7 @@
   },
   {
    "id": 327,
-   "name": "കുടംപുളി",
+   "name": "Malabar Tamarind (Kudampuli)",
    "farmer": "Shyam ck",
    "qty": "2",
    "unit": "kg",
@@ -3785,7 +3675,7 @@
   },
   {
    "id": 331,
-   "name": "കുരുമുളക്",
+   "name": "Black Pepper (Kurumulaku)",
    "farmer": "Shyam ck",
    "qty": "1",
    "unit": "kg",
@@ -3807,7 +3697,7 @@
   },
   {
    "id": 333,
-   "name": "ഏത്തപ്പഴം",
+   "name": "Nendran Banana",
    "farmer": "Shyam ck",
    "qty": "20",
    "unit": "kg",
@@ -3851,7 +3741,7 @@
   },
   {
    "id": 337,
-   "name": "വേപ്പില",
+   "name": "Curry Leaves (Kariveppila)",
    "farmer": "Aarattu homemede food products,",
    "qty": "2",
    "unit": "nos",
@@ -3895,7 +3785,7 @@
   },
   {
    "id": 341,
-   "name": "പിണ്ടി",
+   "name": "Banana Stem (Pindi)",
    "farmer": "Aarattu homemede food products,",
    "qty": "2",
    "unit": "nos",
@@ -3906,7 +3796,7 @@
   },
   {
    "id": 342,
-   "name": "Puttu podi",
+   "name": "Puttu Podi",
    "farmer": "Aarattu homemede food products,",
    "qty": "8",
    "unit": "kg",
@@ -3917,7 +3807,7 @@
   },
   {
    "id": 343,
-   "name": "Appam podi",
+   "name": "Appam Podi",
    "farmer": "Aarattu homemede food products,",
    "qty": "14",
    "unit": "kg",
@@ -3928,7 +3818,7 @@
   },
   {
    "id": 344,
-   "name": "Wheat powder",
+   "name": "Wheat Powder",
    "farmer": "Aarattu homemede food products,",
    "qty": "14",
    "unit": "kg",
@@ -3939,7 +3829,7 @@
   },
   {
    "id": 345,
-   "name": "Ragi powder",
+   "name": "Ragi Powder",
    "farmer": "Aarattu homemede food products,",
    "qty": "8",
    "unit": "kg",
@@ -3950,7 +3840,7 @@
   },
   {
    "id": 346,
-   "name": "Chilly powder 2.",
+   "name": "Chilly Powder 2.",
    "farmer": "Aarattu homemede food products,",
    "qty": "500",
    "unit": "g",
@@ -3961,7 +3851,7 @@
   },
   {
    "id": 347,
-   "name": "Kashmiri chilly",
+   "name": "Kashmiri Chilly",
    "farmer": "Aarattu homemede food products,",
    "qty": "3",
    "unit": "kg",
@@ -3972,7 +3862,7 @@
   },
   {
    "id": 348,
-   "name": "Coriander powder",
+   "name": "Coriander Powder",
    "farmer": "Aarattu homemede food products,",
    "qty": "2",
    "unit": "kg",
@@ -3983,7 +3873,7 @@
   },
   {
    "id": 349,
-   "name": "Masala powder",
+   "name": "Masala Powder",
    "farmer": "Aarattu homemede food products,",
    "qty": "5",
    "unit": "pkt",
@@ -3994,7 +3884,7 @@
   },
   {
    "id": 350,
-   "name": "Crushed chilly",
+   "name": "Crushed Chilly",
    "farmer": "Aarattu homemede food products,",
    "qty": "5",
    "unit": "pkt",
@@ -4005,7 +3895,7 @@
   },
   {
    "id": 351,
-   "name": "coconut oil",
+   "name": "Coconut Oil",
    "farmer": "Aarattu homemede food products,",
    "qty": "13",
    "unit": "l",
@@ -4027,7 +3917,7 @@
   },
   {
    "id": 353,
-   "name": "pepper powder",
+   "name": "Black Pepper (Kurumulaku)",
    "farmer": "Aarattu homemede food products,",
    "qty": "3",
    "unit": "pkt",
@@ -4038,7 +3928,7 @@
   },
   {
    "id": 354,
-   "name": "Njavara puttupodi",
+   "name": "Njavara Puttupodi",
    "farmer": "Aarattu homemede food products,",
    "qty": "5",
    "unit": "kg",
@@ -4049,7 +3939,7 @@
   },
   {
    "id": 355,
-   "name": "Tendermango pickle",
+   "name": "Tendermango Pickle",
    "farmer": "Aarattu homemede food products,",
    "qty": "1",
    "unit": "nos",
@@ -4060,7 +3950,7 @@
   },
   {
    "id": 356,
-   "name": "sambar powder",
+   "name": "Sambar Powder",
    "farmer": "Aarattu homemede food products,",
    "qty": "6",
    "unit": "pkt",
@@ -4071,7 +3961,7 @@
   },
   {
    "id": 357,
-   "name": "millets powder",
+   "name": "Millets Powder",
    "farmer": "Aarattu homemede food products,",
    "qty": "1",
    "unit": "kg",
@@ -4082,7 +3972,7 @@
   },
   {
    "id": 358,
-   "name": "avalose podi",
+   "name": "Avalose Podi",
    "farmer": "Aarattu homemede food products,",
    "qty": "4",
    "unit": "kg",
@@ -4093,7 +3983,7 @@
   },
   {
    "id": 359,
-   "name": "വെണ്ടയ്ക്ക",
+   "name": "Lady's Finger / Okra (Venda)",
    "farmer": "Nelsonkk",
    "qty": "",
    "unit": "",
@@ -4104,7 +3994,7 @@
   },
   {
    "id": 360,
-   "name": "പാവയ്ക്ക",
+   "name": "Pointed Gourd (Paval)",
    "farmer": "Nelsonkk",
    "qty": "",
    "unit": "",
@@ -4115,7 +4005,7 @@
   },
   {
    "id": 361,
-   "name": "കുമ്പളങ്ങ",
+   "name": "Ash Gourd (Kumbalanga)",
    "farmer": "Nelsonkk",
    "qty": "",
    "unit": "",
@@ -4147,19 +4037,8 @@
    "stock": "In Stock"
   },
   {
-   "id": 364,
-   "name": "നെയ്ക്കുമ്പളം",
-   "farmer": "Nelsonkk",
-   "qty": "",
-   "unit": "",
-   "price": "",
-   "category": "Vegetables & others",
-   "status": "Open",
-   "stock": "In Stock"
-  },
-  {
    "id": 365,
-   "name": "ചേന",
+   "name": "Elephant Foot Yam (Chena)",
    "farmer": "Nelsonkk",
    "qty": "",
    "unit": "",
@@ -4170,7 +4049,7 @@
   },
   {
    "id": 366,
-   "name": "കുടപ്പൻ",
+   "name": "Banana Flower (Kudappan)",
    "farmer": "Nelsonkk",
    "qty": "",
    "unit": "",

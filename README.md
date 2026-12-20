@@ -8,6 +8,7 @@ as a static site on GitHub Pages and installs to the home screen like an app.
 people.json       who the organizers are (the number decides the role)
 farmers.json      the market's farmer list: names, WhatsApp numbers, pre-order flag
 market-data.json  the market day the app opens with
+lang/             one JSON file per language: en, ml, ta, te, kn, hi
 index.html        the shell
 app.js            screens, roles, basket, orders
 parse.js          turns the WhatsApp list into a catalogue
@@ -20,6 +21,23 @@ vendor/           sql.js engine (WebAssembly)
 tests/            parser tests (npm test)
 legacy/           the earlier server-backed version, kept for reference
 ```
+
+## Languages
+
+English, Malayalam, Tamil, Telugu, Kannada and Hindi. Pick one in **Account → Language**; the choice is kept on the phone.
+
+The words are **shipped with the app**, not translated on the fly: each language is one file in `lang/`,
+fetched once and cached by the service worker. That means no API key, no per-word cost, and it works with no
+network — which is the only way to get a good translation for free. The trade-off is that adding a word means
+editing the files rather than calling a service.
+
+Every screen is covered: tabs, buttons, the basket, statuses, categories, the disclaimers, the sign-in sheet,
+the organizer tools and the error messages. **Produce names are not translated** — they stay exactly as the
+farmer wrote them (often Malayalam, sometimes English), because that is what the farmer will recognise on the
+list. Categories and units are translated.
+
+To add a language: copy `lang/en.json`, translate the values (keep the keys and the `{n}`, `{unit}`, `{farmer}`
+placeholders), add the file to `FILES` in `sw.js`, and add it to `LANGS` at the top of `app.js`.
 
 ## How it works without a server
 
@@ -77,7 +95,7 @@ Sign in with either organizer number — there is nothing to set up. Then, in **
 
 ## Updating the app later
 
-Replace the files, and **change `CACHE` in `sw.js`** (for example `naattunanma-v3-3` → `naattunanma-v3-4`).
+Replace the files, and **change `CACHE` in `sw.js`** (for example `naattunanma-v3-5` → `naattunanma-v3-6`).
 Phones only fetch a new version when that name changes. The build stamp is in `index.html` (`#buildStamp`).
 
 ## What this first version does not do
