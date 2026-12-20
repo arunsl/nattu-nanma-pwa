@@ -1,18 +1,15 @@
 {
-  "name": "NaattuNanma · Organic Farmers' Market",
+  "name": "NaattuNanma · Kakkanad Sunday Market",
   "short_name": "NaattuNanma",
+  "description": "The weekly farmers' list and pre-orders for the Kakkanad Sunday organic market.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#1B4332",
-  "description": "Kakkanad NaattuNanma Sunday Organic Farmers' Market — Organizer catalogue builder, Customer preorder storefront, and Farmer stock desk.",
+  "background_color": "#FBF6EC",
+  "theme_color": "#0F3D2E",
+  "lang": "ml",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ]
 }

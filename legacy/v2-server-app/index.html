@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="description" content="NaattuNanma Kakkanad Organic Farmers' Market — Organizer, Customer Preorder & Farmer Stock PWA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>NaattuNanma · Organic Farmers’ Market</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <h1>🌱 NaattuNanma <span class="pill" id="heroStatusBadge">Draft</span></h1>
+        <div class="brand-ml">നാട്ടുനന്മ · ജൈവകർഷകരുടെ ഞായറാഴ്ച നാട്ടുചന്ത</div>
+      </div>
+      <div class="row">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:6px 10px;border-radius:8px;font-size:13px;background:rgba(255,255,255,0.92);color:#1B4332;border:1px solid #D4A017">
+          <option value="en">🌐 English</option>
+          <option value="ml">🌐 മലയാളം</option>
+          <option value="ta">🌐 தமிழ்</option>
+          <option value="kn">🌐 ಕನ್ನಡ</option>
+          <option value="te">🌐 తెలుగు</option>
+          <option value="hi">🌐 हिन्दी</option>
+        </select>
+        <button class="ghost sm" id="installBtn" hidden>Install App</button>
+        <span class="meta-chip hidden" id="authPhone"></span>
+        <button class="gold sm hidden" id="signInBtn">🔐 Sign in with WhatsApp</button>
+        <button class="ghost sm hidden" id="refreshBtn" title="Refresh stock and orders">⟳ Refresh</button>
+        <button class="ghost sm hidden" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span class="meta-chip" id="heroMarketDate">📅 Upcoming Sunday · 8:00 AM – 11:00 AM</span>
+      <span class="meta-chip" id="heroVenue">📍 M.A.A.M Govt. LP School, Kakkanad, Kochi</span>
+      <span class="meta-chip" data-i18n="hero_rules">⏰ No entry before 8 AM · Pre-order pickup after 9 AM</span>
+    </div>
+    <nav class="role-nav" aria-label="Workspace roles">
+      <button class="role-btn active" data-role="customer" id="roleCustomer" data-i18n="role_customer">🛒 Customer Market</button>
+      <button class="role-btn" data-role="organizer" id="roleOrganizer" data-i18n="role_organizer">📋 Organizer Studio</button>
+      <button class="role-btn" data-role="farmer" id="roleFarmer" data-i18n="role_farmer">🌾 Farmer Desk</button>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <div id="serverBanner" class="notice warn hidden" role="status"></div>
+    <div id="pendingNotice" class="notice warn hidden" role="status"></div>
+    <div id="toast" class="notice hidden" role="status" aria-live="polite"></div>
+    <div class="card hidden" id="loginPanel" role="dialog" aria-label="Sign in with WhatsApp">
+      <h2>Sign in with WhatsApp</h2>
+      <p class="hint">No password needed. Tap the button, press <strong>Send</strong> in WhatsApp (the code is already typed), then come back here.</p>
+      <div id="loginCode" class="login-code" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px">
+        <a class="btn" id="loginWaLink" href="#" target="_blank" rel="noopener">📲 Open WhatsApp &amp; send code</a>
+        <button class="ghost" id="loginCancelBtn">Cancel</button>
+      </div>
+      <div class="hint" id="loginStatus" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- ==================== CUSTOMER VIEW ==================== -->
+    <section id="viewCustomer">
+      <div class="notice" id="custStatusBanner">Loading market catalogue…</div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="row between">
+          <div>
+            <h2 data-i18n="cust_browse_title">Browse Harvest &amp; Pre-Order</h2>
+            <div class="hint" data-i18n="cust_browse_hint">Add items to your basket, then send your pre-order directly to each farmer on WhatsApp.</div>
+          </div>
+          <label class="row" style="margin:0;cursor:pointer;font-weight:600">
+            <input type="checkbox" id="custPreorderOnly" style="width:auto"> <span data-i18n="cust_preorder_only">Pre-orderable only</span>
+          </label>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div class="field">
+            <input id="custSearch" data-i18n-ph="cust_search_ph" placeholder="Search vegetables, cheera, banana, farmer name…">
+          </div>
+          <div class="field" style="max-width:260px">
+            <select id="custFarmerFilter">
+              <option value="">All Farmers</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" id="custCategoryChips"></div>
+        <div class="product-grid" id="custProductGrid"></div>
+      </div>
+
+      <div class="card" id="cartSection">
+        <div class="row between">
+          <div>
+            <h2 data-i18n="cust_basket_title">Your Pre-Order Basket</h2>
+            <div class="hint" data-i18n="cust_basket_hint">Orders are grouped per farmer so each farmer receives only their items.</div>
+          </div>
+          <button class="ghost sm" id="clearCartBtn" data-i18n="cust_clear_basket">Clear Basket</button>
+        </div>
+
+        <div class="row" style="margin:12px 0">
+          <div class="field">
+            <label for="custName" data-i18n="cust_name_label">Your Name</label>
+            <input id="custName" placeholder="e.g. Anoop Menon">
+          </div>
+          <div class="field">
+            <label for="custPhone" data-i18n="cust_phone_label">Your WhatsApp Number</label>
+            <input id="custPhone" placeholder="10-digit mobile number" inputmode="tel">
+          </div>
+        </div>
+
+        <div id="cartGrouped"></div>
+      </div>
+
+      <div class="card" id="myOrdersCard">
+        <h2>My Pre-Orders</h2>
+        <div class="hint">Stock is reserved for you as soon as you confirm. If a farmer changes or rejects an order, it is updated here.</div>
+        <div id="myOrders" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ORGANIZER VIEW ==================== -->
+    <section id="viewOrganizer" class="hidden">
+      <div class="card">
+        <div class="row between">
+          <div>
+            <h2 data-i18n="org_import_title">1. Import WhatsApp Chat (.txt) or Market List</h2>
+            <div class="hint">Upload your exported WhatsApp chat `.txt` file. The app isolates the latest market day and cross-references earlier weeks for missing phones &amp; prices.</div>
+          </div>
+          <div class="row">
+            <button class="secondary sm" id="loadSampleBtn">Load Demo Sample</button>
+            <button class="ghost sm" id="clearOrgBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone" style="margin-top:12px">
+          <input type="file" id="chatFileInput" accept=".txt,text/plain" style="max-width:320px;margin:0 auto 8px;display:block">
+          <div class="hint">Drop <code>WhatsApp Chat with ... .txt</code> here or paste a market message below.</div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div class="field hidden" id="weekPickerWrap">
+            <label for="marketWeekSelect">Detected Market Announcements in Chat</label>
+            <select id="marketWeekSelect"></select>
+          </div>
+        </div>
+
+        <div style="margin-top:10px">
+          <label for="rawInput">Market Message Text</label>
+          <textarea id="rawInput" placeholder="Paste the WhatsApp market message or upload the .txt file above…"></textarea>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <button id="parseBtn" data-i18n="org_btn_extract">Extract &amp; Audit Data</button>
+          <span class="hint" id="parseStatus" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <div>
+            <h2 data-i18n="org_review_title">2. Inspect Gaps, Standardization &amp; Approve</h2>
+            <div class="hint">Verify highlighted gaps and historical auto-fills before approving for customers.</div>
+          </div>
+          <span class="pill" id="approvalStatePill">Pending Approval</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="statFarmers">0</b><span class="hint">Farmers</span></div>
+          <div class="stat"><b id="statItems">0</b><span class="hint">Products</span></div>
+          <div class="stat warn"><b id="statGaps">0</b><span class="hint">Data Gaps</span></div>
+          <div class="stat info"><b id="statCorrections">0</b><span class="hint">Auto-Corrections</span></div>
+        </div>
+
+        <div class="audit-grid">
+          <div class="audit-box">
+            <h3>✨ Corrections &amp; Standardization</h3>
+            <div id="auditCorrections"><div class="hint">Run extraction to inspect corrections.</div></div>
+          </div>
+          <div class="audit-box">
+            <h3>⚠️ Data Gaps Needing Attention</h3>
+            <div id="auditGaps"><div class="hint">Run extraction to inspect gaps.</div></div>
+          </div>
+          <div class="audit-box">
+            <h3 data-i18n="org_override_title">🔄 Farmer Name Override Requests</h3>
+            <div id="auditOverrides"><div class="hint">No pending farmer name overrides.</div></div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <div class="field"><label for="marketName">Market Name</label><input id="marketName" value="NaattuNanma – Organic Farmers’ Market"></div>
+          <div class="field"><label for="marketDate">Market Date (dd-mm-yyyy)</label><input id="marketDate" value="06-12-2026" placeholder="dd-mm-yyyy"></div>
+          <div class="field"><label for="marketTime">Timings</label><input id="marketTime" value="8:00 AM – 11:00 AM"></div>
+          <div class="field"><label for="marketPlace">Venue</label><input id="marketPlace" value="M.A.A.M Govt. LP School, Kakkanad, Kochi"></div>
+          <div class="field"><label for="marketCutoff">Pre-orders close (optional)</label><input id="marketCutoff" type="datetime-local"></div>
+        </div>
+        <div class="hint" id="marketKeyHint" style="margin-top:6px"></div>
+
+        <div class="row between" style="margin-top:14px">
+          <div class="chips" id="orgFilterChips">
+            <button class="chip active" data-org-filter="all">All Items</button>
+            <button class="chip" data-org-filter="gaps">Gaps Only</button>
+            <button class="chip" data-org-filter="fixed">Auto-Corrected</button>
+            <button class="chip" data-org-filter="nopre">No Pre-Booking</button>
+          </div>
+          <div class="row">
+            <button class="chip active" data-org-tab="products" id="tabProducts">Product-wise</button>
+            <button class="chip" data-org-tab="farmers" id="tabFarmers">Farmer-wise</button>
+          </div>
+        </div>
+
+        <div style="margin:8px 0 12px">
+          <input id="orgSearch" placeholder="Filter by product, farmer, or category…">
+        </div>
+
+        <div id="orgProductView" class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Standardized Name (Raw)</th>
+                <th>Farmer</th>
+                <th>Qty</th>
+                <th>Unit</th>
+                <th>Price (₹)</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Audit</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="orgItemsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="orgFarmerView" class="hidden"></div>
+
+        <div class="row" style="margin-top:12px">
+          <button class="secondary sm" id="addItemBtn">+ Add Product</button>
+          <button class="secondary sm" id="addFarmerBtn">+ Add Farmer</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="org_publish_title">3. Final Approval &amp; Publish to Customers</h2>
+        <p class="hint">Approving locks the current list as the active market day for Customer View and generates a shareable link for WhatsApp.</p>
+        <div class="row" style="margin-top:10px">
+          <button class="gold" id="approveBtn" data-i18n="org_btn_approve">✅ Approve &amp; Publish Market</button>
+          <button class="secondary" id="copyShareUrlBtn" data-i18n="org_btn_copy_link">🔗 Copy Customer Link</button>
+          <button class="secondary" id="copyWaCatBtn" data-i18n="org_btn_copy_wa">📋 Copy WhatsApp Catalogue</button>
+          <button class="ghost" id="exportCsvBtn">Export CSV</button>
+          <button class="ghost" id="exportMarketJsonBtn">Download market-data.json</button>
+          <button class="ghost" id="exportJsonBtn">Backup JSON</button>
+        </div>
+        <div id="publishNotice" class="notice hidden" style="margin-top:12px"></div>
+        <textarea id="orgOutput" readonly class="hidden" style="margin-top:10px"></textarea>
+      </div>
+
+      <div class="card hidden" id="orgOrdersCard">
+        <h2>4. All Pre-Orders for This Market</h2>
+        <p class="hint">Every order placed for this market day, from every customer and farmer. You can accept, change, reject or mark collected on a farmer's behalf — do that only when the farmer has told you.</p>
+        <div id="orgOrderStats" class="notice" style="margin-top:10px">No orders yet for this market day.</div>
+        <div class="chips" id="orgOrderFilters" style="margin-top:10px"></div>
+        <div id="orgOrdersList" style="margin-top:10px"></div>
+        <div class="audit-box" style="margin-top:14px">
+          <h3>🌾 Packing list by farmer</h3>
+          <div id="orgOrderByFarmer"><div class="hint">No live orders to prepare.</div></div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="rolesCard">
+        <h2>People &amp; Roles</h2>
+        <p class="hint">Everyone who signs in with WhatsApp is added automatically as a customer. Only organizers and admins can make someone a farmer, organizer or admin.</p>
+        <div class="row" style="margin-top:10px;align-items:flex-end">
+          <div class="field"><label for="roleName">Name (optional)</label><input id="roleName" placeholder="e.g. Raju"></div>
+          <div class="field"><label for="rolePhone">WhatsApp number</label><input id="rolePhone" inputmode="tel" placeholder="10-digit mobile number"></div>
+          <div class="field"><label for="roleSelect">Role</label>
+            <select id="roleSelect"><option value="farmer">Farmer</option><option value="organizer">Organizer</option><option value="admin">Admin</option></select></div>
+          <button id="grantRoleBtn">Assign role</button>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="ghost sm" id="loadUsersBtn">⟳ Load people</button></div>
+        <div id="usersList" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FARMER VIEW ==================== -->
+    <section id="viewFarmer" class="hidden">
+      <div class="card">
+        <div class="row between">
+          <div>
+            <h2 data-i18n="farmer_desk_title">Farmer Order &amp; Stock Desk</h2>
+            <div class="hint">Accept, change or reject pre-orders. Reserved stock is released automatically if an order is rejected, changed or cancelled.</div>
+          </div>
+          <div class="field" style="max-width:300px">
+            <label for="farmerSelect" data-i18n="farmer_select_label">Select Your Farmer Profile</label>
+            <select id="farmerSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="farmer_orders_title">Incoming Pre-Orders</h2>
+        <div id="farmerOrdersList" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="farmer_stock_title">Manage Stock &amp; Standardized Names</h2>
+        <div class="hint">Customers see the quantity left. Set your stock or mark an item Out of Stock; reserved orders are not affected.</div>
+        <div id="farmerStockList" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar hidden" id="cartBar">
+    <div>
+      <strong id="cartBarCount">0 items</strong> · <span id="cartBarTotal">₹0</span>
+    </div>
+    <button class="gold sm" id="jumpCartBtn">Review &amp; Order →</button>
+  </div>
+
+  <footer class="footer">
+    NaattuNanma Kakkanad · Organic Farmers’ Market PWA · Built for GitHub Pages
+    <div class="hint" id="buildStamp">v2.2 · 13 Dec 2026</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="vendor/sql-wasm.js"></script>
+  <script src="phone.js"></script>
+  <script src="localdb.js"></script>
+  <script src="api.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

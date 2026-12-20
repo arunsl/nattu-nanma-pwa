@@ -1,1392 +1,591 @@
-/* NaattuNanma Kakkanad Organic Farmers' Market PWA */
-const DEMO_MESSAGE = `*നാട്ടുനന്മ - ജൈവകർഷകരുടെ നാട്ടുചന്ത*
-*NaattuNanma - Organic farmers’ Market*
-*06-12-2026*
-*8:00AM to 11:00AM*
-M.A.A.M Govt. LP School, Kakkanad, Kochi.
+/* NaattuNanma — Kakkanad Sunday organic farmers' market.
+   A single-page app that runs entirely on the phone: no server, no account, no network needed.
+   Data lives in a local SQLite file (sql.js) inside the browser. */
 
-*Farmer wise list of items:*
-
-1. *Hariram*
-9961440644
-മുരിങ്ങ ഇല - 1 കെട്ട്
-പൊന്നങ്കണ്ണി ചീര - 1 കെട്ട്
-കോവയ്ക്ക - 250 gm
-കറിവേപ്പില - 1 കെട്ട്
-Money Plant - 3 nos
-ചക്കിൽ ആട്ടിയ വെളിച്ചെണ്ണ - 25 litres
-
-2. *Libin Jose*
-8714500513
-Vegetables :
-Ponnagani cheera -
-Sarvasuganthi -
-Pindi -4
-Cheera chembe -
-Fruits:
-Robusta -
-Palenkodan -
-Dairy :
-Vechur cow curd -
-Free range chicken eggs -10.
-
-3. *Sainty Antony* 8590043910
-Mushroom 30 pkts
-Milk
-Curd 25
-Turmeric powder 10 pkts
-Mushroom curry 10 pkts
-
-4. *Joji Xavier*
-9847957242
-ഞാലിപ്പൂവൻ പഴം 3 kg
-കുമ്പളങ്ങ 2
-വേപ്പില 5 കെട്ട്
-മുരിങ്ങയില 5 കെട്ട്
-ചേന 1
-കുരുമുളക് 250 ഗ്രാം
-
-5. *Sanjeev*
-*not taking any orders for tmrow 6/12/26*
-Green papaya - 4
-Mathan leaves -4
-Venda-4 kg
-Kappa - 10 kg
-Chena - 4 pieces
-Kanthari-300gms
-
-10. *Natural Ayurvedic Herbal Products*
-Irfan 8848942962
-ABC Lehyam half kg - 500
-Hair Oil 100ml - 400
-Black Oil 100ml - 500
-Nannari Surbat 1 ltr 400 rs
-
-14. *Arunima N Sankar*
-*No pre-booking*
-Palayam kodan - 5kg
-Redlady papaya - 8N
-Salad cucumber - 10 kg
-
-*Customers are humbly requested NOT TO ENTER the market place before 8 AM*
-*Pre ordered customers are requested to collect their orders after 9 am*`;
-
-const CATEGORIES = [
-  'Vegetables & others',
-  'Leafy greens',
-  'Fruits',
-  'Dairy & oils',
-  'Prepared foods',
-  'Seedlings & seeds'
-];
-
-
-const STANDARD_DICT = [
-  [/മുരിങ്ങ\s*ഇല|മുരിങ്ങയില|muringa\s*ila|drumstick\s*leav/i, 'Drumstick Leaves (Muringa Ila)'],
-  [/പൊന്നങ്കണ്ണി\s*ചീര|ponnagani\s*cheera|ponnanganni/i, 'Ponnanganni Spinach (Cheera)'],
-  [/സാമ്പാർ\s*ചീര|sambar\s*cheera/i, 'Sambar Spinach (Sambar Cheera)'],
-  [/വേലി\s*ചീര|veli\s*cheera/i, 'Veli Spinach (Veli Cheera)'],
-  [/ചീര\s*ചേമ്പ്|cheera\s*chemb[eu]/i, 'Colocasia / Spinach Yam (Cheera Chembu)'],
-  [/കറിവേപ്പില|വേപ്പില|curry\s*leav/i, 'Curry Leaves (Kariveppila)'],
-  [/കോവയ്ക്ക|kovakka|ivy\s*gourd/i, 'Ivy Gourd (Kovakka)'],
-  [/ചക്കിൽ\s*ആട്ടിയ\s*വെളിച്ചെണ്ണ|rotory\s*cold\s*pressed\s*coconut\s*oil|cold\s*pressed\s*coconut\s*oil/i, 'Cold-Pressed Coconut Oil'],
-  [/തലയിൽ\s*തേക്കാൻ|hair\s*oil/i, 'Herbal Hair Oil'],
-  [/black\s*oil/i, 'Black Herbal Oil'],
-  [/ഞാലിപ്പൂവൻ|njalipoovan/i, 'Njalipoovan Banana'],
-  [/palenkodan|palayam\s*kodan/i, 'Palayankodan Banana'],
-  [/robusta/i, 'Robusta Banana'],
-  [/കുമ്പളങ്ങ|കുമ്പളം|kumbalam|kumbalanga|ash\s*gourd/i, 'Ash Gourd (Kumbalanga)'],
-  [/mathan\s*leav/i, 'Pumpkin Leaves (Mathan Ila)'],
-  [/mathan|മത്തൻ/i, 'Pumpkin (Mathan)'],
-  [/churakka|bottle\s*gourd/i, 'Bottle Gourd (Churakka)'],
-  [/ചേന|chena|elephant\s*foot\s*yam/i, 'Elephant Foot Yam (Chena)'],
-  [/കുരുമുളക്|pepper/i, 'Black Pepper (Kurumulaku)'],
-  [/കാന്താരി|kanthari/i, "Bird's Eye Chilli (Kanthari)"],
-  [/venda|okra|lady.?s\s*finger/i, "Lady's Finger / Okra (Venda)"],
-  [/kappa|tapioca/i, 'Tapioca (Kappa)'],
-  [/pindi|പിണ്ടി/i, 'Banana Stem (Pindi)'],
-  [/erumpan\s*puli|irumban\s*puli/i, 'Bilimbi (Irumban Puli)'],
-  [/sarvasuganthi|allspice/i, 'Allspice Leaves (Sarvasuganthi)'],
-  [/kaadamutta|quail\s*egg/i, 'Quail Eggs (Kaadamutta)'],
-  [/free\s*range\s*chicken\s*egg/i, 'Free-Range Chicken Eggs'],
-  [/vechur\s*cow\s*curd/i, 'Vechur Cow Curd'],
-  [/raw\s*papaya|green\s*papaya|pappaya\s*raw/i, 'Raw Papaya'],
-  [/redlady\s*papaya/i, 'Red Lady Papaya'],
-  [/pappaya|papaya/i, 'Papaya'],
-  [/salad\s*cucumber/i, 'Salad Cucumber'],
-  [/cucumber/i, 'Cucumber'],
-  [/brinjal/i, 'Brinjal (Vazhuthananga)'],
-  [/nannari\s*surbat/i, 'Nannari Sarbath'],
-  [/abc\s*lehyam/i, 'ABC Lehyam'],
-  [/turmeric\s*powder/i, 'Turmeric Powder'],
-  [/mushroom\s*curry/i, 'Mushroom Curry'],
-  [/^mushroom$/i, 'Fresh Mushroom'],
-  [/butter\s*milk/i, 'Buttermilk (Sambharam)'],
-  [/^curd$/i, 'Farm Curd'],
-  [/^milk$/i, 'Fresh Farm Milk'],
-  [/^ghee$/i, 'Pure Desi Ghee'],
-  [/^paneer$/i, 'Fresh Paneer'],
-  [/^butter$/i, 'Farm Butter']
-];
-
-function standardizeItemName(rawName) {
-  const clean = String(rawName || '').trim();
-  for (const [re, std] of STANDARD_DICT) {
-    if (re.test(clean)) return std;
-  }
-  return clean.replace(/\s+/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
-}
-
-function t(key) {
-  const dict = (typeof I18N !== 'undefined' && I18N[state.lang]) || (typeof I18N !== 'undefined' && I18N.en) || {};
-  return dict[key] || (typeof I18N !== 'undefined' && I18N.en && I18N.en[key]) || key;
-}
-
-function applyLanguage() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    if (k) el.textContent = t(k);
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-    const k = el.getAttribute('data-i18n-ph');
-    if (k) el.placeholder = t(k);
-  });
-  if ($('langSelect')) $('langSelect').value = state.lang || 'en';
-}
-
-const STORAGE_KEY = 'naattunanma-state-v2';
-
-let state = {
-  lang: 'en',
-  role: 'customer',
-  orgTab: 'products',
-  orgFilter: 'all',
-  custCategory: 'All',
-  approved: false,
-  approvedAt: '',
-  market: {
-    name: 'NaattuNanma – Organic Farmers’ Market',
-    date: '06-12-2026',
-    time: '8:00 AM – 11:00 AM',
-    place: 'M.A.A.M Govt. LP School, Kakkanad, Kochi'
+/* ---------------------------------------------------------------- i18n */
+const I18N = {
+  en: {
+    market: 'Market', orders: 'My orders', desk: 'Farmer desk', studio: 'Organizer', account: 'Account',
+    search: 'Search vegetables, greens, banana…', all: 'All', available: 'left', add: 'Add', inbasket: 'In basket',
+    basket: 'Basket', empty_basket: 'Your basket is empty. Tap + on anything you want.',
+    confirm: 'Confirm pre-order', clear: 'Clear', your_name: 'Your name', send_farmer: 'Send to farmer',
+    no_orders: 'No pre-orders yet.', signin: 'Sign in', signout: 'Sign out', phone: 'WhatsApp number',
+    code: 'Access code', who: 'Who are you?', customer: 'Customer', farmer: 'Farmer', organizer: 'Organizer',
+    save: 'Save', cancel: 'Cancel', close: 'Close', done: 'Done', pending: 'Pending', accepted: 'Accepted',
+    rejected: 'Rejected', collected: 'Collected', changes: 'Changes', accept: 'Accept', reject: 'Reject',
+    reduce: 'Change quantity', collect: 'Mark collected', msg_customer: 'Message customer',
+    publish: 'Publish list', paste: 'Paste the WhatsApp list', extract: 'Read the list',
+    people: 'People & roles', export: 'Download market-data.json', copy_link: 'Copy customer link',
+    items: 'items', farmers: 'farmers', signin_needed: 'Sign in to pre-order', offline: 'Offline — saved on this phone',
   },
-  raw: DEMO_MESSAGE,
-  farmers: [],
-  items: [],
-  corrections: [],
-  gaps: [],
-  cart: {},       // { itemId: qty }
-  orders: [],     // [{ id, createdAt, customerName, customerPhone, farmerName, farmerPhone, items:[{id,name,qty,unit,price}], status:'Pending'|'Acknowledged'|'Out of Stock', note }]
-  syncUrl: ''
+  ml: {
+    market: 'ചന്ത', orders: 'എന്റെ ഓർഡറുകൾ', desk: 'കർഷകൻ', studio: 'സംഘാടകൻ', account: 'അക്കൗണ്ട്',
+    search: 'പച്ചക്കറി, ഇലക്കറി, പഴം തിരയുക…', all: 'എല്ലാം', available: 'ബാക്കി', add: 'ചേർക്കുക', inbasket: 'കൂടയിൽ',
+    basket: 'കൂട', empty_basket: 'കൂടയിൽ ഒന്നുമില്ല. വേണ്ടതിന്റെ + അമർത്തുക.',
+    confirm: 'ഓർഡർ ഉറപ്പാക്കുക', clear: 'ഒഴിവാക്കുക', your_name: 'നിങ്ങളുടെ പേര്', send_farmer: 'കർഷകന് അയക്കുക',
+    no_orders: 'ഇതുവരെ ഓർഡറുകളില്ല.', signin: 'പ്രവേശിക്കുക', signout: 'പുറത്തുകടക്കുക', phone: 'വാട്സാപ്പ് നമ്പർ',
+    code: 'രഹസ്യ കോഡ്', who: 'നിങ്ങൾ ആരാണ്?', customer: 'ഉപഭോക്താവ്', farmer: 'കർഷകൻ', organizer: 'സംഘാടകൻ',
+    save: 'സൂക്ഷിക്കുക', cancel: 'റദ്ദാക്കുക', close: 'അടയ്ക്കുക', done: 'കഴിഞ്ഞു', pending: 'കാത്തിരിക്കുന്നു', accepted: 'സ്വീകരിച്ചു',
+    rejected: 'നിരസിച്ചു', collected: 'എടുത്തു', changes: 'മാറ്റം', accept: 'സ്വീകരിക്കുക', reject: 'നിരസിക്കുക',
+    reduce: 'അളവ് മാറ്റുക', collect: 'എടുത്തതായി അടയാളപ്പെടുത്തുക', msg_customer: 'ഉപഭോക്താവിന് അയക്കുക',
+    publish: 'പട്ടിക പ്രസിദ്ധീകരിക്കുക', paste: 'വാട്സാപ്പ് പട്ടിക ഒട്ടിക്കുക', extract: 'പട്ടിക വായിക്കുക',
+    people: 'ആളുകളും റോളുകളും', export: 'market-data.json ഡൗൺലോഡ്', copy_link: 'ലിങ്ക് പകർത്തുക',
+    items: 'ഇനങ്ങൾ', farmers: 'കർഷകർ', signin_needed: 'ഓർഡർ ചെയ്യാൻ പ്രവേശിക്കുക', offline: 'ഓഫ്‌ലൈൻ — ഈ ഫോണിൽ സൂക്ഷിച്ചു',
+  }
 };
 
-let chatAnnouncements = []; // Detected weekly announcements from uploaded .txt
-let historyIndex = { phones: {}, prices: {} }; // Cross-week knowledge base
-let deferredInstall = null;
-
+/* ---------------------------------------------------------------- state */
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const normKey = s => String(s || '').toLowerCase().replace(/[\s\-_.*•()]/g, '').trim();
+const r2 = x => Math.round(x * 100) / 100;
+const rupees = n => '₹' + (Math.round(Number(n) * 100) / 100);
 
-function cleanLine(s) {
-  return String(s || '').replace(/^[-•*\s]+|[*\s]+$/g, '').trim();
-}
-
-function classifyCategory(name) {
-  const x = name.toLowerCase();
-  if (/cheera|leaf|leaves|ila|keerai|greens|ചീര|ഇല|വേപ്പില|കറിവേപ്പില|മുരിങ്ങ/.test(x)) return 'Leafy greens';
-  if (/pazham|banana|papaya|pappaya|fruit|mango|passion|robusta|palayam|palen|nendran|പഴം|പപ്പായ|മാങ്ങ/.test(x)) return 'Fruits';
-  if (/oil|enna|ghee|butter|milk|curd|paneer|egg|mutta|വെളിച്ചെണ്ണ|നെയ്യ്|പാൽ|തൈര്|മുട്ട/.test(x)) return 'Dairy & oils';
-  if (/powder|pickle|jam|squash|cake|vada|appam|chips|snack|henna|lehyam|biscuit|laddu|podi|masala|soap|surbat|അച്ചാർ|പൊടി|ലേഹ്യം/.test(x)) return 'Prepared foods';
-  if (/seed|seedling|plant|thail|sapling|വിത്ത്|തൈ/.test(x)) return 'Seedlings & seeds';
-  return 'Vegetables & others';
-}
-
-const UNIT_MAP = {
-  kgs: 'kg', kilo: 'kg', kg: 'kg', 'കിലോ': 'kg', 'കിലോഗ്രാം': 'kg',
-  gm: 'g', gms: 'g', g: 'g', gram: 'g', grams: 'g', 'ഗ്രാം': 'g', 'ഗ్రామം': 'g',
-  litre: 'L', litres: 'L', ltr: 'L', ltrs: 'L', ltrl: 'L', l: 'L', ml: 'ml',
-  pkt: 'packet', pkts: 'packet', packet: 'packet', packets: 'packet',
-  bottle: 'bottle', bottles: 'bottle',
-  bunch: 'bunch', bunches: 'bunch', 'കെട്ട്': 'bunch', 'കുല': 'bunch',
-  nos: 'nos', no: 'nos', n: 'nos',
-  piece: 'pcs', pieces: 'pcs', pcs: 'pcs', pc: 'pcs',
-  box: 'box', boxes: 'box'
+const S = {
+  lang: 'en', tab: 'market', me: null,        // {phone, name, role}
+  market: { date: '', name: '', time: '', place: '' },
+  farmers: [], items: [], orders: [], people: [],
+  cart: {}, q: '', cat: 'All', toastTimer: null, ready: false
 };
+let DB = null;
 
-function parseQtyAndPrice(rawLine) {
-  const corrections = [];
-  // Strip trailing periods/commas left by WhatsApp authors (e.g. "-10.")
-  let line = rawLine.replace(/[.,;]+$/, '').trim();
-  let price = '';
-  let qty = '';
-  let unit = '';
+const t = k => (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
+const ROLE_RANK = { customer: 1, farmer: 2, organizer: 3 };
+const can = r => S.me && ROLE_RANK[S.me.role] >= ROLE_RANK[r];
+const myPhone = () => (S.me ? S.me.phone : '');
+const itemStep = it => /^(g|gm|gms|gram|grams|ml)$/i.test(String(it.unit || '').trim()) ? 50 : 1;
+const findItem = id => S.items.find(x => String(x.id) === String(id));
 
-  // 1. Explicit currency prices: ₹60/-, ₹ 90, rs 400, 400 rs, Rs.200
-  let pm = line.match(/(?:₹|rs\.?)\s*(\d+(?:\.\d+)?)\s*(?:\/-)?/i)
-        || line.match(/\b(\d+(?:\.\d+)?)\s*(?:rs\.?|\/-)\b/i);
-  if (pm) {
-    price = pm[1];
-    line = (line.slice(0, pm.index) + ' ' + line.slice(pm.index + pm[0].length)).trim();
-  } else {
-    // Check for price only when separated by dash AND preceded by a unit or "half kg - 500"
-    const dashNum = line.match(/[-–]\s*(\d+(?:\.\d+)?)\s*$/);
-    if (dashNum) {
-      const before = line.slice(0, dashNum.index).trim();
-      const hasUnitBefore = /\b(kg|kgs|gm|gms|g|ml|ltr|litre|litres|half\s*kg|pkts?|packets?|bottles?|bunch)\b/i.test(before);
-      const val = parseFloat(dashNum[1]);
-      // Only treat trailing "- N" as price if a pack/weight unit was already specified (e.g. "Hair Oil 100ml - 400") or N >= 30 with unit
-      if (hasUnitBefore && val >= 20) {
-        price = dashNum[1];
-        line = before;
-      } else {
-        corrections.push(`Kept "${dashNum[1]}" as quantity (not ₹ price)`);
-      }
-    }
-  }
+/* ---------------------------------------------------------------- helpers */
+function toast(msg, kind) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (kind === 'warn' ? ' warn' : '');
+  clearTimeout(S.toastTimer);
+  S.toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
+}
+const pack = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unpack = s => JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')))));
+const waLink = (phone, text) => { const p = NNPhone.norm(phone); return p ? `https://wa.me/${p}?text=${encodeURIComponent(text)}` : ''; };
+const linkFor = hash => location.origin + location.pathname + hash;
 
-  // 2. Handle "half kg" / ".500 ml"
-  if (/\bhalf\s*kg\b/i.test(line)) {
-    qty = '500';
-    unit = 'g';
-    line = line.replace(/\bhalf\s*kg\b/i, '').trim();
-    corrections.push('Normalized "half kg" → 500 g');
-  } else {
-    // Match quantity + optional unit at end (with or without separator -, :, space)
-    const qm = line.match(/(?:[-–:]\s*)?(\.?\d+(?:\.\d+)?)\s*(kg|kgs|kilo|gm|gms|grams?|g|ഗ്രാം|കിലോ|കിലോഗ്രാം|litres?|ltrl|ltrs?|ltr|l|ml|pkts?|packets?|bottles?|bunches|bunch|കെട്ട്|കുല|nos?|pieces?|pcs?|pc|boxes?|box|n)?\s*$/i);
-    if (qm) {
-      qty = qm[1].startsWith('.') ? '0' + qm[1] : qm[1];
-      const rawUnit = (qm[2] || '').toLowerCase();
-      if (rawUnit) {
-        unit = UNIT_MAP[rawUnit] || rawUnit;
-        if (unit !== rawUnit) corrections.push(`Unit "${qm[2]}" → ${unit}`);
-      }
-      line = line.slice(0, qm.index).trim();
-    }
-  }
+/* A published market is a few kilobytes of JSON. Gzip it in the browser (no library) so the
+   share link stays short enough to paste into WhatsApp. */
+const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64url = str => Uint8Array.from(atob(String(str).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function packGz(obj) {
+  const data = new TextEncoder().encode(JSON.stringify(obj));
+  const stream = new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'));
+  return 'z' + b64url(new Uint8Array(await new Response(stream).arrayBuffer()));
+}
+async function unpackGz(str) {
+  const body = String(str).slice(1);
+  const stream = new Blob([unb64url(body)]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+/** Items are packed as short arrays to keep the link small before gzip even runs. */
+const slimItems = items => items.map(i => [i.id, i.name, i.farmer, i.qty, i.unit, i.price, i.category, i.stock]);
+const plumpItems = rows => rows.map(r => ({ id: r[0], name: r[1], farmer: r[2], qty: r[3], unit: r[4], price: r[5], category: r[6], stock: r[7] }));
 
-  const name = line.replace(/\s*[-–:]+\s*$/, '').trim();
-  return { name, qty, unit, price, corrections };
+/* ---------------------------------------------------------------- storage */
+async function openDB() {
+  DB = await NNDB.DB.open({
+    initSqlJs: window.initSqlJs,
+    sqlConfig: window.NN_SQLJS_CONFIG || { locateFile: f => 'vendor/' + f },
+    idb: window.indexedDB || null
+  });
 }
 
-/* Split WhatsApp .txt export into individual messages */
-function splitWhatsAppMessages(text) {
-  const lines = text.split(/\r?\n/);
-  const msgStart = /^(\d{1,2}\/\d{1,2}\/\d{2,4}),\s*\d{1,2}:\d{2}(?:\s*[ap]m)?\s*-\s*([^:]+):\s*(.*)$/i;
-  const sysStart = /^(\d{1,2}\/\d{1,2}\/\d{2,4}),\s*\d{1,2}:\d{2}(?:\s*[ap]m)?\s*-\s*(.*)$/i;
-  const msgs = [];
-  let cur = null;
-
-  for (const raw of lines) {
-    const m = raw.match(msgStart);
-    if (m) {
-      if (cur) msgs.push(cur);
-      cur = { date: m[1], sender: m[2].trim(), body: m[3] };
-    } else if (sysStart.test(raw)) {
-      if (cur) { msgs.push(cur); cur = null; }
-    } else if (cur) {
-      cur.body += '\n' + raw;
-    }
-  }
-  if (cur) msgs.push(cur);
-  return msgs;
+function loadAll() {
+  S.lang = DB.get('lang', 'en');
+  S.me = DB.get('session', null);
+  const m = DB.one('SELECT * FROM market LIMIT 1');
+  if (m) S.market = { date: m.date, name: m.name, time: m.time, place: m.place };
+  S.farmers = DB.all('SELECT * FROM farmers ORDER BY name');
+  S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: r.corrections ? JSON.parse(r.corrections) : [] }));
+  S.orders = DB.all('SELECT * FROM orders ORDER BY updated_at DESC').map(r => ({ ...r, items: JSON.parse(r.json) }));
+  S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
 }
 
-function extractMarketHeader(body) {
-  const dateM = body.match(/\*?(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\*?/);
-  const timeM = body.match(/(\d{1,2}:\d{2}\s*[AP]M\s*(?:to|-|–)\s*\d{1,2}:\d{2}\s*[AP]M)/i);
-  const lines = body.split(/\r?\n/).map(cleanLine);
-  const venueLine = lines.find(l => /school|kakkanad|kochi/i.test(l)) || 'M.A.A.M Govt. LP School, Kakkanad, Kochi';
-  return {
-    date: dateM ? dateM[1] : '',
-    time: timeM ? timeM[1] : '8:00 AM – 11:00 AM',
-    place: venueLine.replace(/\.$/, '')
+function saveMarket() {
+  DB.run('INSERT OR REPLACE INTO market(date,name,time,place,approved,approved_at) VALUES(?,?,?,?,?,?)',
+    [S.market.date, S.market.name, S.market.time, S.market.place, 1, new Date().toISOString()]);
+}
+
+function replaceCatalogue(farmers, items) {
+  DB.tx(() => {
+    DB.run('DELETE FROM farmers');
+    DB.run('DELETE FROM items');
+    farmers.forEach(f => DB.run('INSERT OR REPLACE INTO farmers(name,phone,status,updated_at) VALUES(?,?,?,?)',
+      [f.name, f.phone || '', f.status || 'Open', Date.now()]));
+    items.forEach((it, i) => DB.run(
+      `INSERT OR REPLACE INTO items(id,farmer,name,raw_name,qty,unit,price,category,status,stock,corrections,seq)
+       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`,
+      [String(it.id), it.farmer, it.name, it.rawName || '', String(it.qty ?? ''), it.unit || '', String(it.price ?? ''),
+       it.category || '', it.status || 'Open', it.stock || 'In Stock', JSON.stringify(it.corrections || []), i]));
+  });
+  S.farmers = DB.all('SELECT * FROM farmers ORDER BY name');
+  S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: r.corrections ? JSON.parse(r.corrections) : [] }));
+}
+
+/* ---------------------------------------------------------------- seeding */
+function seedFromMessage(text) {
+  const res = NNParse.parseAnnouncement(text, false);
+  S.market = {
+    date: res.header.date || S.market.date || '',
+    name: S.market.name || 'NaattuNanma – Organic Farmers’ Market',
+    time: res.header.time || S.market.time || '',
+    place: res.header.place || S.market.place || ''
   };
+  saveMarket();
+  replaceCatalogue(res.farmers, res.items);
+  return res;
 }
 
-/* Core parser for a single market announcement */
-function parseAnnouncement(raw, useHistory = true) {
-  const lines = raw.split(/\r?\n/);
-  const farmers = [];
-  const items = [];
-  const corrections = [];
-  const gaps = [];
-  let curFarmer = null;
-  let lastQtyUnit = { qty: '', unit: '' };
-  let itemId = 0;
-
-  for (const rawLine of lines) {
-    const t = cleanLine(rawLine);
-    if (!t) continue;
-
-    // Skip announcement header/footer noise
-    if (/^(നാട്ടുനന്മ|naattunanma|farmer wise list|customers are humbly|pre ordered customers|eat healthy|and several other|m\.a\.a\.m|\d{1,2}[-/]\d{1,2}[-/]\d{4}|\d{1,2}:\d{2}\s*[ap]m)/i.test(t)) {
-      continue;
-    }
-    if (/^0?\d{10}\s*,\s*0?\d{10}$/.test(t)) continue; // Organizer header phones
-
-    // Check numbered heading: could be a Farmer ("1. *Hariram*") OR a nested sub-item ("1. Nadan sarkara 10kg")
-    const numMatch = rawLine.trim().match(/^\d+\s*[.)]\s*(.+)$/);
-    if (numMatch) {
-      const candidateRaw = numMatch[1].trim();
-      const hasBold = /\*[^*]+\*/.test(candidateRaw);
-      const looksLikeProduct = /\b(\d+\s*(kg|kgs|gm|gms|g|ml|ltr|pkts?|bottles?|rs)|₹|\(customers can)\b/i.test(candidateRaw);
-
-      if (hasBold || !looksLikeProduct) {
-        let namePart = candidateRaw.replace(/\*/g, '').trim();
-        let phone = '';
-        const inlinePhone = namePart.match(/(?:\+91[- ]?)?\b0?([6-9]\d{9})\b/);
-        if (inlinePhone) {
-          phone = inlinePhone[1];
-          namePart = namePart.replace(inlinePhone[0], '').trim();
-          corrections.push({ type: 'phone-split', text: `Separated inline phone ${phone} from farmer "${namePart}"` });
-        }
-        const status = /no pre|not taking any orders/i.test(namePart) ? 'No pre-booking' : 'Open';
-        curFarmer = { name: namePart, phone, status, inferredPhoneFrom: '' };
-        farmers.push(curFarmer);
-        lastQtyUnit = { qty: '', unit: '' };
-        continue;
-      }
-      // Otherwise fall through and parse as an item under curFarmer!
-    }
-
-    if (!curFarmer) continue;
-
-    // Booking status line
-    if (/no pre[- ]?book|not taking any (pre\s*)?orders/i.test(t)) {
-      curFarmer.status = 'No pre-booking';
-      continue;
-    }
-
-    // Phone line (or "Irfan 8848942962" / "Nubr 8848942962")
-    const phMatch = t.match(/(?:\+91[- ]?)?\b0?([6-9]\d{9})\b/);
-    if (phMatch && t.replace(phMatch[0], '').trim().length < 22) {
-      curFarmer.phone = phMatch[1];
-      continue;
-    }
-
-    // Section subheaders like "Vegetables :", "Fruits:", "Dairy :"
-    if (/^(vegetables|fruits|dairy|pickles|other items|പച്ചക്കറി|തൈകൾ|പച്ചക്കറി വിത്തുകൾ)\s*:?$/i.test(t)) {
-      continue;
-    }
-    if (t.length > 110) continue;
-
-    // Handle ditto marks like: Black Oil "  "  "  - 500
-    let workingLine = t.replace(/^\d+\s*[.)]\s*/, '').trim();
-    let dittoApplied = false;
-    if (/["“”]{2,}/.test(workingLine) && (lastQtyUnit.qty || lastQtyUnit.unit)) {
-      workingLine = workingLine.replace(/(?:["“”]\s*)+/g, `${lastQtyUnit.qty}${lastQtyUnit.unit} `);
-      dittoApplied = true;
-    }
-
-    const parsed = parseQtyAndPrice(workingLine);
-    if (!parsed.name || /^(farmer|phone|whats ?up)$/i.test(parsed.name)) continue;
-
-    if (parsed.qty || parsed.unit) {
-      lastQtyUnit = { qty: parsed.qty, unit: parsed.unit };
-    }
-
-    const itemCorrections = [...parsed.corrections];
-    if (dittoApplied) itemCorrections.push(`Expanded ditto marks → ${lastQtyUnit.qty}${lastQtyUnit.unit}`);
-
-    let finalPrice = parsed.price;
-    let priceInferredFrom = '';
-    if (!finalPrice && useHistory) {
-      const histPrice = historyIndex.prices[`${normKey(curFarmer.name)}::${normKey(parsed.name)}`]
-                     || historyIndex.prices[normKey(parsed.name)];
-      if (histPrice) {
-        finalPrice = histPrice.price;
-        priceInferredFrom = histPrice.date;
-        itemCorrections.push(`Price ₹${finalPrice} inferred from ${histPrice.date}`);
-      }
-    }
-
-    const stdName = standardizeItemName(parsed.name);
-    if (stdName !== parsed.name) {
-      itemCorrections.push(`Standardized "${parsed.name}" → "${stdName}"`);
-    }
-    const item = {
-      id: ++itemId,
-      name: stdName,
-      rawName: parsed.name,
-      stdStatus: 'Auto-Standardized',
-      overrideRequest: null,
-      farmer: curFarmer.name,
-      qty: parsed.qty,
-      unit: parsed.unit,
-      price: finalPrice,
-      category: classifyCategory(parsed.name + ' ' + stdName),
-      status: curFarmer.status,
-      stock: 'In Stock',
-      corrections: itemCorrections,
-      priceInferredFrom
-    };
-    items.push(item);
-
-    itemCorrections.forEach(c => corrections.push({ type: 'item', text: `${item.name} (${item.farmer}): ${c}` }));
-  }
-
-  // Cross-reference missing farmer phones from earlier weeks
-  if (useHistory) {
-    for (const f of farmers) {
-      if (!f.phone) {
-        const hist = historyIndex.phones[normKey(f.name)];
-        if (hist) {
-          f.phone = hist.phone;
-          f.inferredPhoneFrom = hist.date;
-          corrections.push({ type: 'phone', text: `Phone ${hist.phone} for "${f.name}" inferred from ${hist.date}` });
-        }
-      }
-    }
-  }
-
-  // Build Gaps list
-  farmers.forEach(f => {
-    if (!f.phone && f.status === 'Open') {
-      gaps.push({ type: 'phone', text: `Missing WhatsApp phone for pre-orderable farmer "${f.name}"` });
-    }
-  });
-  items.forEach(it => {
-    const missing = [];
-    if (!it.price) missing.push('price');
-    if (!it.qty) missing.push('qty');
-    if (missing.length) {
-      gaps.push({ type: 'item', text: `${it.name} (${it.farmer}) — missing ${missing.join(' & ')}` });
-    }
-  });
-
-  return { farmers, items, corrections, gaps, header: extractMarketHeader(raw) };
-}
-
-function buildHistoryFromAnnouncements(anns, excludeIndex) {
-  historyIndex = { phones: {}, prices: {} };
-  anns.forEach((ann, idx) => {
-    if (idx === excludeIndex) return;
-    const res = parseAnnouncement(ann.body, false);
-    const d = res.header.date || ann.date;
-    res.farmers.forEach(f => {
-      if (f.phone) historyIndex.phones[normKey(f.name)] = { phone: f.phone, date: d };
-    });
-    res.items.forEach(it => {
-      if (it.price) {
-        historyIndex.prices[`${normKey(it.farmer)}::${normKey(it.name)}`] = { price: it.price, date: d };
-        if (!historyIndex.prices[normKey(it.name)]) {
-          historyIndex.prices[normKey(it.name)] = { price: it.price, date: d };
-        }
-      }
-    });
-  });
-}
-
-function ingestChatText(text) {
-  const isFullChat = /^\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}/m.test(text);
-  if (!isFullChat) {
-    chatAnnouncements = [];
-    $('weekPickerWrap').classList.add('hidden');
-    $('rawInput').value = text;
-    runExtraction(false);
-    return;
-  }
-
-  const msgs = splitWhatsAppMessages(text);
-  chatAnnouncements = msgs.filter(m => /farmer wise list of items/i.test(m.body));
-  if (!chatAnnouncements.length) {
-    $('parseStatus').textContent = 'No "Farmer wise list of items" announcement found in this chat file.';
-    return;
-  }
-
-  const sel = $('marketWeekSelect');
-  sel.innerHTML = chatAnnouncements.map((a, i) => {
-    const h = extractMarketHeader(a.body);
-    return `<option value="${i}">Market ${h.date || a.date} (${a.sender})</option>`;
-  }).join('');
-
-  const latestIdx = chatAnnouncements.length - 1;
-  sel.value = String(latestIdx);
-  $('weekPickerWrap').classList.remove('hidden');
-  selectAnnouncementWeek(latestIdx);
-}
-
-function selectAnnouncementWeek(idx) {
-  const ann = chatAnnouncements[idx];
-  if (!ann) return;
-  buildHistoryFromAnnouncements(chatAnnouncements, idx);
-  $('rawInput').value = ann.body;
-  runExtraction(true);
-}
-
-function runExtraction(useHistory = true) {
-  const raw = $('rawInput').value;
-  if (!raw.trim()) return;
-  const res = parseAnnouncement(raw, useHistory);
-  state.raw = raw;
-  state.farmers = res.farmers;
-  state.items = res.items;
-  state.corrections = res.corrections;
-  state.gaps = res.gaps;
-  state.approved = false;
-  state.approvedAt = '';
-  if (res.header.date) state.market.date = res.header.date;
-  if (res.header.time) state.market.time = res.header.time;
-  if (res.header.place) state.market.place = res.header.place;
-
-  $('marketDate').value = state.market.date;
-  $('marketTime').value = state.market.time;
-  $('marketPlace').value = state.market.place;
-  $('parseStatus').textContent = `Extracted ${state.items.length} products across ${state.farmers.length} farmers (${state.corrections.length} auto-corrections, ${state.gaps.length} gaps).`;
-  persist();
-  renderAll();
-}
-
-/* ==================== RENDERING ==================== */
-function renderAll() {
-  applyLanguage();
-  // Hero metadata
-  $('heroMarketDate').textContent = `📅 ${state.market.date} · ${state.market.time}`;
-  $('heroVenue').textContent = `📍 ${state.market.place}`;
-  $('heroStatusBadge').textContent = state.approved ? t('status_approved') : t('status_draft');
-  $('heroStatusBadge').className = state.approved ? 'pill' : 'pill warn';
-
-  // Role visibility
-  document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === state.role));
-  $('viewCustomer').classList.toggle('hidden', state.role !== 'customer');
-  $('viewOrganizer').classList.toggle('hidden', state.role !== 'organizer');
-  $('viewFarmer').classList.toggle('hidden', state.role !== 'farmer');
-
-  renderOrganizer();
-  renderCustomer();
-  renderFarmerDesk();
-}
-
-function getFarmerObj(name) {
-  return state.farmers.find(f => f.name === name) || { name, phone: '', status: 'Open' };
-}
-
-function itemHasGap(it) {
-  const f = getFarmerObj(it.farmer);
-  return !it.price || !it.qty || (!f.phone && f.status === 'Open');
-}
-
-function renderOrganizer() {
-  $('statFarmers').textContent = state.farmers.length;
-  $('statItems').textContent = state.items.length;
-  $('statGaps').textContent = state.gaps.length;
-  $('statCorrections').textContent = state.corrections.length;
-
-  $('approvalStatePill').textContent = state.approved ? `Approved (${state.approvedAt})` : 'Pending Approval';
-  $('approvalStatePill').className = state.approved ? 'pill' : 'pill warn';
-
-  $('auditCorrections').innerHTML = state.corrections.length
-    ? state.corrections.map(c => `<div class="audit-item">✨ ${esc(c.text)}</div>`).join('')
-    : '<div class="hint">No automatic corrections applied.</div>';
-
-  $('auditGaps').innerHTML = state.gaps.length
-    ? state.gaps.map(g => `<div class="audit-item">⚠️ ${esc(g.text)}</div>`).join('')
-    : '<div class="hint">No data gaps detected! Ready for approval.</div>';
-
-  const pendingOverrides = state.items.filter(it => it.overrideRequest);
-  $('auditOverrides').innerHTML = pendingOverrides.length
-    ? pendingOverrides.map(it => `
-        <div class="audit-item">
-          <div><strong>${esc(it.farmer)}</strong> wants to rename <em>${esc(it.name)}</em> → <strong>${esc(it.overrideRequest.proposedName)}</strong></div>
-          <div class="row" style="margin-top:5px">
-            <button class="sm" data-ovr-approve="${it.id}">${esc(t('btn_approve_override'))}</button>
-            <button class="danger sm" data-ovr-reject="${it.id}">${esc(t('btn_reject_override'))}</button>
-          </div>
-        </div>
-      `).join('')
-    : '<div class="hint">No pending farmer name overrides.</div>';
-
-  // Product-wise table
-  const q = ($('orgSearch').value || '').toLowerCase();
-  const body = $('orgItemsBody');
-  const farmerOpts = state.farmers.map(f => `<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('');
-
-  body.innerHTML = '';
-  state.items.forEach((it, idx) => {
-    const gap = itemHasGap(it);
-    const fixed = it.corrections && it.corrections.length > 0;
-    if (state.orgFilter === 'gaps' && !gap) return;
-    if (state.orgFilter === 'fixed' && !fixed) return;
-    if (state.orgFilter === 'nopre' && getFarmerObj(it.farmer).status === 'Open') return;
-    if (q && !`${it.name} ${it.farmer} ${it.category}`.toLowerCase().includes(q)) return;
-
-    const tr = document.createElement('tr');
-    if (gap) tr.className = 'has-gap';
-    else if (fixed) tr.className = 'has-fix';
-
-    const auditBadges = [];
-    if (!it.price) auditBadges.push('<span class="pill warn">No ₹</span>');
-    if (!it.qty) auditBadges.push('<span class="pill warn">No Qty</span>');
-    if (fixed) auditBadges.push(`<span class="pill info" title="${esc(it.corrections.join('; '))}">Auto-fixed</span>`);
-
-    tr.innerHTML = `
-      <td><input value="${esc(it.name)}" data-i="${idx}" data-k="name">${it.rawName && it.rawName !== it.name ? `<div class="hint" style="font-size:11.5px;margin-top:2px">Raw: ${esc(it.rawName)}</div>` : ''}</td>
-      <td><select data-i="${idx}" data-k="farmer">${state.farmers.map(f => `<option value="${esc(f.name)}" ${f.name === it.farmer ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select></td>
-      <td><input value="${esc(it.qty)}" data-i="${idx}" data-k="qty" style="width:68px"></td>
-      <td><input value="${esc(it.unit)}" data-i="${idx}" data-k="unit" style="width:76px"></td>
-      <td><input type="number" min="0" step="0.5" placeholder="Add ₹" value="${esc(it.price)}" data-i="${idx}" data-k="price" style="width:88px"></td>
-      <td><select data-i="${idx}" data-k="category">${CATEGORIES.map(c => `<option ${it.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></td>
-      <td><select data-i="${idx}" data-k="stock">${['In Stock', 'Low Stock', 'Out of Stock'].map(s => `<option ${it.stock === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
-      <td>${auditBadges.join(' ') || '<span class="pill">OK</span>'}</td>
-      <td><button class="danger sm" data-del="${idx}" title="Delete">×</button></td>
-    `;
-    body.appendChild(tr);
-  });
-
-  // Farmer-wise editable cards
-  const fv = $('orgFarmerView');
-  fv.innerHTML = '';
-  state.farmers.forEach((f, fIdx) => {
-    const fItems = state.items.filter(it => it.farmer === f.name);
-    if (q && !`${f.name} ${fItems.map(x => x.name).join(' ')}`.toLowerCase().includes(q)) return;
-    const det = document.createElement('details');
-    det.className = 'farmer-card';
-    det.innerHTML = `
-      <summary>
-        <span>${esc(f.name)} (${fItems.length} items)</span>
-        <span class="row">
-          ${f.inferredPhoneFrom ? `<span class="pill info">Phone from ${esc(f.inferredPhoneFrom)}</span>` : ''}
-          ${!f.phone && f.status === 'Open' ? '<span class="pill warn">Missing phone</span>' : ''}
-          <span class="pill ${f.status !== 'Open' ? 'warn' : ''}">${esc(f.status)}</span>
-        </span>
-      </summary>
-      <div class="inside">
-        <div class="row" style="margin-bottom:10px">
-          <div class="field"><label>WhatsApp Phone</label><input value="${esc(f.phone)}" data-fi="${fIdx}" data-fk="phone" placeholder="10-digit number"></div>
-          <div class="field"><label>Booking Status</label>
-            <select data-fi="${fIdx}" data-fk="status">
-              <option value="Open" ${f.status === 'Open' ? 'selected' : ''}>Open for Pre-Order</option>
-              <option value="No pre-booking" ${f.status !== 'Open' ? 'selected' : ''}>No pre-booking (Stall only)</option>
-            </select>
-          </div>
-        </div>
-        ${fItems.map(it => `<div style="padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.5px">${esc(it.name)} — ${esc(it.qty)} ${esc(it.unit)} · ${it.price ? '₹' + esc(it.price) : '<span class="pill warn">No price</span>'}</div>`).join('')}
-      </div>
-    `;
-    fv.appendChild(det);
-  });
-
-  $('orgProductView').classList.toggle('hidden', state.orgTab !== 'products');
-  $('orgFarmerView').classList.toggle('hidden', state.orgTab !== 'farmers');
-}
-
-function renderCustomer() {
-  const banner = $('custStatusBanner');
-  if (state.approved) {
-    banner.className = 'notice';
-    banner.innerHTML = `✅ <strong>Approved Market Catalogue</strong> for <strong>${esc(state.market.date)}</strong> (${esc(state.market.time)}) · ${esc(state.market.place)}. Pre-ordered items can be collected after 9:00 AM.`;
-  } else {
-    banner.className = 'notice warn';
-    banner.innerHTML = `⚠️ <strong>Organizer Draft Preview</strong> — This list has not been formally approved yet. Switch to <strong>Organizer Studio</strong> to inspect gaps and click <strong>Approve &amp; Publish</strong>.`;
-  }
-
-  // Category chips
-  const cats = ['All', ...CATEGORIES];
-  $('custCategoryChips').innerHTML = cats.map(c =>
-    `<button class="chip ${state.custCategory === c ? 'active' : ''}" data-ccat="${esc(c)}">${esc(t('cat_' + c))}</button>`
-  ).join('');
-
-  // Farmer filter dropdown
-  const ff = $('custFarmerFilter');
-  const prevF = ff.value;
-  ff.innerHTML = `<option value="">${esc(t('cust_all_farmers'))}</option>` +
-    state.farmers.map(f => `<option value="${esc(f.name)}" ${f.name === prevF ? 'selected' : ''}>${esc(f.name)} ${f.status !== 'Open' ? '(No pre-book)' : ''}</option>`).join('');
-
-  const q = ($('custSearch').value || '').toLowerCase();
-  const preOnly = $('custPreorderOnly').checked;
-  const grid = $('custProductGrid');
-  grid.innerHTML = '';
-
-  const visible = state.items.filter(it => {
-    const f = getFarmerObj(it.farmer);
-    if (preOnly && f.status !== 'Open') return false;
-    if (state.custCategory !== 'All' && it.category !== state.custCategory) return false;
-    if (ff.value && it.farmer !== ff.value) return false;
-    if (q && !`${it.name} ${it.farmer} ${it.category}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  if (!visible.length) {
-    grid.innerHTML = '<div class="hint">No matching products found.</div>';
-  } else {
-    visible.forEach(it => {
-      const f = getFarmerObj(it.farmer);
-      const isOOS = it.stock === 'Out of Stock';
-      const canPreorder = f.status === 'Open' && !isOOS;
-      const inCart = state.cart[it.id] || 0;
-
-      const card = document.createElement('div');
-      card.className = `p-card ${isOOS ? 'oos' : ''}`;
-      card.innerHTML = `
-        <div>
-          <div class="row between" style="margin-bottom:6px">
-            <span class="pill">${esc(t('cat_' + it.category))}</span>
-            ${isOOS ? `<span class="pill danger">${esc(t('lbl_out_stock'))}</span>`
-              : it.stock === 'Low Stock' ? `<span class="pill warn">${esc(t('lbl_low_stock'))}</span>`
-              : f.status !== 'Open' ? `<span class="pill warn">${esc(t('lbl_stall_only'))}</span>` : ''}
-          </div>
-          <div class="p-title">${esc(it.name)}</div>
-          ${it.rawName && it.rawName !== it.name ? `<div class="hint" style="font-size:12px">${esc(it.rawName)}</div>` : ''}
-          <div class="p-farmer">🌾 ${esc(it.farmer)} ${f.phone ? '· ' + esc(f.phone) : ''}</div>
-          ${it.qty || it.unit ? `<div class="hint" style="margin-top:4px">${esc(t('lbl_available'))}: ${esc(it.qty)} ${esc(it.unit)}</div>` : ''}
-        </div>
-        <div class="row between" style="margin-top:8px">
-          <div class="p-price">${it.price ? '₹' + esc(it.price) : `<span class="hint">${esc(t('lbl_price_stall'))}</span>`}</div>
-          ${canPreorder
-            ? (inCart > 0
-                ? `<div class="row" style="gap:6px">
-                     <button class="ghost sm" data-cart-dec="${it.id}">−</button>
-                     <strong>${inCart}</strong>
-                     <button class="secondary sm" data-cart-inc="${it.id}">+</button>
-                   </div>`
-                : `<button class="sm" data-cart-inc="${it.id}">${esc(t('btn_add'))}</button>`)
-            : `<span class="hint">${isOOS ? esc(t('lbl_unavailable')) : esc(t('lbl_no_prebook'))}</span>`}
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
-  renderCart();
-}
-
-function renderCart() {
-  const entries = Object.entries(state.cart).filter(([, qty]) => qty > 0);
-  let totalCount = 0;
-  let totalAmt = 0;
-  const byFarmer = {};
-
-  entries.forEach(([idStr, qty]) => {
-    const it = state.items.find(x => String(x.id) === String(idStr));
-    if (!it) return;
-    totalCount += qty;
-    if (it.price) totalAmt += parseFloat(it.price) * qty;
-    (byFarmer[it.farmer] ??= []).push({ ...it, orderQty: qty });
-  });
-
-  const bar = $('cartBar');
-  if (totalCount > 0 && state.role === 'customer') {
-    bar.classList.remove('hidden');
-    $('cartBarCount').textContent = `${totalCount} item${totalCount > 1 ? 's' : ''}`;
-    $('cartBarTotal').textContent = totalAmt > 0 ? `Est. ₹${totalAmt.toFixed(0)}` : 'Confirm price with farmer';
-  } else {
-    bar.classList.add('hidden');
-  }
-
-  const box = $('cartGrouped');
-  if (!entries.length) {
-    box.innerHTML = '<div class="hint">Your basket is empty. Add items above to build a WhatsApp pre-order.</div>';
-    return;
-  }
-
-  const custName = ($('custName').value || '').trim() || 'Customer';
-  const custPhone = ($('custPhone').value || '').trim();
-
-  box.innerHTML = '';
-  Object.entries(byFarmer).forEach(([farmerName, arr]) => {
-    const f = getFarmerObj(farmerName);
-    const sub = arr.reduce((s, x) => s + (x.price ? parseFloat(x.price) * x.orderQty : 0), 0);
-    const lines = [
-      `${t('wa_greeting')} ${farmerName},`,
-      `${t('wa_preorder_for')} (${state.market.date}):`,
-      ...arr.map(x => `• ${x.name} × ${x.orderQty}${x.unit ? ' (' + x.unit + ')' : ''}${x.price ? ' — ₹' + (parseFloat(x.price) * x.orderQty) : ''}`),
-      sub > 0 ? `${t('wa_est_total')}: ₹${sub}` : t('wa_confirm_price'),
-      `${custName}${custPhone ? ' (' + custPhone + ')' : ''}`,
-      t('wa_pickup')
-    ];
-    const msg = lines.join('\n');
-    const cleanPhone = (f.phone || '').replace(/\D/g, '');
-    const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-    const waLink = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : '';
-
-    const div = document.createElement('div');
-    div.className = 'order-card';
-    div.innerHTML = `
-      <div class="row between">
-        <div>
-          <strong>🌾 ${esc(farmerName)}</strong>
-          <span class="hint">${f.phone ? '· WhatsApp: ' + esc(f.phone) : '· Phone missing (copy message below)'}</span>
-        </div>
-        <strong>${sub > 0 ? '₹' + sub : 'Price TBC'}</strong>
-      </div>
-      <div style="margin:8px 0;font-size:13.5px">
-        ${arr.map(x => `<div>• ${esc(x.name)} × <strong>${x.orderQty}</strong> ${x.price ? '(₹' + (parseFloat(x.price) * x.orderQty) + ')' : ''}</div>`).join('')}
-      </div>
-      <div class="row" style="margin-top:10px">
-        ${waLink ? `<a class="btn sm" href="${waLink}" target="_blank" rel="noopener" data-log-farmer="${esc(farmerName)}">${esc(t('btn_send_wa'))}</a>` : ''}
-        <button class="secondary sm" data-copy-order="${esc(farmerName)}">${esc(t('btn_copy_order'))}</button>
-        <button class="gold sm" data-log-order="${esc(farmerName)}">${esc(t('btn_save_desk'))}</button>
-      </div>
-    `;
-    div.dataset.msg = msg;
-    box.appendChild(div);
-  });
-}
-
-function logOrderForFarmer(farmerName) {
-  const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
-  const fItems = [];
-  entries.forEach(([idStr, qty]) => {
-    const it = state.items.find(x => String(x.id) === String(idStr) && x.farmer === farmerName);
-    if (it) fItems.push({ id: it.id, name: it.name, qty, unit: it.unit, price: it.price });
-  });
-  if (!fItems.length) return;
-  const f = getFarmerObj(farmerName);
-  state.orders.unshift({
-    id: 'ORD-' + Date.now().toString(36).toUpperCase(),
-    createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    customerName: ($('custName').value || '').trim() || 'Walk-in Customer',
-    customerPhone: ($('custPhone').value || '').trim(),
-    farmerName,
-    farmerPhone: f.phone || '',
-    items: fItems,
-    status: 'Pending'
-  });
-  persist();
-  pushSync();
-  renderFarmerDesk();
-}
-
-function renderFarmerDesk() {
-  const sel = $('farmerSelect');
-  const prev = sel.value;
-  sel.innerHTML = state.farmers.map(f => `<option value="${esc(f.name)}" ${f.name === prev ? 'selected' : ''}>${esc(f.name)}</option>`).join('');
-  const activeFarmer = sel.value || state.farmers[0]?.name || '';
-
-  const ordersBox = $('farmerOrdersList');
-  const fOrders = state.orders.filter(o => o.farmerName === activeFarmer);
-  if (!fOrders.length) {
-    ordersBox.innerHTML = '<div class="hint">No pre-orders logged for this farmer yet. Orders placed in Customer View appear here.</div>';
-  } else {
-    ordersBox.innerHTML = fOrders.map(o => {
-      const oosMsg = `Namaskaram ${o.customerName}, regarding your NaattuNanma pre-order (${o.items.map(x => x.name).join(', ')}): some items are currently out of stock for ${state.market.date}. Apologies for the inconvenience!`;
-      const cPhone = (o.customerPhone || '').replace(/\D/g, '');
-      const waCust = cPhone.length === 10 ? `https://wa.me/91${cPhone}?text=${encodeURIComponent(oosMsg)}` : '';
-      return `
-        <div class="order-card">
-          <div class="row between">
-            <div><strong>${esc(o.id)}</strong> · ${esc(o.customerName)} ${o.customerPhone ? '(' + esc(o.customerPhone) + ')' : ''} <span class="hint">at ${esc(o.createdAt)}</span></div>
-            <span class="pill ${o.status === 'Acknowledged' ? '' : o.status === 'Out of Stock' ? 'danger' : 'warn'}">${esc(o.status)}</span>
-          </div>
-          <div style="margin:8px 0;font-size:13.5px">
-            ${o.items.map(x => `<div>• ${esc(x.name)} × <strong>${x.qty}</strong></div>`).join('')}
-          </div>
-          <div class="row">
-            <button class="sm" data-ord-ack="${esc(o.id)}">✅ Acknowledge Order</button>
-            <button class="danger sm" data-ord-oos="${esc(o.id)}">⚠️ Mark Out of Stock</button>
-            ${waCust ? `<a class="btn secondary sm" href="${waCust}" target="_blank" rel="noopener">📲 Notify Customer</a>` : ''}
-            <button class="ghost sm" data-copy-oos="${esc(o.id)}">📋 Copy OOS Reply</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  const stockBox = $('farmerStockList');
-  const fItems = state.items.filter(it => it.farmer === activeFarmer);
-  stockBox.innerHTML = fItems.length
-    ? fItems.map(it => `
-        <div style="padding:10px 0;border-bottom:1px solid var(--line)">
-          <div class="row between">
-            <div>
-              <strong>${esc(it.name)}</strong>
-              ${it.rawName && it.rawName !== it.name ? `<span class="hint"> (Raw: ${esc(it.rawName)})</span>` : ''}
-              <span class="pill ${it.stdStatus === 'Override Requested' ? 'warn' : ''}" style="margin-left:4px">${esc(it.stdStatus || 'Auto-Standardized')}</span>
-              <div class="hint">${esc(it.qty)} ${esc(it.unit)}${it.price ? ' · ₹' + esc(it.price) : ''}</div>
-              ${it.overrideRequest ? `<div class="hint" style="color:#8A5E08">Pending override → <strong>${esc(it.overrideRequest.proposedName)}</strong></div>` : ''}
-            </div>
-            <div class="row">
-              <button class="sm ${it.stock === 'In Stock' ? '' : 'ghost'}" data-stock-id="${it.id}" data-stock-val="In Stock">${esc(t('lbl_in_stock'))}</button>
-              <button class="sm ${it.stock === 'Low Stock' ? 'gold' : 'ghost'}" data-stock-id="${it.id}" data-stock-val="Low Stock">${esc(t('lbl_low_stock'))}</button>
-              <button class="sm ${it.stock === 'Out of Stock' ? 'danger' : 'ghost'}" data-stock-id="${it.id}" data-stock-val="Out of Stock">${esc(t('lbl_out_stock'))}</button>
-              <button class="secondary sm" data-ovr-open="${it.id}">${esc(t('btn_req_override'))}</button>
-            </div>
-          </div>
-          <div class="row hidden" id="ovrBox-${it.id}" style="margin-top:8px">
-            <input id="ovrInput-${it.id}" value="${esc(it.overrideRequest ? it.overrideRequest.proposedName : it.name)}" style="max-width:340px" placeholder="Proposed standardized name">
-            <button class="gold sm" data-ovr-submit="${it.id}">${esc(t('btn_submit_override'))}</button>
-          </div>
-        </div>
-      `).join('')
-    : '<div class="hint">No items found for this farmer.</div>';
-}
-
-/* ==================== PERSISTENCE, SHARE LINK & SYNC ==================== */
-function persist() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-}
-
-function bytesToB64Url(bytes) {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-function b64UrlToBytes(str) {
-  let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-  while (b64.length % 4) b64 += '=';
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return bytes;
-}
-
-function buildMinimalExport() {
-  return {
-    m: state.market,
-    a: state.approved,
-    at: state.approvedAt,
-    f: state.farmers.map(f => [f.name, f.phone, f.status]),
-    i: state.items.map(x => [x.id, x.name, x.farmer, x.qty, x.unit, x.price, x.category, x.stock, x.rawName || x.name, x.stdStatus || 'Approved'])
-  };
-}
-
-function applyMinimalPayload(d) {
-  state.market = d.m || state.market;
-  state.approved = !!d.a;
-  state.approvedAt = d.at || '';
-  state.farmers = (d.f || []).map(([name, phone, status]) => ({ name, phone, status }));
-  state.items = (d.i || []).map(([id, name, farmer, qty, unit, price, category, stock, rawName, stdStatus]) => ({
-    id, name, rawName: rawName || name, stdStatus: stdStatus || 'Approved', overrideRequest: null,
-    farmer, qty, unit, price, category, stock: stock || 'In Stock',
-    status: getFarmerObj(farmer).status, corrections: []
-  }));
-  state.role = 'customer';
-}
-
-async function encodeShareHash() {
-  const bytes = new TextEncoder().encode(JSON.stringify(buildMinimalExport()));
-  if (typeof CompressionStream !== 'undefined') {
-    try {
-      const cs = new CompressionStream('deflate-raw');
-      const writer = cs.writable.getWriter();
-      writer.write(bytes);
-      writer.close();
-      const buf = await new Response(cs.readable).arrayBuffer();
-      return '#z=' + bytesToB64Url(new Uint8Array(buf));
-    } catch {}
-  }
-  return '#c=' + bytesToB64Url(bytes);
-}
-
-async function tryLoadFromHash() {
-  const h = location.hash || '';
-  if (!h.startsWith('#c=') && !h.startsWith('#z=')) return false;
+async function seedIfEmpty() {
+  if (S.items.length) return;
   try {
-    const bytes = b64UrlToBytes(h.slice(3));
-    let jsonStr;
-    if (h.startsWith('#z=') && typeof DecompressionStream !== 'undefined') {
-      const ds = new DecompressionStream('deflate-raw');
-      const writer = ds.writable.getWriter();
-      writer.write(bytes);
-      writer.close();
-      const buf = await new Response(ds.readable).arrayBuffer();
-      jsonStr = new TextDecoder().decode(buf);
-    } else {
-      jsonStr = new TextDecoder().decode(bytes);
+    const r = await fetch('./market-data.json', { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.market) { S.market = d.market; saveMarket(); }
+      if (d && d.farmers && d.items) { replaceCatalogue(d.farmers, d.items); return; }
     }
-    applyMinimalPayload(JSON.parse(jsonStr));
-    return true;
-  } catch { return false; }
+  } catch {}
+  seedFromMessage(NNParse.DEMO_MESSAGE);   // first run with nothing published yet
 }
 
-async function pushSync() {
-  if (!state.syncUrl) return;
-  try {
-    await fetch(state.syncUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ market: state.market, approved: state.approved, approvedAt: state.approvedAt, farmers: state.farmers, items: state.items, orders: state.orders })
-    });
-    if ($('syncStatus')) $('syncStatus').textContent = 'Synced to cloud at ' + new Date().toLocaleTimeString();
-  } catch (e) {
-    if ($('syncStatus')) $('syncStatus').textContent = 'Sync failed: ' + e.message;
+/* ---------------------------------------------------------------- session */
+function signIn(phone, code) {
+  const p = NNPhone.norm(phone);
+  if (!p || p.length < 10) { toast('Enter a 10-digit WhatsApp number.', 'warn'); return false; }
+  const person = DB.one('SELECT * FROM people WHERE phone=?', [p]);
+  if (person && person.code && String(person.code).toLowerCase() !== String(code || '').toLowerCase()) {
+    toast('That access code does not match this number.', 'warn'); return false;
   }
+  if (!person) {
+    DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)', [p, '', 'customer', null, Date.now()]);
+    S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
+  }
+  S.me = { phone: p, name: (person && person.name) || '', role: (person && person.role) || 'customer' };
+  DB.set('session', S.me);
+  if (S.me.role === 'customer') S.tab = 'market';
+  else if (S.me.role === 'farmer') S.tab = 'desk';
+  else S.tab = 'studio';
+  closeSheet();
+  render();
+  toast(`Signed in as ${S.me.role}${S.me.name ? ' · ' + S.me.name : ''}`);
+  return true;
 }
 
-async function pullSync() {
-  if (!state.syncUrl) return;
-  try {
-    const r = await fetch(state.syncUrl);
-    const d = await r.json();
-    if (d && d.items) {
-      state.market = d.market || state.market;
-      state.approved = !!d.approved;
-      state.approvedAt = d.approvedAt || '';
-      state.farmers = d.farmers || state.farmers;
-      state.items = d.items || state.items;
-      state.orders = d.orders || state.orders;
-      persist();
-      renderAll();
-      if ($('syncStatus')) $('syncStatus').textContent = 'Pulled latest data at ' + new Date().toLocaleTimeString();
-    }
-  } catch (e) {
-    if ($('syncStatus')) $('syncStatus').textContent = 'Pull failed: ' + e.message;
-  }
+function signOut() {
+  S.me = null; DB.del('session'); S.tab = 'market';
+  render();
 }
 
-function buildWhatsappCatalogue() {
-  const lines = [
-    `*${state.market.name}*`,
-    `📅 ${state.market.date} · ${state.market.time}`,
-    `📍 ${state.market.place}`,
-    '',
-    '*PREORDER CATALOGUE*',
-    ''
-  ];
-  const groups = {};
-  state.items.filter(x => x.stock !== 'Out of Stock').forEach(x => (groups[x.category] ??= []).push(x));
-  for (const [cat, arr] of Object.entries(groups)) {
-    lines.push(`*${cat.toUpperCase()}*`);
-    arr.forEach(x => {
-      const f = getFarmerObj(x.farmer);
-      const tag = f.status !== 'Open' ? ' [Stall only]' : '';
-      lines.push(`• ${x.name} — ${x.qty ? x.qty + ' ' + x.unit : 'Qty TBC'} — ${x.price ? '₹' + x.price : 'Price TBC'} (${x.farmer}${f.phone ? ' ' + f.phone : ''})${tag}`);
-    });
-    lines.push('');
-  }
-  lines.push('Pre-ordered customers: please collect after 9:00 AM.');
-  return lines.join('\n');
+function setRole(phone, role, name, code) {
+  const p = NNPhone.norm(phone);
+  if (!p) { toast('Enter a number.', 'warn'); return; }
+  DB.run('INSERT OR REPLACE INTO people(phone,name,role,code,updated_at) VALUES(?,?,?,?,?)', [p, name || '', role, code || null, Date.now()]);
+  S.people = DB.all('SELECT * FROM people ORDER BY role DESC, name');
+  if (S.me && S.me.phone === p) { S.me.role = role; DB.set('session', S.me); }
+  render();
 }
 
-function downloadFile(name, content, type) {
-  const a = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  a.href = url;
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-/* ==================== EVENT WIRING ==================== */
-document.querySelectorAll('.role-btn').forEach(b => {
-  b.onclick = () => { state.role = b.dataset.role; renderAll(); };
-});
-
-$('chatFileInput').onchange = e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  file.text().then(ingestChatText);
-};
-
-const dz = $('dropzone');
-dz.ondragover = e => { e.preventDefault(); dz.classList.add('dragover'); };
-dz.ondragleave = () => dz.classList.remove('dragover');
-dz.ondrop = e => {
-  e.preventDefault();
-  dz.classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file) file.text().then(ingestChatText);
-};
-
-$('marketWeekSelect').onchange = e => selectAnnouncementWeek(Number(e.target.value));
-$('parseBtn').onclick = () => runExtraction(chatAnnouncements.length > 0);
-$('loadSampleBtn').onclick = () => { $('rawInput').value = DEMO_MESSAGE; runExtraction(false); };
-$('clearOrgBtn').onclick = () => {
-  $('rawInput').value = '';
-  state.farmers = []; state.items = []; state.corrections = []; state.gaps = []; state.approved = false;
-  persist(); renderAll();
-};
-
-document.querySelectorAll('[data-org-filter]').forEach(b => {
-  b.onclick = () => {
-    state.orgFilter = b.dataset.orgFilter;
-    document.querySelectorAll('[data-org-filter]').forEach(x => x.classList.toggle('active', x === b));
-    renderOrganizer();
-  };
-});
-
-$('tabProducts').onclick = () => {
-  state.orgTab = 'products';
-  $('tabProducts').classList.add('active');
-  $('tabFarmers').classList.remove('active');
-  renderOrganizer();
-};
-$('tabFarmers').onclick = () => {
-  state.orgTab = 'farmers';
-  $('tabFarmers').classList.add('active');
-  $('tabProducts').classList.remove('active');
-  renderOrganizer();
-};
-
-$('orgSearch').oninput = renderOrganizer;
-
-$('orgItemsBody').addEventListener('change', e => {
-  const { i, k } = e.target.dataset;
-  if (i !== undefined && k) {
-    state.items[+i][k] = e.target.value;
-    state.approved = false;
-    persist();
-    renderAll();
-  }
-});
-
-$('orgItemsBody').addEventListener('click', e => {
-  if (e.target.dataset.del !== undefined) {
-    state.items.splice(+e.target.dataset.del, 1);
-    state.approved = false;
-    persist();
-    renderAll();
-  }
-});
-
-$('orgFarmerView').addEventListener('change', e => {
-  const { fi, fk } = e.target.dataset;
-  if (fi !== undefined && fk) {
-    const f = state.farmers[+fi];
-    f[fk] = e.target.value;
-    if (fk === 'status') {
-      state.items.filter(it => it.farmer === f.name).forEach(it => it.status = f.status);
-    }
-    state.approved = false;
-    persist();
-    renderAll();
-  }
-});
-
-['marketName', 'marketDate', 'marketTime', 'marketPlace'].forEach(id => {
-  $(id).onchange = () => {
-    state.market.name = $('marketName').value;
-    state.market.date = $('marketDate').value;
-    state.market.time = $('marketTime').value;
-    state.market.place = $('marketPlace').value;
-    persist();
-    renderAll();
-  };
-});
-
-$('addItemBtn').onclick = () => {
-  const fname = state.farmers[0]?.name || 'Farmer';
-  if (!state.farmers.length) state.farmers.push({ name: fname, phone: '', status: 'Open' });
-  state.items.push({ id: Date.now(), name: 'New product', farmer: fname, qty: '', unit: '', price: '', category: 'Vegetables & others', status: 'Open', stock: 'In Stock', corrections: [] });
-  persist(); renderAll();
-};
-
-$('addFarmerBtn').onclick = () => {
-  const name = prompt('Farmer name');
-  if (!name) return;
-  const phone = prompt('WhatsApp number (10 digits, optional)') || '';
-  state.farmers.push({ name: name.trim(), phone: phone.replace(/\D/g, ''), status: 'Open' });
-  persist(); renderAll();
-};
-
-$('approveBtn').onclick = async () => {
-  state.approved = true;
-  state.items.forEach(it => { if (!it.overrideRequest) it.stdStatus = 'Approved'; });
-  state.approvedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  persist();
-  pushSync();
-  renderAll();
-  const hash = await encodeShareHash();
-  const base = location.href.split('#')[0];
-  const shareUrl = `${base}${hash}`;
-  $('publishNotice').classList.remove('hidden');
-  $('publishNotice').innerHTML = `✅ <strong>Approved &amp; Published!</strong> Customer View is live. Share the customer link or upload <code>market-data.json</code> to GitHub Pages.<br><code style="word-break:break-all;font-size:12px">${esc(shareUrl.slice(0, 120))}…</code>`;
-};
-
-$('copyShareUrlBtn').onclick = async () => {
-  const url = location.href.split('#')[0] + (await encodeShareHash());
-  try { await navigator.clipboard.writeText(url); $('copyShareUrlBtn').textContent = '✅ Link Copied!'; }
-  catch { prompt('Copy Customer Link:', url); }
-  setTimeout(() => $('copyShareUrlBtn').textContent = '🔗 Copy Customer Link', 1800);
-};
-
-$('exportMarketJsonBtn').onclick = () => downloadFile('market-data.json', JSON.stringify(buildMinimalExport()), 'application/json');
-
-$('copyWaCatBtn').onclick = async () => {
-  const txt = buildWhatsappCatalogue();
-  $('orgOutput').classList.remove('hidden');
-  $('orgOutput').value = txt;
-  try { await navigator.clipboard.writeText(txt); $('copyWaCatBtn').textContent = '✅ Copied!'; }
-  catch { $('orgOutput').select(); }
-  setTimeout(() => $('copyWaCatBtn').textContent = '📋 Copy WhatsApp Catalogue', 1800);
-};
-
-$('exportCsvBtn').onclick = () => {
-  const rows = [['Product', 'Farmer', 'Phone', 'Qty', 'Unit', 'Price INR', 'Category', 'Booking Status', 'Stock']];
-  state.items.forEach(x => {
-    const f = getFarmerObj(x.farmer);
-    rows.push([x.name, x.farmer, f.phone, x.qty, x.unit, x.price, x.category, f.status, x.stock]);
+/* ---------------------------------------------------------------- orders */
+function cartGroups() {
+  const by = {};
+  Object.entries(S.cart).filter(([, q]) => q > 0).forEach(([id, qty]) => {
+    const it = findItem(id); if (!it) return;
+    (by[it.farmer] ??= []).push({ it, qty });
   });
-  downloadFile('naattunanma-market.csv', rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv');
-};
+  return by;
+}
 
-$('exportJsonBtn').onclick = () => downloadFile('naattunanma-backup.json', JSON.stringify(state, null, 2), 'application/json');
-
-$('saveSyncBtn').onclick = () => { state.syncUrl = $('syncUrlInput').value.trim(); persist(); pushSync(); };
-$('pullSyncBtn').onclick = pullSync;
-
-/* Customer events */
-$('custSearch').oninput = renderCustomer;
-$('custFarmerFilter').onchange = renderCustomer;
-$('custPreorderOnly').onchange = renderCustomer;
-$('custCategoryChips').addEventListener('click', e => {
-  if (e.target.dataset.ccat) { state.custCategory = e.target.dataset.ccat; renderCustomer(); }
-});
-$('custProductGrid').addEventListener('click', e => {
-  const inc = e.target.dataset.cartInc;
-  const dec = e.target.dataset.cartDec;
-  if (inc) { state.cart[inc] = (state.cart[inc] || 0) + 1; persist(); renderCustomer(); }
-  if (dec) { state.cart[dec] = Math.max(0, (state.cart[dec] || 0) - 1); if (!state.cart[dec]) delete state.cart[dec]; persist(); renderCustomer(); }
-});
-$('clearCartBtn').onclick = () => { state.cart = {}; persist(); renderCustomer(); };
-$('custName').oninput = renderCart;
-$('custPhone').oninput = renderCart;
-$('jumpCartBtn').onclick = () => $('cartSection').scrollIntoView({ behavior: 'smooth' });
-
-$('cartGrouped').addEventListener('click', async e => {
-  const copyFarmer = e.target.dataset.copyOrder;
-  const logFarmer = e.target.dataset.logOrder || e.target.dataset.logFarmer;
-  if (copyFarmer) {
-    const msg = e.target.closest('.order-card').dataset.msg;
-    try { await navigator.clipboard.writeText(msg); e.target.textContent = '✅ Copied!'; } catch {}
-    setTimeout(() => e.target.textContent = '📋 Copy Order Text', 1600);
-  }
-  if (logFarmer) {
-    logOrderForFarmer(logFarmer);
-    if (e.target.dataset.logOrder) {
-      e.target.textContent = '✅ Sent to Farmer Desk';
-      setTimeout(() => e.target.textContent = '✅ Save to Farmer Desk', 1600);
-    }
-  }
-});
-
-/* Farmer Desk events */
-$('farmerSelect').onchange = renderFarmerDesk;
-$('farmerOrdersList').addEventListener('click', e => {
-  const ack = e.target.dataset.ordAck;
-  const oos = e.target.dataset.ordOos;
-  if (ack) {
-    const o = state.orders.find(x => x.id === ack);
-    if (o) { o.status = 'Acknowledged'; persist(); pushSync(); renderFarmerDesk(); }
-  }
-  if (oos) {
-    const o = state.orders.find(x => x.id === oos);
-    if (o) { o.status = 'Out of Stock'; persist(); pushSync(); renderFarmerDesk(); }
-  }
-  const copyOos = e.target.dataset.copyOos;
-  if (copyOos) {
-    const o = state.orders.find(x => x.id === copyOos);
-    if (o) {
-      const msg = `Namaskaram ${o.customerName}, regarding your NaattuNanma pre-order (${o.items.map(x => x.name).join(', ')}): some items are currently out of stock for ${state.market.date}. Apologies for the inconvenience!`;
-      try { navigator.clipboard.writeText(msg); e.target.textContent = '✅ Copied!'; } catch {}
-      setTimeout(() => e.target.textContent = '📋 Copy OOS Reply', 1600);
-    }
-  }
-});
-
-$('langSelect').onchange = e => {
-  state.lang = e.target.value;
-  persist();
-  renderAll();
-};
-
-$('auditOverrides').addEventListener('click', e => {
-  const appId = e.target.dataset.ovrApprove;
-  const rejId = e.target.dataset.ovrReject;
-  if (appId) {
-    const it = state.items.find(x => String(x.id) === String(appId));
-    if (it && it.overrideRequest) {
-      it.corrections = [...(it.corrections || []), `Approved farmer override "${it.name}" → "${it.overrideRequest.proposedName}"`];
-      it.name = it.overrideRequest.proposedName;
-      it.stdStatus = 'Approved';
-      it.overrideRequest = null;
-      persist(); pushSync(); renderAll();
-    }
-  }
-  if (rejId) {
-    const it = state.items.find(x => String(x.id) === String(rejId));
-    if (it) {
-      it.overrideRequest = null;
-      it.stdStatus = state.approved ? 'Approved' : 'Auto-Standardized';
-      persist(); pushSync(); renderAll();
-    }
-  }
-});
-
-$('farmerStockList').addEventListener('click', e => {
-  const id = e.target.dataset.stockId;
-  const val = e.target.dataset.stockVal;
-  if (id && val) {
-    const it = state.items.find(x => String(x.id) === String(id));
-    if (it) { it.stock = val; persist(); pushSync(); renderAll(); }
-  }
-  const openId = e.target.dataset.ovrOpen;
-  if (openId) {
-    const box = $('ovrBox-' + openId);
-    if (box) box.classList.toggle('hidden');
-  }
-  const subId = e.target.dataset.ovrSubmit;
-  if (subId) {
-    const inp = $('ovrInput-' + subId);
-    const it = state.items.find(x => String(x.id) === String(subId));
-    if (it && inp && inp.value.trim()) {
-      it.overrideRequest = {
-        proposedName: inp.value.trim(),
-        farmerName: it.farmer,
-        requestedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+function confirmBasket() {
+  if (!S.me) { openSignIn(); return; }
+  const groups = cartGroups(), names = Object.keys(groups);
+  if (!names.length) return;
+  const now = Date.now(), made = [];
+  DB.tx(() => {
+    names.forEach(n => {
+      const f = S.farmers.find(x => x.name === n) || { name: n, phone: '' };
+      const lines = groups[n].map(({ it, qty }) => [it.name, qty, it.unit || '', it.price || '']);
+      const id = 'NN-' + now.toString(36).toUpperCase().slice(-4) + Math.random().toString(36).slice(2, 5).toUpperCase();
+      const o = {
+        id, market_date: S.market.date, customer_phone: S.me.phone, customer_name: S.me.name || '',
+        farmer_phone: NNPhone.norm(f.phone) || '', farmer_name: n, status: 'Pending', note: '',
+        created_at: now, updated_at: now, items: lines
       };
-      it.stdStatus = 'Override Requested';
-      persist(); pushSync(); renderAll();
-    }
-  }
-});
-
-/* PWA Service Worker & Install */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+      DB.run(`INSERT OR REPLACE INTO orders(id,market_date,customer_phone,customer_name,farmer_phone,farmer_name,status,note,created_at,updated_at,json)
+              VALUES(?,?,?,?,?,?,?,?,?,?,?)`,
+        [o.id, o.market_date, o.customer_phone, o.customer_name, o.farmer_phone, o.farmer_name, o.status, o.note, now, now, JSON.stringify(lines)]);
+      made.push(o);
+    });
+  });
+  S.cart = {};
+  S.orders = DB.all('SELECT * FROM orders ORDER BY updated_at DESC').map(r => ({ ...r, items: JSON.parse(r.json) }));
+  S.tab = 'orders';
+  render();
+  openSendSheet(made);
 }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false; });
-$('installBtn').onclick = async () => {
-  if (deferredInstall) { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('installBtn').hidden = true; }
-};
 
-window.addEventListener('hashchange', async () => {
-  if (await tryLoadFromHash()) {
-    persist();
-    renderAll();
+function orderText(o) {
+  return `Namaskaram ${o.farmer_name},\nPre-order ${o.id} for ${o.market_date}:\n`
+    + o.items.map(([n, q, u]) => `• ${n} × ${q} ${u}`).join('\n')
+    + `\n${o.customer_name || 'Customer'} (${NNPhone.display(o.customer_phone)})`;
+}
+
+function orderLink(o) {
+  return linkFor('#o=' + pack({ t: 'o', i: o.id, d: o.market_date, f: o.farmer_phone, fn: o.farmer_name, c: o.customer_name, p: o.customer_phone, l: o.items }));
+}
+
+function importOrder(d) {
+  if (!d || d.t !== 'o') return false;
+  const existing = DB.one('SELECT id, status FROM orders WHERE id=?', [d.i]);
+  const now = Date.now();
+  DB.run(`INSERT OR REPLACE INTO orders(id,market_date,customer_phone,customer_name,farmer_phone,farmer_name,status,note,created_at,updated_at,json)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?)`,
+    [d.i, d.d || '', NNPhone.norm(d.p) || '', d.c || '', NNPhone.norm(d.f) || '', d.fn || '', (existing && existing.status) || 'Pending', '', now, now, JSON.stringify(d.l || [])]);
+  S.orders = DB.all('SELECT * FROM orders ORDER BY updated_at DESC').map(r => ({ ...r, items: JSON.parse(r.json) }));
+  return true;
+}
+
+function setOrderStatus(id, status, items) {
+  const o = S.orders.find(x => x.id === id);
+  if (!o) return null;
+  const lines = items || o.items;
+  DB.run('UPDATE orders SET status=?, updated_at=?, json=? WHERE id=?', [status, Date.now(), JSON.stringify(lines), id]);
+  S.orders = DB.all('SELECT * FROM orders ORDER BY updated_at DESC').map(r => ({ ...r, items: JSON.parse(r.json) }));
+  return { ...o, status, items: lines };
+}
+
+function statusLink(o) {
+  return linkFor('#s=' + pack({ t: 's', i: o.id, s: o.status, l: o.items }));
+}
+
+/* ---------------------------------------------------------------- share / import */
+async function applyHash() {
+  const h = location.hash || '';
+  if (h.startsWith('#c=')) {
+    try {
+      const raw = h.slice(3);
+      const d = raw.startsWith('z') ? await unpackGz(raw) : unpack(raw);
+      if (d.market) { S.market = d.market; saveMarket(); }
+      const farmers = (d.farmers || []).map(f => Array.isArray(f) ? { name: f[0], phone: f[1], status: f[2] || 'Open' } : f);
+      const items = (d.items || []).map(i => Array.isArray(i) ? plumpItems([i])[0] : i);
+      replaceCatalogue(farmers, items);
+      if (d.people) d.people.forEach(p => setRole(p.phone, p.role, p.name, p.code));
+      toast('Market list updated from the link.');
+      return true;
+    } catch { toast('That link could not be read.', 'warn'); }
+  }
+  if (h.startsWith('#p=')) {
+    try {
+      const d = unpack(h.slice(3));
+      setRole(d.phone, d.role || 'farmer', d.name || '', d.code || '');
+      toast(`This phone is set up as ${d.role}${d.name ? ' for ' + d.name : ''}. Sign in with ${NNPhone.display(d.phone)}.`);
+      return true;
+    } catch { toast('That access link could not be read.', 'warn'); }
+  }
+  if (h.startsWith('#o=')) {
+    try {
+      if (importOrder(unpack(h.slice(3)))) {
+        S.tab = can('farmer') ? 'desk' : 'orders';
+        toast('Order received and saved on this phone.');
+        return true;
+      }
+    } catch { toast('That order link could not be read.', 'warn'); }
+  }
+  if (h.startsWith('#s=')) {
+    try {
+      const d = unpack(h.slice(3));
+      setOrderStatus(d.i, d.s, d.l);
+      toast(`Order ${d.i} is now ${d.s}.`);
+      return true;
+    } catch { toast('That update link could not be read.', 'warn'); }
+  }
+  return false;
+}
+
+/* ---------------------------------------------------------------- render */
+function render() {
+  if (!S.ready) return;
+  document.documentElement.lang = S.lang === 'ml' ? 'ml' : 'en';
+  $('mktDate').textContent = S.market.date || '—';
+  $('mktTime').textContent = S.market.time || '';
+  $('mktPlace').textContent = S.market.place || '';
+  const roleChip = $('roleChip');
+  roleChip.textContent = S.me ? (t(S.me.role) + (S.me.name ? ' · ' + S.me.name : '')) : t('signin');
+  roleChip.className = 'chip' + (S.me ? ' on' : '');
+
+  const tabs = ['market'];
+  if (S.me) tabs.push('orders');
+  if (can('farmer')) tabs.push('desk');
+  if (can('organizer')) tabs.push('studio');
+  if (![...tabs, 'account'].includes(S.tab)) S.tab = tabs[0];
+  $('nav').innerHTML = tabs.map(k => `<button class="tab ${S.tab === k ? 'on' : ''}" data-tab="${k}">${esc(t(k))}</button>`).join('')
+    + `<button class="tab" data-tab="account">${esc(t('account'))}</button>`;
+
+  ['market', 'orders', 'desk', 'studio', 'account'].forEach(k => {
+    const el = $('view-' + k);
+    if (el) el.hidden = S.tab !== k;
+  });
+
+  if (S.tab === 'market') renderMarket();
+  if (S.tab === 'orders') renderOrders();
+  if (S.tab === 'desk') renderDesk();
+  if (S.tab === 'studio') renderStudio();
+  if (S.tab === 'account') renderAccount();
+  renderBasketBar();
+}
+
+function renderMarket() {
+  const cats = ['All', ...new Set(S.items.map(i => i.category).filter(Boolean))];
+  $('cats').innerHTML = cats.map(c => `<button class="pill ${S.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c === 'All' ? t('all') : c)}</button>`).join('');
+  const q = S.q.toLowerCase();
+  const list = S.items.filter(it => {
+    if (S.cat !== 'All' && it.category !== S.cat) return false;
+    if (q && !`${it.name} ${it.farmer} ${it.raw_name}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const byFarmer = {};
+  list.forEach(it => (byFarmer[it.farmer] ??= []).push(it));
+  const names = Object.keys(byFarmer);
+  $('marketList').innerHTML = names.length ? names.map(n => {
+    const f = S.farmers.find(x => x.name === n) || { phone: '', status: 'Open' };
+    return `<section class="farmer">
+      <h3>${esc(n)}${f.phone ? ` <span class="muted">· ${esc(NNPhone.display(f.phone))}</span>` : ''}</h3>
+      ${byFarmer[n].map(it => {
+        const qty = S.cart[String(it.id)] || 0;
+        const out = it.stock === 'Out of Stock';
+        return `<div class="row ${out ? 'out' : ''}" data-item="${esc(it.id)}">
+          <div class="grow">
+            <div class="nm">${esc(it.name)}</div>
+            <div class="sub">${it.price ? rupees(it.price) + ' / ' + esc(it.unit || 'unit') : 'Price at stall'}${it.qty ? ` · ${esc(it.qty)} ${esc(it.unit || '')} ${esc(t('available'))}` : ''}</div>
+          </div>
+          ${out ? '<span class="badge">Out</span>' : qty
+            ? `<div class="stepper"><button data-dec="${esc(it.id)}" aria-label="less">−</button><b>${qty}</b><button data-inc="${esc(it.id)}" aria-label="more">+</button></div>`
+            : `<button class="add" data-inc="${esc(it.id)}">${esc(t('add'))}</button>`}
+        </div>`;
+      }).join('')}
+    </section>`;
+  }).join('') : `<p class="muted pad">Nothing matches.</p>`;
+}
+
+function renderBasketBar() {
+  const bar = $('basketBar');
+  const n = Object.values(S.cart).reduce((a, b) => a + (b > 0 ? 1 : 0), 0);
+  const total = Object.entries(S.cart).reduce((s, [id, q]) => { const it = findItem(id); return s + (it && it.price ? Number(it.price) * q : 0); }, 0);
+  if (!n || S.tab !== 'market') { bar.hidden = true; document.body.classList.remove('hasbasket'); return; }
+  bar.hidden = false;
+  document.body.classList.add('hasbasket');
+  $('basketCount').textContent = n === 1 ? '1 item' : `${n} ${t('items')}`;
+  $('basketTotal').textContent = total > 0 ? rupees(total) : '';
+}
+
+function renderOrders() {
+  const mine = S.orders.filter(o => NNPhone.norm(o.customer_phone) === myPhone());
+  $('ordersList').innerHTML = mine.length ? mine.map(o => {
+    const total = o.items.reduce((s, [n, q, u, p]) => s + (p ? Number(p) * q : 0), 0);
+    return `<article class="card">
+      <div class="line"><b>${esc(o.farmer_name)}</b><span class="badge ${o.status.toLowerCase()}">${esc(t(o.status.toLowerCase()) || o.status)}</span></div>
+      <div class="lines">${o.items.map(([n, q, u]) => `<div><span>${esc(n)}</span><b>${q} ${esc(u)}</b></div>`).join('')}</div>
+      <div class="line foot"><span class="muted">${esc(o.id)} · ${esc(o.market_date)}</span>${total > 0 ? `<b>${rupees(total)}</b>` : ''}</div>
+    </article>`;
+  }).join('') : `<p class="muted pad">${esc(t('no_orders'))}</p>`;
+}
+
+function renderDesk() {
+  const phone = myPhone();
+  const mine = S.orders.filter(o => NNPhone.norm(o.farmer_phone) === phone);
+  $('deskOrders').innerHTML = mine.length ? mine.map(o => `<article class="card">
+      <div class="line"><b>${esc(o.customer_name || 'Customer')}</b><span class="badge ${o.status.toLowerCase()}">${esc(o.status)}</span></div>
+      <div class="lines">${o.items.map(([n, q, u]) => `<div><span>${esc(n)}</span><b>${q} ${esc(u)}</b></div>`).join('')}</div>
+      <div class="muted small">${esc(NNPhone.display(o.customer_phone))} · ${esc(o.id)}</div>
+      <div class="actions">
+        ${o.status === 'Pending' ? `<button class="primary sm" data-accept="${esc(o.id)}">${esc(t('accept'))}</button>
+        <button class="ghost sm" data-reject="${esc(o.id)}">${esc(t('reject'))}</button>` : ''}
+        ${o.status === 'Accepted' ? `<button class="primary sm" data-collect="${esc(o.id)}">${esc(t('collect'))}</button>` : ''}
+        <a class="ghost sm" target="_blank" rel="noopener" href="${esc(waLink(o.customer_phone, statusLinkMessage(o)))}">${esc(t('msg_customer'))}</a>
+      </div>
+    </article>`).join('') : `<p class="muted pad">${esc(t('no_orders'))}</p>`;
+
+  const myNames = new Set(S.farmers.filter(f => NNPhone.norm(f.phone) === phone).map(f => f.name));
+  if (S.me && S.me.name) myNames.add(S.me.name);
+  const items = S.items.filter(i => myNames.has(i.farmer));
+  $('deskItems').innerHTML = items.length ? items.map(it => `<div class="row" data-item="${esc(it.id)}">
+      <div class="grow"><div class="nm">${esc(it.name)}</div>
+      <div class="sub">${it.price ? rupees(it.price) + ' / ' + esc(it.unit || '') : 'No price'} · ${esc(it.qty || '')} ${esc(it.unit || '')}</div></div>
+      <button class="ghost sm" data-oos="${esc(it.id)}" data-val="${it.stock === 'Out of Stock' ? 'In Stock' : 'Out of Stock'}">
+        ${it.stock === 'Out of Stock' ? 'Out of stock' : 'In stock'}</button>
+    </div>`).join('') : `<p class="muted pad">No items are listed under your number.</p>`;
+}
+
+function statusLinkMessage(o) {
+  const s = o.status === 'Pending' ? 'Accepted' : o.status;
+  return `Namaskaram ${o.customer_name || ''}, your pre-order ${o.id}: ${s}.\n`
+    + o.items.map(([n, q, u]) => `• ${n} × ${q} ${u}`).join('\n');
+}
+
+function renderStudio() {
+  $('studioStats').innerHTML = `<b>${S.farmers.length}</b> ${esc(t('farmers'))} · <b>${S.items.length}</b> ${esc(t('items'))} · <b>${S.orders.length}</b> orders`;
+  $('peopleList').innerHTML = S.people.length ? S.people.map(p => `<div class="row">
+      <div class="grow"><div class="nm">${esc(p.name || NNPhone.display(p.phone))}</div>
+      <div class="sub">${esc(NNPhone.display(p.phone))} · ${esc(t(p.role))}${p.code ? ' · code set' : ''}</div></div>
+      <a class="ghost sm" target="_blank" rel="noopener" href="${esc(waLink(p.phone, `Namaskaram ${p.name || ''}, this is your NaattuNanma access link. Tap it once, then sign in with this number${p.code ? ' and code ' + p.code : ''}:\n` + linkFor('#p=' + pack({ t: 'p', phone: p.phone, name: p.name, role: p.role, code: p.code }))))}">Send link</a>
+    </div>`).join('') : `<p class="muted">No people yet. Add farmers and organizers below.</p>`;
+}
+
+const hasOrganizer = () => S.people.some(p => p.role === 'organizer');
+
+function renderAccount() {
+  $('acctBody').innerHTML = (!hasOrganizer() ? `
+    <div class="notice">
+      <b>Set up this market</b>
+      <p class="muted small">No organizer is set on this phone yet. If you run the Kakkanad market, make this phone the organizer — it can then add farmers and publish the weekly list.</p>
+      <input id="claimPhone" inputmode="tel" placeholder="Your WhatsApp number">
+      <input id="claimName" placeholder="Your name">
+      <button class="primary" id="btnClaimOrg">Make this phone the organizer</button>
+    </div>` : '') + (S.me ? `
+    <div class="row"><div class="grow"><div class="nm">${esc(S.me.name || NNPhone.display(S.me.phone))}</div>
+    <div class="sub">${esc(NNPhone.display(S.me.phone))} · ${esc(t(S.me.role))}</div></div>
+    <button class="ghost sm" id="btnSignOut">${esc(t('signout'))}</button></div>` : `
+    <p class="muted">Sign in with your WhatsApp number. The number decides what you see: organizer sees everything, a farmer sees the market, their desk and orders, a customer sees the market and their own orders.</p>
+    <button class="primary" id="btnSignIn">${esc(t('signin'))}</button>`);
+  $('langRow').innerHTML = ['en', 'ml'].map(l => `<button class="pill ${S.lang === l ? 'on' : ''}" data-lang="${l}">${l === 'en' ? 'English' : 'മലയാളം'}</button>`).join('');
+}
+
+/* ---------------------------------------------------------------- sheets */
+function openSheet(html) {
+  $('sheetBody').innerHTML = html;
+  $('sheet').hidden = false;
+  requestAnimationFrame(() => $('sheet').classList.add('open'));
+}
+function closeSheet() { $('sheet').classList.remove('open'); setTimeout(() => { $('sheet').hidden = true; }, 180); }
+
+function openSignIn() {
+  openSheet(`<h2>${esc(t('signin'))}</h2>
+    <p class="muted small">${esc(t('phone'))}</p>
+    <input id="inPhone" inputmode="tel" autocomplete="tel" placeholder="10-digit number">
+    <p class="muted small">${esc(t('code'))} — only if the organizer gave you one</p>
+    <input id="inCode" placeholder="optional">
+    <div class="actions"><button class="primary" id="btnDoSignIn">${esc(t('signin'))}</button>
+    <button class="ghost" data-close>${esc(t('cancel'))}</button></div>`);
+}
+
+function openSendSheet(orders) {
+  openSheet(`<h2>${esc(t('confirm'))} ✓</h2>
+    <p class="muted small">Saved on this phone. Send it to the farmer so they can pack it.</p>
+    ${orders.map(o => `<a class="primary block" target="_blank" rel="noopener" href="${esc(waLink(o.farmer_phone, orderText(o) + '\n\n' + orderLink(o)))}">${esc(t('send_farmer'))} · ${esc(o.farmer_name)}</a>`).join('')}
+    <div class="actions"><button class="ghost" data-close>${esc(t('done'))}</button></div>`);
+}
+
+/* ---------------------------------------------------------------- events */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-tab],[data-cat],[data-inc],[data-dec],[data-lang],[data-close],[data-accept],[data-reject],[data-collect],[data-oos],[data-role]');
+  if (!el) {
+    if (e.target.id === 'btnSignIn') return openSignIn();
+    if (e.target.id === 'btnClaimOrg') {
+      const phone = $('claimPhone').value, name = $('claimName').value;
+      if (!NNPhone.norm(phone)) { toast('Enter your WhatsApp number.', 'warn'); return; }
+      setRole(phone, 'organizer', name, '');
+      signIn(phone, '');
+      return;
+    }
+    if (e.target.id === 'btnSignOut') return signOut();
+    if (e.target.id === 'btnDoSignIn') return signIn($('inPhone').value, $('inCode').value);
+    if (e.target.id === 'btnConfirm') return confirmBasket();
+    if (e.target.id === 'btnClear') { S.cart = {}; render(); return; }
+    if (e.target.id === 'btnExtract') return doExtract();
+    if (e.target.id === 'btnPublish') return publishLink();
+    if (e.target.id === 'btnExport') return exportJson();
+    if (e.target.id === 'btnAddPerson') return addPerson();
+    if (e.target.id === 'roleChip') return S.me ? (S.tab = 'account', render()) : openSignIn();
+    return;
+  }
+  if (el.dataset.tab) { S.tab = el.dataset.tab; render(); }
+  else if (el.dataset.cat) { S.cat = el.dataset.cat; renderMarket(); }
+  else if (el.dataset.lang) { S.lang = el.dataset.lang; DB.set('lang', S.lang); render(); }
+  else if (el.dataset.close !== undefined) closeSheet();
+  else if (el.dataset.inc) bump(el.dataset.inc, 1);
+  else if (el.dataset.dec) bump(el.dataset.dec, -1);
+  else if (el.dataset.accept) deskAction(el.dataset.accept, 'Accepted');
+  else if (el.dataset.reject) deskAction(el.dataset.reject, 'Rejected');
+  else if (el.dataset.collect) deskAction(el.dataset.collect, 'Collected');
+  else if (el.dataset.oos) {
+    const id = el.dataset.oos, val = el.dataset.val;
+    DB.run('UPDATE items SET stock=? WHERE id=?', [val, id]);
+    S.items = DB.all('SELECT * FROM items ORDER BY seq, name').map(r => ({ ...r, corrections: [] }));
+    renderDesk();
   }
 });
 
-/* Startup: URL hash > localStorage > ./market-data.json > Demo */
-(async function init() {
-  const fromHash = await tryLoadFromHash();
-  if (!fromHash) {
-    let loaded = false;
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved && Array.isArray(saved.items) && saved.items.length) {
-        state = { ...state, ...saved };
-        $('rawInput').value = state.raw || '';
-        $('syncUrlInput').value = state.syncUrl || '';
-        loaded = true;
-      }
-    } catch {}
+function bump(id, dir) {
+  const it = findItem(id); if (!it) return;
+  const step = itemStep(it);
+  const next = r2(Math.max(0, (S.cart[id] || 0) + dir * step));
+  if (next > 0) S.cart[id] = next; else delete S.cart[id];
+  renderMarket(); renderBasketBar();
+}
 
-    if (!loaded && location.protocol.startsWith('http')) {
-      try {
-        const r = await fetch('./market-data.json');
-        if (r.ok) {
-          applyMinimalPayload(await r.json());
-          loaded = true;
-        }
-      } catch {}
-    }
+function deskAction(id, status) {
+  const o = setOrderStatus(id, status);
+  if (!o) return;
+  render();
+  openSheet(`<h2>${esc(status)}</h2>
+    <p class="muted small">Tell the customer.</p>
+    <a class="primary block" target="_blank" rel="noopener" href="${esc(waLink(o.customer_phone, statusLinkMessage(o) + '\n\n' + statusLink(o)))}">${esc(t('msg_customer'))}</a>
+    <div class="actions"><button class="ghost" data-close>${esc(t('done'))}</button></div>`);
+}
 
-    if (!loaded) {
-      $('rawInput').value = DEMO_MESSAGE;
-      const res = parseAnnouncement(DEMO_MESSAGE, false);
-      state.farmers = res.farmers;
-      state.items = res.items;
-      state.corrections = res.corrections;
-      state.gaps = res.gaps;
-      state.role = 'organizer';
-    }
-  }
-  $('marketName').value = state.market.name;
-  $('marketDate').value = state.market.date;
-  $('marketTime').value = state.market.time;
-  $('marketPlace').value = state.market.place;
-  renderAll();
+function doExtract() {
+  const text = $('pasteBox').value.trim();
+  if (!text) { toast('Paste the WhatsApp list first.', 'warn'); return; }
+  const res = seedFromMessage(text);
+  render();
+  toast(`Read ${res.items.length} items from ${res.farmers.length} farmers.`);
+}
+
+async function publishLink() {
+  const payload = { market: S.market, farmers: S.farmers.map(f => [f.name, f.phone, f.status]), items: slimItems(S.items) };
+  const url = linkFor('#c=' + await packGz(payload));
+  $('shareOut').value = url;
+  try { await navigator.clipboard.writeText(url); toast('Customer link copied — paste it in the WhatsApp group.'); }
+  catch { $('shareOut').select?.(); toast('Copy the link from the box below.'); }
+}
+
+function exportJson() {
+  const payload = { market: S.market, farmers: S.farmers, items: S.items };
+  const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'market-data.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function addPerson() {
+  const phone = $('pPhone').value, name = $('pName').value, role = $('pRole').value, code = $('pCode').value;
+  if (!phone) { toast('Enter a number.', 'warn'); return; }
+  setRole(phone, role, name, code);
+  $('pPhone').value = ''; $('pName').value = ''; $('pCode').value = '';
+  toast('Saved.');
+}
+
+/* ---------------------------------------------------------------- boot */
+(async function boot() {
+  try { await openDB(); } catch (e) { console.error(e); }
+  if (!DB) { $('boot').textContent = 'This browser could not start the local database. Try a private window, or another browser.'; return; }
+  loadAll();
+  await seedIfEmpty();
+  S.ready = true;
+  $('boot').hidden = true;
+  $('app').hidden = false;
+  await applyHash();
+  window.addEventListener('hashchange', async () => { if (await applyHash()) render(); });
+  const search = $('search');
+  if (search) search.addEventListener('input', e => { S.q = e.target.value; renderMarket(); });
+  render();
+  window.NN_READY = true;
 })();
+
+/* read-only handle for tests */
+window.NNApp = { get state() { return S; }, get db() { return DB; }, pack, unpack, signIn, confirmBasket };

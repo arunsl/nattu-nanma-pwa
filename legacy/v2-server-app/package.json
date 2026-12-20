@@ -1,0 +1,18 @@
+{
+  "name": "nattu-nanma-pwa",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "cd server && npm test",
+    "test:client": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.js\"",
+    "test:e2e": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"e2e/*.e2e.js\"",
+    "test:all": "npm run test:server && npm run test:client && npm run test:e2e"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^25.0.0",
+    "puppeteer-core": "^24.43.1",
+    "sql.js": "^1.12.0"
+  }
+}

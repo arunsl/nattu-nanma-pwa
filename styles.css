@@ -1,380 +1,171 @@
-:root {
-  --paddy: #1B4332;
-  --paddy-mid: #2D6A4F;
-  --paddy-soft: #E9F3EC;
-  --kasavu: #FAF7F0;
-  --kasavu-deep: #F2ECE0;
-  --gold: #B68214;
-  --gold-soft: #FDF3D7;
-  --laterite: #9C4A2D;
-  --laterite-soft: #FCEAE5;
-  --ink: #1D261F;
-  --muted: #5C685E;
-  --line: #DFD8C8;
-  --white: #FFFFFF;
-  --shadow: 0 4px 18px rgba(27, 67, 50, 0.08);
+/* NaattuNanma — Kerala agricultural heritage: deep green, kasavu gold, cream, laterite.
+   No images, no web fonts: everything is drawn with CSS so the first screen is instant. */
+
+:root{
+  --green:#0F3D2E; --green2:#17573F; --gold:#C8A24A; --gold-soft:#EFE3C2;
+  --cream:#FBF6EC; --paper:#FFFFFF; --ink:#1D2A26; --muted:#6C7A73;
+  --line:#E7DFCF; --laterite:#A6402A; --ok:#2E7D5B;
+  --r:14px; --shadow:0 1px 2px rgba(15,61,46,.06), 0 6px 18px rgba(15,61,46,.06);
 }
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Malayalam","Noto Sans",sans-serif;
+  -webkit-font-smoothing:antialiased; text-size-adjust:100%;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+h1,h2,h3{font-family:Georgia,"Noto Serif Malayalam","Times New Roman",serif; font-weight:600; margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.pad{padding:18px 4px}
 
-html {
-  background-color: var(--kasavu);
+/* ---------- boot ---------- */
+.boot{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:10px;
+  font-family:Georgia,"Noto Serif Malayalam",serif;font-size:26px;color:var(--green)}
+.boot span{font-family:inherit;font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--green);color:#fff;border-bottom:3px solid var(--gold);
+  background-image:linear-gradient(180deg,#0F3D2E 0%,#124a37 100%);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.leaf{font-size:22px;filter:saturate(.9)}
+.brand h1{font-size:21px;letter-spacing:.01em;line-height:1.1}
+.tag{margin:2px 0 0;font-size:11.5px;color:#CFE0D6;letter-spacing:.03em}
+.chip{
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;
+  padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  max-width:46vw;overflow:hidden;text-overflow:ellipsis;
+}
+.chip.on{background:var(--gold);color:#3A2C08;border-color:var(--gold)}
+
+.meta{display:flex;gap:8px;overflow:auto;padding:10px 16px 2px;scrollbar-width:none}
+.meta::-webkit-scrollbar{display:none}
+.meta span{
+  flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--green);
+  padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)
 }
 
-body {
-  margin: 0;
-  color: var(--ink);
-  background: transparent;
-  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Malayalam', sans-serif;
-  min-height: 100vh;
-  position: relative;
+/* ---------- layout ---------- */
+main{padding:10px 14px 8px;max-width:680px;margin:0 auto}
+section{animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* ---------- market ---------- */
+.searchwrap{position:sticky;top:0;z-index:5;padding:8px 0 6px;background:linear-gradient(var(--cream) 70%,rgba(251,246,236,0))}
+input[type=search],input[type=tel],input:not([type]),textarea,select{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  font:inherit;outline:none;transition:border-color .15s,box-shadow .15s
 }
-
-/* Kerala banana-leaf & paddy heritage background visible across main screens */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: url('./assets/kerala-leaf-bg.jpg') center/cover no-repeat;
-  opacity: 0.62;
-  pointer-events: none;
+input:focus,textarea:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(23,87,63,.12)}
+.pills{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--green);
+  padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer
 }
+.pill.on{background:var(--green);color:#fff;border-color:var(--green)}
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(250, 247, 240, 0.38) 0%, rgba(242, 236, 224, 0.56) 100%);
-  pointer-events: none;
+.farmer{margin:0 0 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;border-top:3px solid var(--gold-soft)}
+.farmer h3{font-size:16px;padding:12px 14px 6px;color:var(--green)}
+.farmer h3 .muted{font-family:inherit;font-weight:400;font-size:12px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);min-height:56px}
+.row:first-of-type{border-top:none}
+.row.out{opacity:.55}
+.grow{flex:1;min-width:0}
+.nm{font-weight:600;font-size:15px;line-height:1.25}
+.sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.add{
+  border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:10px;
+  padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;min-width:64px
 }
-
-/* Top Kasavu Gold Trim + Hero */
-.hero {
-  position: relative;
-  color: #FFFFFF;
-  background: linear-gradient(115deg, rgba(20, 48, 36, 0.88) 0%, rgba(27, 67, 50, 0.72) 55%, rgba(120, 56, 30, 0.72) 100%),
-              url('./assets/kerala-farm-hero.jpg') center/cover no-repeat;
-  border-bottom: 4px solid var(--gold);
-  padding: 22px max(16px, calc((100vw - 1140px) / 2)) 18px;
+.add:active{background:var(--green);color:#fff}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--green);border-radius:10px;overflow:hidden}
+.stepper button{
+  width:38px;height:38px;border:0;background:transparent;color:#fff;font-size:19px;font-weight:700;cursor:pointer
 }
+.stepper b{color:#fff;min-width:30px;text-align:center;font-size:15px}
+.badge{background:var(--gold-soft);color:#6B5211;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:capitalize}
+.badge.pending{background:#FDF0D2;color:#7A5B0B}
+.badge.accepted{background:#DCEEE4;color:#1F6B4C}
+.badge.rejected{background:#F6DDD7;color:#8E3320}
+.badge.collected{background:#E4E9E7;color:#44554E}
 
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 14px;
-  flex-wrap: wrap;
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;color:var(--green);margin-bottom:6px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.line.foot{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}
+.lines{margin:8px 0 2px;font-size:14px}
+.lines div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+h2{font-size:19px;color:var(--green);margin:6px 2px 10px}
+
+/* ---------- buttons ---------- */
+button,.btn{font:inherit}
+.primary,.ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;
+  padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid transparent;text-decoration:none
 }
+.primary{background:var(--green);color:#fff;box-shadow:var(--shadow)}
+.primary:active{background:var(--green2)}
+.ghost{background:#fff;color:var(--green);border-color:var(--line)}
+.sm{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.block{display:flex;width:100%;margin:8px 0}
 
-.brand h1 {
-  margin: 0;
-  font-size: clamp(22px, 3vw, 28px);
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* ---------- farmer desk / studio ---------- */
+#view-desk h2,#view-studio h2{margin-top:14px}
+.addperson{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.addperson input,.addperson select{grid-column:span 1}
+.addperson .primary{grid-column:span 2}
+
+/* ---------- basket bar + tabs ---------- */
+body.hasbasket{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.basketbar{
+  position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:0 12px;padding:10px 12px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:0 8px 26px rgba(15,61,46,.16)
 }
-
-.brand-ml {
-  font-size: 15px;
-  font-weight: 500;
-  color: #F4E6B8;
-  margin-top: 2px;
+.basketbar b{color:var(--green)}
+.rowbtns{display:flex;gap:8px}
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:31;display:flex;justify-content:space-around;
+  background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 16px rgba(15,61,46,.05)
 }
+.tab{border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:700;padding:8px 6px;border-radius:10px;cursor:pointer;letter-spacing:.01em}
+.tab.on{color:var(--green);background:var(--gold-soft)}
 
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 13px;
+/* ---------- sheet + toast ---------- */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(15,61,46,.38);display:flex;align-items:flex-end;opacity:0;transition:opacity .18s}
+.sheet.open{opacity:1}
+.sheetbody{
+  width:100%;max-width:680px;margin:0 auto;background:var(--cream);border-radius:20px 20px 0 0;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(14px);transition:transform .18s;
+  max-height:88vh;overflow:auto
 }
-
-.meta-chip {
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  padding: 4px 10px;
-  border-radius: 999px;
-  color: #FFFDF8;
+.sheet.open .sheetbody{transform:none}
+.sheetbody h2{font-size:18px;margin-bottom:10px}
+.sheetbody input{margin-bottom:8px}
+.toast{
+  position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .2s;z-index:50;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)
 }
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:var(--laterite)}
 
-/* Role Navigation */
-.role-nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-
-.role-btn {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  padding: 9px 15px;
-  border-radius: 10px;
-  font: 600 14px inherit;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.role-btn:hover { background: rgba(255, 255, 255, 0.24); }
-
-.role-btn.active {
-  background: var(--kasavu);
-  color: var(--paddy);
-  border-color: var(--gold);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-}
-
-.wrap {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 18px 16px 90px;
-}
-
-.card {
-  background: rgba(255, 253, 248, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-}
-
-.card h2 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  color: var(--paddy);
-}
-
-.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.between { justify-content: space-between; }
-.field { flex: 1; min-width: 180px; }
-
-label {
-  display: block;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--paddy);
-  margin-bottom: 5px;
-}
-
-input, textarea, select {
-  font: inherit;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #CFC6B4;
-  border-radius: 9px;
-  background: #FFFFFF;
-  color: var(--ink);
-}
-
-input:focus, textarea:focus, select:focus {
-  outline: 2px solid var(--paddy-mid);
-  border-color: var(--paddy-mid);
-}
-
-textarea { min-height: 130px; resize: vertical; }
-
-button, .btn {
-  border: 0;
-  border-radius: 9px;
-  padding: 10px 14px;
-  background: var(--paddy);
-  color: #FFFFFF;
-  font: 600 14px inherit;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-decoration: none;
-}
-
-button:hover, .btn:hover { filter: brightness(1.07); }
-button.secondary, .btn.secondary { background: var(--paddy-soft); color: var(--paddy); border: 1px solid #C5DFCD; }
-button.gold { background: var(--gold); color: #FFFFFF; }
-button.ghost { background: var(--kasavu-deep); color: var(--ink); border: 1px solid var(--line); }
-button.danger { background: var(--laterite-soft); color: var(--laterite); }
-button.sm { padding: 6px 10px; font-size: 12.5px; border-radius: 7px; }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.hint, .muted { color: var(--muted); font-size: 13px; }
-
-/* Pills & Badges */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--paddy-soft);
-  color: var(--paddy);
-}
-.pill.warn { background: var(--gold-soft); color: #7C5506; }
-.pill.danger { background: var(--laterite-soft); color: var(--laterite); }
-.pill.info { background: #E7F0F8; color: #1F517B; }
-
-/* Stats Grid */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin: 14px 0;
-}
-.stat {
-  background: var(--kasavu);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 11px 13px;
-}
-.stat b { display: block; font-size: 21px; color: var(--paddy); }
-.stat.warn b { color: #8A5E08; }
-.stat.info b { color: var(--laterite); }
-
-/* Dropzone */
-.dropzone {
-  border: 2px dashed #B9AF9B;
-  border-radius: 12px;
-  padding: 14px;
-  background: var(--kasavu);
-  text-align: center;
-  transition: border-color 0.15s, background 0.15s;
-}
-.dropzone.dragover { border-color: var(--paddy); background: var(--paddy-soft); }
-
-/* Tabs & Filter Chips */
-.chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
-.chip {
-  background: var(--kasavu-deep);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.chip.active { background: var(--paddy); color: #FFFFFF; border-color: var(--paddy); }
-
-/* Tables */
-.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; }
-table { width: 100%; border-collapse: collapse; min-width: 780px; }
-th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 14px; }
-th { background: var(--kasavu); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-tr.has-gap { background: #FFFBF0; }
-tr.has-fix { background: #F5FAF6; }
-td input, td select { padding: 6px 8px; font-size: 13.5px; }
-
-/* Audit / Gap List */
-.audit-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.audit-box {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px;
-  background: var(--kasavu);
-  max-height: 220px;
-  overflow-y: auto;
-}
-.audit-box h3 { margin: 0 0 8px; font-size: 14px; color: var(--paddy); }
-.audit-item { font-size: 13px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
-.audit-item:last-child { border-bottom: 0; }
-
-/* Customer Product Grid */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.p-card {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  box-shadow: 0 2px 8px rgba(27, 67, 50, 0.05);
-}
-.p-card.oos { opacity: 0.65; background: #FAF8F5; }
-.p-title { font-weight: 700; font-size: 15.5px; color: var(--ink); }
-.p-farmer { font-size: 13px; color: var(--muted); }
-.p-price { font-size: 17px; font-weight: 700; color: var(--paddy); }
-
-/* Farmer Accordion & Order Cards */
-.farmer-card, .order-card {
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #FFFFFF;
-  margin-bottom: 10px;
-  overflow: hidden;
-}
-.farmer-card summary {
-  padding: 12px 14px;
-  background: var(--kasavu);
-  cursor: pointer;
-  font-weight: 700;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.farmer-card .inside { padding: 12px 14px; }
-.order-card { padding: 14px; }
-
-/* Sticky Cart Bar */
-.cart-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--paddy);
-  color: #FFFFFF;
-  border-top: 3px solid var(--gold);
-  padding: 10px max(16px, calc((100vw - 1140px) / 2));
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  z-index: 50;
-  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.18);
-}
-
-.notice {
-  padding: 11px 14px;
-  border-radius: 10px;
-  background: var(--paddy-soft);
-  color: var(--paddy);
-  border: 1px solid #C5DFCD;
-  font-size: 13.5px;
-}
-.notice.warn { background: var(--gold-soft); color: #7C5506; border-color: #EBD494; }
-
-.hidden { display: none !important; }
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12.5px;
-  padding: 20px 12px 40px;
-}
-
-@media (max-width: 720px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .hero { padding: 16px 14px; }
-  .card { padding: 14px; }
+@media (min-width:700px){
+  body{padding-bottom:0}
+  main{padding-bottom:100px}
+  .tabbar{position:sticky;bottom:0}
 }
